@@ -336,7 +336,7 @@ function findHltbIdByName(name) {
   const ids = (searchJson.search || []).map(function (x) { return x.id; });
   if (!ids.length) return null;
 
-  const entUrl = "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=" + ids.join("|") + "&props=claims&format=json";
+  const entUrl = "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=" + encodeURIComponent(ids.join("|")) + "&props=claims&format=json";
   const entRes = UrlFetchApp.fetch(entUrl, {
     muteHttpExceptions: true,
     headers: { "User-Agent": "GameDeckHub/1.0" },

@@ -190,6 +190,18 @@ const I18N = {
     lblBrand: "Plataforma / Marca",
     lblBelongsTo: "Pertenece a",
     btnSave: "Guardar",
+    qrTitle: "Llevar esta configuración a otro dispositivo",
+    qrDesc: "Escanea el QR con tu teléfono (o copia el enlace en tu PC) para abrir la app ya conectada a tu Google Sheet.",
+    qrIncludeToken: "Incluir el token en el enlace",
+    qrNoConn: "Primero guarda la URL de tu Web App arriba para generar el QR.",
+    qrHintOk: "Escanéalo con la cámara del teléfono. En PC usa «Copiar enlace».",
+    qrWarn: "⚠️ Quien tenga este enlace/QR puede editar tu hoja. No lo compartas públicamente.",
+    btnCopyLink: "🔗 Copiar enlace",
+    btnShareLink: "📤 Compartir",
+    linkCopied: "Enlace copiado ✓",
+    platformsTitle: "Accesos rápidos a tiendas y plataformas",
+    btnOpenStore: "🛒 Ver en tienda",
+    openPlatform: "Abrir",
     welcomeTitle: "Bienvenido a GameDeck Hub",
     welcomeSub: "Tu backlog phygital 100% stateless conectado a Google Sheets",
     welcomeStep1Title: "Conecta tu Google Sheet",
@@ -393,6 +405,18 @@ const I18N = {
     lblBrand: "Platform / Brand",
     lblBelongsTo: "Belongs to",
     btnSave: "Save",
+    qrTitle: "Take this setup to another device",
+    qrDesc: "Scan the QR with your phone (or copy the link on your PC) to open the app already connected to your Google Sheet.",
+    qrIncludeToken: "Include the token in the link",
+    qrNoConn: "Save your Web App URL above first to generate the QR.",
+    qrHintOk: "Scan it with your phone camera. On PC use \"Copy link\".",
+    qrWarn: "⚠️ Anyone with this link/QR can edit your sheet. Don't share it publicly.",
+    btnCopyLink: "🔗 Copy link",
+    btnShareLink: "📤 Share",
+    linkCopied: "Link copied ✓",
+    platformsTitle: "Quick links to stores & platforms",
+    btnOpenStore: "🛒 View in store",
+    openPlatform: "Open",
     welcomeTitle: "Welcome to GameDeck Hub",
     welcomeSub: "Your 100% stateless phygital backlog powered by Google Sheets",
     welcomeStep1Title: "Connect your Google Sheet",
@@ -596,6 +620,18 @@ const I18N = {
     lblBrand: "Plataforma / Marca",
     lblBelongsTo: "Pertence a",
     btnSave: "Salvar",
+    qrTitle: "Leve esta configuração para outro dispositivo",
+    qrDesc: "Escaneie o QR com seu celular (ou copie o link no PC) para abrir o app já conectado à sua planilha.",
+    qrIncludeToken: "Incluir o token no link",
+    qrNoConn: "Salve primeiro a URL do seu Web App acima para gerar o QR.",
+    qrHintOk: "Escaneie com a câmera do celular. No PC use \"Copiar link\".",
+    qrWarn: "⚠️ Quem tiver este link/QR pode editar sua planilha. Não compartilhe publicamente.",
+    btnCopyLink: "🔗 Copiar link",
+    btnShareLink: "📤 Compartilhar",
+    linkCopied: "Link copiado ✓",
+    platformsTitle: "Atalhos para lojas e plataformas",
+    btnOpenStore: "🛒 Ver na loja",
+    openPlatform: "Abrir",
     welcomeTitle: "Bem-vindo ao GameDeck Hub",
     welcomeSub: "Seu backlog phygital 100% stateless conectado ao Google Sheets",
     welcomeStep1Title: "Conecte seu Google Sheet",
@@ -715,6 +751,8 @@ function applyTranslations() {
   }
   resetDeleteGameBtn();
   updateSyncBadge();
+  updateQr();
+  renderPlatformLinks();
 }
 
 function showToast(msg) {
@@ -768,6 +806,7 @@ function saveConfig() {
     localStorage.setItem(STORAGE_KEY_CFG, JSON.stringify(state.config));
   } catch {}
   updateSyncBadge();
+  updateQr();
 }
 
 function updateSyncBadge() {
@@ -1413,6 +1452,7 @@ function renderConsoles() {
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
           <span class="badge ${isActive ? "badge-done" : ""}">${trVal(c.estatus || "En Uso")}</span>
+          ${platformFor(c.marca || c.nombre) ? `<a class="btn btn-ghost btn-sm" href="${platformFor(c.marca || c.nombre).url}" target="_blank" rel="noopener noreferrer">${t("openPlatform")} ↗</a>` : ""}
           <button type="button" class="btn btn-ghost btn-sm" data-edit-console="${c.id}">${t("editBtn")}</button>
         </div>
       </div>
@@ -2449,6 +2489,106 @@ document.addEventListener("pointerout", (e) => {
 document.addEventListener("pointerup", (e) => {
   if (e.pointerType && e.pointerType !== "mouse") {
     resetCardTilt(e.target.closest(".nfc-card"));
+  }
+});
+
+// ---------- Plataformas / tiendas ----------
+const PLATFORMS = [
+  { key: "pc", label: "🖥️ Steam", url: "https://store.steampowered.com/", search: "https://store.steampowered.com/search/?term=" },
+  { key: "xbox", label: "🟩 Xbox Play", url: "https://www.xbox.com/play", search: "https://www.xbox.com/search?q=" },
+  { key: "nintendo", label: "🔴 Nintendo eShop", url: "https://www.nintendo.com/store/", search: "https://www.nintendo.com/search/#q=" },
+  { key: "playstation", label: "🔵 PlayStation Store", url: "https://store.playstation.com/", search: "https://store.playstation.com/search/" },
+];
+
+function platformKeyFor(name) {
+  const c = (name || "").toLowerCase();
+  if (/xbox|game ?pass|series/.test(c)) return "xbox";
+  if (/switch|nintendo|2ds|3ds|wii|ds\b/.test(c)) return "nintendo";
+  if (/playstation|\bps\d?\b|psn|ps vita/.test(c)) return "playstation";
+  if (/pc|steam|epic|gog|windows/.test(c)) return "pc";
+  return "";
+}
+
+function platformFor(name) {
+  const k = platformKeyFor(name);
+  return PLATFORMS.find((p) => p.key === k) || null;
+}
+
+function renderPlatformLinks() {
+  const el = $("platformLinks");
+  if (!el) return;
+  el.innerHTML = `<div class="muted" style="margin-bottom:6px">${t("platformsTitle")}</div>` +
+    `<div class="platform-chips">` +
+    PLATFORMS.map((p) => `<a class="btn btn-ghost btn-sm" href="${p.url}" target="_blank" rel="noopener noreferrer">${p.label}</a>`).join("") +
+    `</div>`;
+}
+
+$("btnOpenStore")?.addEventListener("click", () => {
+  const name = $("editNombre").value.trim();
+  const plat = platformFor($("editConsola").value);
+  const url = plat
+    ? plat.search + encodeURIComponent(name)
+    : `https://www.google.com/search?q=${encodeURIComponent(name + " videojuego comprar")}`;
+  window.open(url, "_blank", "noopener");
+});
+
+// ---------- QR / enlace de configuración ----------
+function buildConfigLink() {
+  if (!state.config.apiUrl) return "";
+  const base = `${window.location.origin}${window.location.pathname}`;
+  const params = new URLSearchParams();
+  params.set("api", state.config.apiUrl);
+  if ($("qrIncludeToken")?.checked && state.config.apiToken) params.set("token", state.config.apiToken);
+  return `${base}?${params.toString()}`;
+}
+
+function updateQr() {
+  const box = $("qrCanvas");
+  if (!box) return;
+  const link = buildConfigLink();
+  const hint = $("qrHint");
+  if (!link) {
+    box.innerHTML = "";
+    if (hint) hint.textContent = t("qrNoConn");
+    return;
+  }
+  if (hint) hint.textContent = t("qrHintOk");
+  try {
+    const qr = qrcode(0, "M");
+    qr.addData(link);
+    qr.make();
+    box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 3, scalable: true });
+  } catch (err) {
+    box.innerHTML = "";
+    if (hint) hint.textContent = "QR: " + err.message;
+  }
+}
+
+$("qrIncludeToken")?.addEventListener("change", updateQr);
+
+$("btnCopyLink")?.addEventListener("click", async () => {
+  const link = buildConfigLink();
+  if (!link) return showToast(t("qrNoConn"));
+  try {
+    await navigator.clipboard.writeText(link);
+    showToast(t("linkCopied"));
+  } catch {
+    window.prompt("Link:", link);
+  }
+});
+
+$("btnShareLink")?.addEventListener("click", async () => {
+  const link = buildConfigLink();
+  if (!link) return showToast(t("qrNoConn"));
+  if (navigator.share) {
+    try { await navigator.share({ title: "GameDeck Hub", url: link }); } catch {}
+  } else {
+    try {
+      await navigator.clipboard.writeText(link);
+      showToast(t("linkCopied"));
+    } catch {
+      window.prompt("Link:", link);
+    }
   }
 });
 

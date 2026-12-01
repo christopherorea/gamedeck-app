@@ -190,6 +190,22 @@ const I18N = {
     lblBrand: "Plataforma / Marca",
     lblBelongsTo: "Pertenece a",
     btnSave: "Guardar",
+    guideTitle: "Guía rápida: conecta tu Google Sheet",
+    safeTitle: "🛡️ ¿Es seguro? Sí, y puedes comprobarlo",
+    safeBody: "El script es <strong>de código abierto</strong> y se instala en <strong>tu propia cuenta de Google</strong>: solo lee y escribe <strong>tu</strong> hoja y consulta HowLongToBeat/Wikipedia para horas y portadas. Nadie más (ni yo) recibe tus datos. Google mostrará un aviso de «app no verificada» porque el script es tuyo: es normal (Configuración avanzada → Ir a proyecto). Puedes verificar la huella del código aquí abajo.",
+    linkRepo: "Ver el proyecto en GitHub",
+    linkCode: "Ver el código en GitHub",
+    linkWarn: "Sobre el aviso de Google",
+    g1: "Abre tu hoja de Google (con pestañas <code>Juegos</code>, <code>Consolas</code> y <code>WishList</code>) y entra a <strong>Extensiones → Apps Script</strong>.",
+    g2: "Borra lo que haya en <code>Code.gs</code> y pega el código. Toca el botón para copiarlo:",
+    g3: "Opcional pero recomendado: en la línea <code>API_TOKEN: \"\"</code> escribe una clave secreta entre las comillas. Guarda con <strong>💾</strong>.",
+    g4: "Pulsa <strong>Implementar → Nueva implementación → Aplicación web</strong>. Ejecutar como: <em>Yo</em> · Acceso: <em>Cualquier usuario</em>. Autoriza los permisos y copia la <strong>URL</strong> que termina en <code>/exec</code>.",
+    g5: "Pega esa URL (y tu clave) en el formulario de abajo y pulsa <strong>Guardar y Sincronizar</strong>. ¡Listo! Después usa el QR para llevarlo a tu teléfono.",
+    btnCopyCode: "📋 Copiar código",
+    btnRawCode: "Abrir texto crudo",
+    codeCopied: "Código copiado ✓ Ahora pégalo en Apps Script",
+    codeCopyFail: "No se pudo copiar automáticamente; usa «Abrir texto crudo».",
+    codeInfoTpl: "{kb} KB · huella SHA-256: {hash}",
     qrTitle: "Llevar esta configuración a otro dispositivo",
     qrDesc: "Escanea el QR con tu teléfono (o copia el enlace en tu PC) para abrir la app ya conectada a tu Google Sheet.",
     qrIncludeToken: "Incluir el token en el enlace",
@@ -405,6 +421,22 @@ const I18N = {
     lblBrand: "Platform / Brand",
     lblBelongsTo: "Belongs to",
     btnSave: "Save",
+    guideTitle: "Quick guide: connect your Google Sheet",
+    safeTitle: "🛡️ Is it safe? Yes, and you can verify it",
+    safeBody: "The script is <strong>open source</strong> and installs in <strong>your own Google account</strong>: it only reads and writes <strong>your</strong> sheet and queries HowLongToBeat/Wikipedia for hours and covers. Nobody else (not even me) receives your data. Google will show an “unverified app” notice because the script is yours: that is normal (Advanced → Go to project). You can verify the code fingerprint below.",
+    linkRepo: "View the project on GitHub",
+    linkCode: "View the code on GitHub",
+    linkWarn: "About Google's notice",
+    g1: "Open your Google Sheet (with <code>Juegos</code>, <code>Consolas</code> and <code>WishList</code> tabs) and go to <strong>Extensions → Apps Script</strong>.",
+    g2: "Delete whatever is in <code>Code.gs</code> and paste the code. Tap the button to copy it:",
+    g3: "Optional but recommended: on the line <code>API_TOKEN: \"\"</code> type a secret key between the quotes. Save with <strong>💾</strong>.",
+    g4: "Click <strong>Deploy → New deployment → Web app</strong>. Execute as: <em>Me</em> · Access: <em>Anyone</em>. Authorize permissions and copy the <strong>URL</strong> ending in <code>/exec</code>.",
+    g5: "Paste that URL (and your key) in the form below and press <strong>Save & Sync</strong>. Done! Then use the QR to take it to your phone.",
+    btnCopyCode: "📋 Copy code",
+    btnRawCode: "Open raw text",
+    codeCopied: "Code copied ✓ Now paste it in Apps Script",
+    codeCopyFail: "Could not copy automatically; use “Open raw text”.",
+    codeInfoTpl: "{kb} KB · SHA-256 fingerprint: {hash}",
     qrTitle: "Take this setup to another device",
     qrDesc: "Scan the QR with your phone (or copy the link on your PC) to open the app already connected to your Google Sheet.",
     qrIncludeToken: "Include the token in the link",
@@ -620,6 +652,22 @@ const I18N = {
     lblBrand: "Plataforma / Marca",
     lblBelongsTo: "Pertence a",
     btnSave: "Salvar",
+    guideTitle: "Guia rápido: conecte sua planilha Google",
+    safeTitle: "🛡️ É seguro? Sim, e você pode comprovar",
+    safeBody: "O script é <strong>de código aberto</strong> e é instalado na <strong>sua própria conta Google</strong>: ele só lê e escreve <strong>sua</strong> planilha e consulta HowLongToBeat/Wikipedia para horas e capas. Ninguém mais (nem eu) recebe seus dados. O Google mostrará um aviso de «app não verificado» porque o script é seu: é normal (Avançado → Ir para o projeto). Você pode verificar a impressão digital do código abaixo.",
+    linkRepo: "Ver o projeto no GitHub",
+    linkCode: "Ver o código no GitHub",
+    linkWarn: "Sobre o aviso do Google",
+    g1: "Abra sua planilha Google (com as abas <code>Juegos</code>, <code>Consolas</code> e <code>WishList</code>) e vá em <strong>Extensões → Apps Script</strong>.",
+    g2: "Apague o que houver em <code>Code.gs</code> e cole o código. Toque no botão para copiá-lo:",
+    g3: "Opcional mas recomendado: na linha <code>API_TOKEN: \"\"</code> escreva uma chave secreta entre as aspas. Salve com <strong>💾</strong>.",
+    g4: "Clique em <strong>Implantar → Nova implantação → App da Web</strong>. Executar como: <em>Eu</em> · Acesso: <em>Qualquer pessoa</em>. Autorize as permissões e copie a <strong>URL</strong> terminada em <code>/exec</code>.",
+    g5: "Cole essa URL (e sua chave) no formulário abaixo e clique em <strong>Salvar e Sincronizar</strong>. Pronto! Depois use o QR para levar ao celular.",
+    btnCopyCode: "📋 Copiar código",
+    btnRawCode: "Abrir texto bruto",
+    codeCopied: "Código copiado ✓ Agora cole no Apps Script",
+    codeCopyFail: "Não foi possível copiar automaticamente; use «Abrir texto bruto».",
+    codeInfoTpl: "{kb} KB · impressão digital SHA-256: {hash}",
     qrTitle: "Leve esta configuração para outro dispositivo",
     qrDesc: "Escaneie o QR com seu celular (ou copie o link no PC) para abrir o app já conectado à sua planilha.",
     qrIncludeToken: "Incluir o token no link",
@@ -720,6 +768,11 @@ function applyTranslations() {
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     if (key) el.textContent = t(key);
+  });
+
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-html");
+    if (key) el.innerHTML = t(key);
   });
 
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
@@ -2592,6 +2645,54 @@ $("btnShareLink")?.addEventListener("click", async () => {
   }
 });
 
+// ---------- Copiar código de Apps Script ----------
+let gsCodeCache = "";
+
+async function loadGsCode() {
+  if (gsCodeCache) return gsCodeCache;
+  const urls = [
+    "apps-script/Code.gs",
+    "https://raw.githubusercontent.com/christopherorea/gamedeck-app/main/apps-script/Code.gs",
+  ];
+  for (const u of urls) {
+    try {
+      const r = await fetch(u, { cache: "no-cache" });
+      if (r.ok) {
+        gsCodeCache = await r.text();
+        return gsCodeCache;
+      }
+    } catch {}
+  }
+  throw new Error("No se pudo descargar el código");
+}
+
+async function updateCodeInfo() {
+  const el = $("codeInfo");
+  if (!el) return;
+  try {
+    const code = await loadGsCode();
+    const bytes = new TextEncoder().encode(code);
+    let hash = "";
+    if (window.crypto?.subtle) {
+      const d = await crypto.subtle.digest("SHA-256", bytes);
+      hash = [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 16) + "…";
+    }
+    el.textContent = t("codeInfoTpl").replace("{kb}", (bytes.length / 1024).toFixed(1)).replace("{hash}", hash || "n/a");
+  } catch {
+    el.textContent = "";
+  }
+}
+
+$("btnCopyCode")?.addEventListener("click", async () => {
+  try {
+    const code = await loadGsCode();
+    await navigator.clipboard.writeText(code);
+    showToast(t("codeCopied"));
+  } catch {
+    showToast(t("codeCopyFail"));
+  }
+});
+
 $("langSelect")?.addEventListener("change", (e) => {
   state.lang = e.target.value;
   try {
@@ -2599,7 +2700,9 @@ $("langSelect")?.addEventListener("change", (e) => {
   } catch {}
   applyTranslations();
   renderAll();
+  updateCodeInfo();
 });
 
 applyTranslations();
 loadInitialData();
+updateCodeInfo();

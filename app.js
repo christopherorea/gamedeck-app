@@ -1,7 +1,7 @@
 // Configura aquí tu Google Forms / landing page o correo para pedidos de tarjetas físicas NFC
 const ORDER_CONFIG = {
-  formUrl: "", // Ej. "https://docs.google.com/forms/d/e/.../viewform"
-  email: "",   // Ej. "pedidos@tudominio.com"
+  formUrl: "https://forms.gle/oGmtd6enSeg92W4w5",
+  email: "",
 };
 
 const STORAGE_KEY_DATA = "gamedeck_local_data_v3";
@@ -2817,10 +2817,11 @@ function openOrderModal(singleId = "") {
   $("orderModal")?.classList.remove("hidden");
 }
 
-$("btnOrderDeck")?.addEventListener("click", () => openOrderModal(""));
+$("btnOrderDeck")?.addEventListener("click", () => {
+  window.open("landing.html", "_blank", "noopener");
+});
 $("btnOrderSingleCard")?.addEventListener("click", () => {
-  const id = $("editId")?.value || "";
-  openOrderModal(id);
+  window.open("landing.html", "_blank", "noopener");
 });
 $("orderScope")?.addEventListener("change", updateOrderPreview);
 $("orderNotes")?.addEventListener("input", updateOrderPreview);

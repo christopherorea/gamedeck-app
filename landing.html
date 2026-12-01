@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0b0e14" />
   <title>GameDeck Hub · Tarjetas NFC Coleccionables para tu Backlog</title>
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <link rel="stylesheet" href="styles.css?v=20261201j" />
+  <link rel="stylesheet" href="styles.css?v=20261201k" />
 </head>
 <body class="landing-body">
   <div class="app-shell">
@@ -27,7 +27,7 @@
           <option value="pt">🌐 PT</option>
         </select>
         <a href="index.html" class="btn btn-ghost btn-sm" data-l="navApp">🚀 Abrir App</a>
-        <a href="#solicitar" class="btn btn-primary btn-sm" data-l="navOrder">🖨️ Solicitar Deck</a>
+        <button type="button" id="btnOpenLandingFormTop" class="btn btn-primary btn-sm" data-l="navOrder">🖨️ Solicitar Deck</button>
       </div>
     </header>
 
@@ -143,12 +143,30 @@
         <p class="muted" data-l="ctaDesc">Solicita tarjetas individuales o tu colección completa directamente desde tu Biblioteca o envíanos tu lista.</p>
       </div>
       <div class="form-actions">
-        <a href="index.html#tab-library" class="btn btn-primary" data-l="ctaBtnApp">🪪 Ir a mi Biblioteca y Solicitar</a>
-        <a id="btnLandingContact" href="mailto:?subject=Solicitud%20GameDeck%20NFC" class="btn btn-ghost" data-l="ctaBtnContact">✉️ Contactar / Cotizar</a>
+        <button type="button" id="btnOpenLandingFormCta" class="btn btn-primary" data-l="ctaBtnContact">✉️ Solicitar / Contactar</button>
+        <a href="index.html#tab-library" class="btn btn-ghost" data-l="ctaBtnApp">🪪 Ir a mi Biblioteca</a>
       </div>
     </section>
   </div>
 
-  <script src="landing.js?v=20261201j"></script>
+  <!-- MODAL: FORMULARIO DE SOLICITUD / CONTACTO -->
+  <div id="landingFormModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-landing="landingFormModal"></div>
+    <div class="modal-card modal-card-form">
+      <div class="modal-header" style="align-items:center;gap:10px;">
+        <div>
+          <h2 style="margin:0;" data-l="formModalTitle">🖨️ Solicitar Tarjetas / Contacto</h2>
+          <p class="muted" style="margin-top:2px;" data-l="formModalSub">Completa el formulario para cotizar o pedir tu Deck GameDeck NFC.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <a id="btnOpenFormExternal" href="https://forms.gle/oGmtd6enSeg92W4w5" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" data-l="formOpenExt">↗ Abrir aparte</a>
+          <button type="button" class="icon-btn" data-close-landing="landingFormModal" aria-label="Cerrar">✕</button>
+        </div>
+      </div>
+      <iframe id="landingFormFrame" class="landing-form-iframe" title="Formulario de solicitud GameDeck" loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <script src="landing.js?v=20261201k"></script>
 </body>
 </html>

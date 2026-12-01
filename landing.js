@@ -46,9 +46,9 @@ const SHOWCASE_CARDS = [
   },
 ];
 
-// Enlace opcional a tu Google Forms o correo de pedidos cuando lo tengas listo
-const LANDING_ORDER_URL = ""; // Ej. "https://docs.google.com/forms/d/e/.../viewform"
-const LANDING_EMAIL = "";     // Ej. "pedidos@tudominio.com"
+// Enlace al Google Forms de solicitud / contacto
+const LANDING_ORDER_URL = "https://forms.gle/oGmtd6enSeg92W4w5";
+const LANDING_EMBED_URL = "https://docs.google.com/forms/d/e/1FAIpQLSerd4QK9ptMlgWzn5kDL1-MBxX3-T3cm8ijOnsmxw9mTP_qNQ/viewform?embedded=true";
 
 const L_I18N = {
   es: {
@@ -77,8 +77,11 @@ const L_I18N = {
     ctaBadge: "🖨️ IMPRESIÓN BAJO PEDIDO",
     ctaTitle: "¿Listo para imprimir tu propio Deck?",
     ctaDesc: "Solicita tarjetas individuales o tu colección completa directamente desde tu Biblioteca o envíanos tu lista.",
-    ctaBtnApp: "🪪 Ir a mi Biblioteca y Solicitar",
-    ctaBtnContact: "✉️ Contactar / Cotizar",
+    ctaBtnApp: "🪪 Ir a mi Biblioteca",
+    ctaBtnContact: "✉️ Solicitar / Contactar",
+    formModalTitle: "🖨️ Solicitar Tarjetas / Contacto",
+    formModalSub: "Completa el formulario para cotizar o pedir tu Deck GameDeck NFC.",
+    formOpenExt: "↗ Abrir aparte",
     galTitle: "Así luce tu colección GameDeck en físico",
     galSub: "Tarjetas NFC frente/reverso, carpetas coleccionables y portadas grabadas personalizadas por saga.",
     gal1Title: "Ecosistema Phygital Completo",
@@ -116,8 +119,11 @@ const L_I18N = {
     ctaBadge: "🖨️ PRINT ON DEMAND",
     ctaTitle: "Ready to print your own Deck?",
     ctaDesc: "Order single cards or your full collection straight from your Library, or send us your list.",
-    ctaBtnApp: "🪪 Go to Library & Order",
-    ctaBtnContact: "✉️ Contact / Quote",
+    ctaBtnApp: "🪪 Go to Library",
+    ctaBtnContact: "✉️ Order / Contact",
+    formModalTitle: "🖨️ Order Cards / Contact",
+    formModalSub: "Fill out the form to request a quote or order your GameDeck NFC Deck.",
+    formOpenExt: "↗ Open externally",
     galTitle: "How your physical GameDeck collection looks",
     galSub: "Front/back NFC cards, collector binders, and custom embossed covers by saga.",
     gal1Title: "Complete Phygital Ecosystem",
@@ -155,8 +161,11 @@ const L_I18N = {
     ctaBadge: "🖨️ IMPRESSÃO SOB DEMANDA",
     ctaTitle: "Pronto para imprimir seu próprio Deck?",
     ctaDesc: "Solicite cartões avulsos ou sua coleção completa direto da sua Biblioteca, ou envie sua lista.",
-    ctaBtnApp: "🪪 Ir para Biblioteca e Solicitar",
-    ctaBtnContact: "✉️ Contato / Orçamento",
+    ctaBtnApp: "🪪 Ir para Biblioteca",
+    ctaBtnContact: "✉️ Solicitar / Contato",
+    formModalTitle: "🖨️ Solicitar Cartões / Contato",
+    formModalSub: "Preencha o formulário para orçar ou pedir seu Deck GameDeck NFC.",
+    formOpenExt: "↗ Abrir em nova aba",
     galTitle: "Como fica sua coleção GameDeck física",
     galSub: "Cartões NFC frente/verso, fichários colecionáveis e capas gravadas personalizadas por saga.",
     gal1Title: "Ecossistema Phygital Completo",
@@ -271,18 +280,32 @@ function applyLandingLang(lang) {
 document.getElementById("heroFeaturedCard").innerHTML = buildShowcaseCard(SHOWCASE_CARDS[0]);
 document.getElementById("showcaseGrid").innerHTML = SHOWCASE_CARDS.map(buildShowcaseCard).join("");
 
-const contactBtn = document.getElementById("btnLandingContact");
-if (contactBtn) {
-  if (LANDING_ORDER_URL) {
-    contactBtn.href = LANDING_ORDER_URL;
-    contactBtn.target = "_blank";
-    contactBtn.rel = "noopener noreferrer";
-  } else if (LANDING_EMAIL) {
-    contactBtn.href = `mailto:${LANDING_EMAIL}?subject=Solicitud%20GameDeck%20NFC`;
+function openLandingFormModal() {
+  const modal = document.getElementById("landingFormModal");
+  const frame = document.getElementById("landingFormFrame");
+  const ext = document.getElementById("btnOpenFormExternal");
+  if (ext) ext.href = LANDING_ORDER_URL;
+  if (frame && !frame.getAttribute("src")) {
+    frame.setAttribute("src", LANDING_EMBED_URL);
   }
+  modal?.classList.remove("hidden");
 }
 
+document.getElementById("btnOpenLandingFormTop")?.addEventListener("click", openLandingFormModal);
+document.getElementById("btnOpenLandingFormCta")?.addEventListener("click", openLandingFormModal);
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    document.getElementById("landingFormModal")?.classList.add("hidden");
+  }
+});
+
 document.addEventListener("click", (e) => {
+  const closeId = e.target.closest("[data-close-landing]")?.getAttribute("data-close-landing");
+  if (closeId) {
+    document.getElementById(closeId)?.classList.add("hidden");
+    return;
+  }
   const flip = e.target.closest("[data-flip-card]");
   if (flip) triggerFlip(flip.closest(".nfc-card"));
 });

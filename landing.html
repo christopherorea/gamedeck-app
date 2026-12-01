@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0e14" />
+  <title>GameDeck Hub · Tarjetas NFC Coleccionables para tu Backlog</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css?v=20261201h" />
+</head>
+<body class="landing-body">
+  <div class="app-shell">
+    <header class="topbar">
+      <a href="index.html" class="brand" style="text-decoration:none;color:inherit;">
+        <div class="brand-logo">GD</div>
+        <div>
+          <h1>GameDeck Hub</h1>
+          <p class="subtitle" data-l="brandSub">Colección Phygital · Tarjetas NFC NTAG215</p>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <select id="landingLang" class="lang-select" aria-label="Language">
+          <option value="es">🌐 ES</option>
+          <option value="en">🌐 EN</option>
+          <option value="pt">🌐 PT</option>
+        </select>
+        <a href="index.html" class="btn btn-ghost btn-sm" data-l="navApp">🚀 Abrir App</a>
+        <a href="#solicitar" class="btn btn-primary btn-sm" data-l="navOrder">🖨️ Solicitar Deck</a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="landing-hero">
+      <div class="landing-hero-copy">
+        <span class="badge badge-id" data-l="heroBadge">✨ PHYGITAL · NTAG215 · PERSONALIZADO</span>
+        <h2 class="landing-title" data-l="heroTitle">Tus juegos digitales, convertidos en tarjetas físicas coleccionables.</h2>
+        <p class="landing-desc" data-l="heroDesc">
+          Cada tarjeta incluye tu portada personalizada, acabado holográfico, consola e ID único. Acércala a tu teléfono para abrir tu progreso al instante en GameDeck Hub.
+        </p>
+        <div class="form-actions" style="margin-top:18px;">
+          <a href="#ejemplo-deck" class="btn btn-accent" data-l="heroCta1">🪪 Ver Deck de Ejemplo</a>
+          <a href="index.html" class="btn btn-ghost" data-l="heroCta2">⚙️ Probar la App Gratis</a>
+        </div>
+        <div class="landing-trust">
+          <span data-l="trust1">✓ Chip NFC NTAG215</span>
+          <span data-l="trust2">✓ Compatible iOS y Android</span>
+          <span data-l="trust3">✓ Portadas personalizadas</span>
+        </div>
+      </div>
+
+      <div class="landing-hero-stage">
+        <div id="heroFeaturedCard" class="live-card-stage"></div>
+        <p class="preview-hint" style="margin-top:10px;" data-l="heroCardHint">Mueve el cursor o toca la tarjeta para girarla en 3D</p>
+      </div>
+    </section>
+
+    <!-- EJEMPLO DEL DECK -->
+    <section id="ejemplo-deck" class="landing-section">
+      <div class="section-head">
+        <div>
+          <h2 data-l="deckTitle">Ejemplo de tu Deck Phygital</h2>
+          <p class="muted" data-l="deckSub">Explora cómo lucen tus juegos con portadas personalizadas y marcos por consola. Toca cualquier carta para girarla.</p>
+        </div>
+        <button type="button" id="btnFlipShowcase" class="btn btn-ghost btn-sm" data-l="flipAllBtn">🪙 Voltear todas</button>
+      </div>
+
+      <div id="showcaseGrid" class="nfc-grid landing-showcase-grid"></div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section class="landing-section">
+      <h2 data-l="howTitle">¿Cómo funciona?</h2>
+      <div class="landing-steps-grid">
+        <div class="card landing-step-card">
+          <span class="step-num">1</span>
+          <h3 data-l="step1Title">Organiza tu biblioteca</h3>
+          <p class="muted" data-l="step1Desc">Usa GameDeck Hub con tu Google Sheet (100% tuyo y privado) o arma tu lista de juegos favoritos.</p>
+        </div>
+        <div class="card landing-step-card">
+          <span class="step-num">2</span>
+          <h3 data-l="step2Title">Personaliza tus portadas</h3>
+          <p class="muted" data-l="step2Desc">Elige el arte oficial o envíanos tus propias portadas personalizadas para cada tarjeta del Deck.</p>
+        </div>
+        <div class="card landing-step-card">
+          <span class="step-num">3</span>
+          <h3 data-l="step3Title">Escanea y juega</h3>
+          <p class="muted" data-l="step3Desc">Recibe tus tarjetas impresas con chip NTAG215 pregrabado. Toca con tu celular para abrir tu juego.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLICITAR / PLANES -->
+    <section id="solicitar" class="card landing-cta-card">
+      <div class="landing-cta-copy">
+        <span class="badge badge-done" data-l="ctaBadge">🖨️ IMPRESIÓN BAJO PEDIDO</span>
+        <h2 style="margin:10px 0 6px;" data-l="ctaTitle">¿Listo para imprimir tu propio Deck?</h2>
+        <p class="muted" data-l="ctaDesc">Solicita tarjetas individuales o tu colección completa directamente desde tu Biblioteca o envíanos tu lista.</p>
+      </div>
+      <div class="form-actions">
+        <a href="index.html#tab-library" class="btn btn-primary" data-l="ctaBtnApp">🪪 Ir a mi Biblioteca y Solicitar</a>
+        <a id="btnLandingContact" href="mailto:?subject=Solicitud%20GameDeck%20NFC" class="btn btn-ghost" data-l="ctaBtnContact">✉️ Contactar / Cotizar</a>
+      </div>
+    </section>
+  </div>
+
+  <script src="landing.js?v=20261201h"></script>
+</body>
+</html>

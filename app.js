@@ -10,7 +10,7 @@ const state = {
     apiToken: "",
   },
   isLive: false,
-  nfcView: true,
+  nfcView: false,
   page: 1,
   pageSize: 24,
 };

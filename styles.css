@@ -1350,6 +1350,33 @@ input:focus, select:focus {
 }
 .chip-win { border-color: var(--success); color: #6ee7b7; }
 
+.star-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.star-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.55rem;
+  line-height: 1;
+  color: #334155;
+  cursor: pointer;
+  padding: 2px 3px;
+  transition: transform 0.12s ease, color 0.12s ease;
+}
+
+.star-btn:hover {
+  transform: scale(1.18);
+}
+
+.star-btn.active {
+  color: #fbbf24;
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.38);
+}
+
 .divider { border: 0; border-top: 1px solid var(--border); margin: 18px 0; }
 
 .toast {

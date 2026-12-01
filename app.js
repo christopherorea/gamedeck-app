@@ -1048,7 +1048,7 @@ function openEditModal(id) {
   $("editPct").value = Math.round((g.completadoPct || 0) * 100);
   $("editPlanes").value = g.planes || "-";
   if ($("editCategoria")) $("editCategoria").value = g.categoriaHumor || inferCategory(g.nombre);
-  $("editCalif").value = g.calificacion || 0;
+  setStarRating(g.calificacion || 0);
   $("editImagen").value = g.imagenUrl || "";
   if ($("editHltbUrl")) $("editHltbUrl").value = "";
   resetDeleteGameBtn();
@@ -1471,6 +1471,26 @@ $("btnPickRandom").addEventListener("click", pickRandomMood);
     renderLibrary();
   })
 );
+
+function setStarRating(val) {
+  const rating = Math.max(0, Math.min(5, Math.round(Number(val) || 0)));
+  if ($("editCalif")) $("editCalif").value = rating;
+  document.querySelectorAll("#starPicker .star-btn").forEach((b) => {
+    b.classList.toggle("active", Number(b.dataset.star) <= rating);
+  });
+  if ($("starLabel")) {
+    $("starLabel").textContent = rating > 0 ? `${rating} / 5 ★` : "Sin calificar";
+  }
+}
+
+$("starPicker")?.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-star]");
+  if (!btn) return;
+  const clicked = Number(btn.dataset.star);
+  const current = Number($("editCalif")?.value || 0);
+  // Si vuelve a picar la misma estrella, limpia a 0
+  setStarRating(clicked === current ? 0 : clicked);
+});
 
 $("editPct").addEventListener("input", updatePctPreview);
 $("editDuracion").addEventListener("input", updatePctPreview);

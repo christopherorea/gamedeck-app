@@ -1,5 +1,6 @@
-const STORAGE_KEY_DATA = "gamedeck_local_data_v2";
+const STORAGE_KEY_DATA = "gamedeck_local_data_v3";
 const STORAGE_KEY_CFG = "gamedeck_api_cfg_v1";
+const STORAGE_KEY_WELCOME = "gamedeck_hide_welcome_v1";
 
 const state = {
   juegos: [],
@@ -167,6 +168,15 @@ async function loadInitialData() {
   }
   renderAll();
   checkUrlGameParam();
+  maybeShowWelcome();
+}
+
+function maybeShowWelcome() {
+  const hiddenPref = localStorage.getItem(STORAGE_KEY_WELCOME) === "1";
+  if ($("chkHideWelcome")) $("chkHideWelcome").checked = hiddenPref;
+  if (!hiddenPref && !state.config.apiUrl && state.juegos.length === 0) {
+    $("welcomeModal")?.classList.remove("hidden");
+  }
 }
 
 function renderAll() {
@@ -1437,6 +1447,23 @@ $("btnCopyNfcUrl").addEventListener("click", async () => {
   } catch {
     showToast(`URL NFC: ${nfcUrl}`);
   }
+});
+
+$("btnOpenHelp")?.addEventListener("click", () => {
+  if ($("chkHideWelcome")) $("chkHideWelcome").checked = localStorage.getItem(STORAGE_KEY_WELCOME) === "1";
+  $("welcomeModal")?.classList.remove("hidden");
+});
+
+$("chkHideWelcome")?.addEventListener("change", (e) => {
+  localStorage.setItem(STORAGE_KEY_WELCOME, e.target.checked ? "1" : "0");
+});
+
+$("btnWelcomeGoSettings")?.addEventListener("click", () => {
+  $("welcomeModal")?.classList.add("hidden");
+  document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+  document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+  document.querySelector('.tab[data-tab="settings"]')?.classList.add("active");
+  $("tab-settings")?.classList.add("active");
 });
 
 $("btnOpenAddConsole").addEventListener("click", () => openConsoleModal(""));

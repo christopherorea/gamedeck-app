@@ -25,6 +25,7 @@
 
       <div class="topbar-actions">
         <span id="syncBadge" class="badge badge-local" title="Estado de conexión">Modo Local</span>
+        <button id="btnOpenHelp" class="btn btn-ghost" title="Guía de uso y configuración">❓ Ayuda</button>
         <button id="btnSyncNow" class="btn btn-ghost" title="Sincronizar con Google Sheets">↻ Sincronizar</button>
         <button id="btnOpenAddGame" class="btn btn-primary">+ Nuevo Juego</button>
       </div>
@@ -697,6 +698,65 @@
           <button type="button" class="btn btn-ghost" data-close="consoleModal">Cancelar</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL: BIENVENIDA Y CONFIGURACIÓN -->
+  <div id="welcomeModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="welcomeModal"></div>
+    <div class="modal-card modal-welcome">
+      <div class="modal-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="brand-logo" style="width:40px;height:40px;font-size:16px;">GD</div>
+          <div>
+            <h2 style="margin:0;">Bienvenido a GameDeck Hub</h2>
+            <p class="muted" style="margin-top:2px;">Tu backlog phygital 100% stateless conectado a Google Sheets</p>
+          </div>
+        </div>
+        <button class="icon-btn" data-close="welcomeModal" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="welcome-grid">
+        <div class="welcome-step">
+          <span class="step-num">1</span>
+          <div>
+            <strong>Conecta tu Google Sheet</strong>
+            <p class="muted">Abre tu hoja con pestañas <code>Juegos</code>, <code>Consolas</code> y <code>WishList</code>, pega <code>apps-script/Code.gs</code> en <em>Extensiones → Apps Script</em> y despliégalo como <strong>Aplicación web</strong> (acceso: Cualquier usuario).</p>
+          </div>
+        </div>
+        <div class="welcome-step">
+          <span class="step-num">2</span>
+          <div>
+            <strong>Protege y vincula en 1 clic</strong>
+            <p class="muted">Opcional: pon una clave en <code>API_TOKEN</code> dentro de <code>Code.gs</code>. Luego pega tu URL y token en la pestaña <strong>Conexión</strong> (o abre <code>?api=TU_URL&amp;token=TU_CLAVE</code>).</p>
+          </div>
+        </div>
+        <div class="welcome-step">
+          <span class="step-num">3</span>
+          <div>
+            <strong>Úsalo en móvil y tarjetas NFC</strong>
+            <p class="muted">Instálalo desde Safari/Chrome (<em>Agregar a pantalla de inicio</em>) y graba <code>?id=J-001</code> en tus chips <code>NTAG215</code> para abrir cualquier juego al instante.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="welcome-features">
+        <span class="badge">📊 Dashboard con filtros</span>
+        <span class="badge">🎲 Ruleta "¿Qué juego hoy?"</span>
+        <span class="badge">🪪 Tarjeta NFC 3D al abrir</span>
+        <span class="badge">⚡ Importar horas desde HLTB</span>
+        <span class="badge">⭐ WishList y Consolas/PC</span>
+      </div>
+
+      <label class="checkbox-inline" style="margin:12px 0;">
+        <input type="checkbox" id="chkHideWelcome" />
+        No volver a mostrar automáticamente al inicio
+      </label>
+
+      <div class="form-actions">
+        <button type="button" id="btnWelcomeGoSettings" class="btn btn-primary">⚙️ Configurar Google Sheets</button>
+        <button type="button" id="btnWelcomeExplore" class="btn btn-ghost" data-close="welcomeModal">🚀 Empezar a usar</button>
+      </div>
     </div>
   </div>
 

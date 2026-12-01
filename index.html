@@ -10,62 +10,68 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261201d" />
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
         <div class="brand-logo">GD</div>
-        <div>
+        <div class="brand-text">
           <h1>GameDeck Hub</h1>
-          <p class="subtitle">Backlog Phygital &amp; Sync con Google Sheets</p>
+          <p class="subtitle" data-i18n="subtitle">Backlog Phygital &amp; Sync con Google Sheets</p>
         </div>
       </div>
 
       <div class="topbar-actions">
-        <span id="syncBadge" class="badge badge-local" title="Estado de conexión">Modo Local</span>
-        <select id="langSelect" class="lang-select" aria-label="Language">
+        <span id="syncBadge" class="badge badge-local" data-i18n-title="connStatusTitle" title="Estado de conexión">Modo Local</span>
+        <select id="langSelect" class="lang-select" aria-label="Idioma / Language">
           <option value="es">🌐 ES</option>
           <option value="en">🌐 EN</option>
           <option value="pt">🌐 PT</option>
         </select>
-        <button id="btnOpenHelp" class="btn btn-ghost" data-i18n="helpBtn" title="Guía de uso y configuración">❓ Ayuda</button>
-        <button id="btnSyncNow" class="btn btn-ghost" data-i18n="syncBtn" title="Sincronizar con Google Sheets">↻ Sincronizar</button>
-        <button id="btnOpenAddGame" class="btn btn-primary" data-i18n="newGameBtn">+ Nuevo Juego</button>
+        <button type="button" id="btnOpenHelp" class="btn btn-ghost btn-topbar-icon" data-i18n-title="helpTitle" title="Guía de uso y configuración">
+          <span aria-hidden="true">❓</span><span class="hide-mobile" data-i18n="helpLabel">Ayuda</span>
+        </button>
+        <button type="button" id="btnSyncNow" class="btn btn-ghost btn-topbar-icon" data-i18n-title="syncTitle" title="Sincronizar con Google Sheets">
+          <span aria-hidden="true">↻</span><span class="hide-mobile" data-i18n="syncLabel">Sincronizar</span>
+        </button>
+        <button type="button" id="btnOpenAddGame" class="btn btn-primary btn-topbar-cta">
+          <span>+</span> <span class="hide-mobile" data-i18n="newGameLabel">Nuevo Juego</span><span class="only-mobile-inline" data-i18n="newGameShort">Juego</span>
+        </button>
       </div>
     </header>
 
     <nav class="tabs" aria-label="Secciones">
-      <button class="tab active" data-tab="dashboard">
+      <button type="button" class="tab active" data-tab="dashboard">
         <span class="tab-icon" aria-hidden="true">📊</span>
         <span class="tab-label-full" data-i18n="tabDash">Dashboard</span>
         <span class="tab-label-short" data-i18n="tabDashShort">Inicio</span>
       </button>
-      <button class="tab" data-tab="mood">
+      <button type="button" class="tab" data-tab="mood">
         <span class="tab-icon" aria-hidden="true">🎲</span>
         <span class="tab-label-full" data-i18n="tabMood">¿Qué juego hoy?</span>
         <span class="tab-label-short" data-i18n="tabMoodShort">¿Hoy?</span>
       </button>
-      <button class="tab" data-tab="library">
+      <button type="button" class="tab" data-tab="library">
         <span class="tab-icon" aria-hidden="true">🪪</span>
         <span class="tab-label-full" data-i18n="tabLib">Biblioteca</span>
         <span class="tab-label-short" data-i18n="tabLibShort">Deck</span>
         <span id="libraryCount" class="pill">0</span>
       </button>
-      <button class="tab" data-tab="wishlist">
+      <button type="button" class="tab" data-tab="wishlist">
         <span class="tab-icon" aria-hidden="true">⭐</span>
         <span class="tab-label-full" data-i18n="tabWish">WishList</span>
         <span class="tab-label-short" data-i18n="tabWishShort">Wish</span>
         <span id="wishlistCount" class="pill">0</span>
       </button>
-      <button class="tab" data-tab="consolas">
+      <button type="button" class="tab" data-tab="consolas">
         <span class="tab-icon" aria-hidden="true">🎮</span>
         <span class="tab-label-full" data-i18n="tabConsoles">Consolas y Cuentas</span>
         <span class="tab-label-short" data-i18n="tabConsolesShort">Consolas</span>
         <span id="consolesCount" class="pill">0</span>
       </button>
-      <button class="tab" data-tab="settings">
+      <button type="button" class="tab" data-tab="settings">
         <span class="tab-icon" aria-hidden="true">⚙️</span>
         <span class="tab-label-full" data-i18n="tabSync">Conexión</span>
         <span class="tab-label-short" data-i18n="tabSyncShort">Sync</span>
@@ -78,73 +84,73 @@
         <div class="card toolbar-card">
           <div class="toolbar-top">
             <div class="segmented" id="dashPlayerPills" role="group" aria-label="Filtrar por jugador">
-              <button type="button" class="seg-btn active" data-player="ALL">Todos</button>
+              <button type="button" class="seg-btn active" data-player="ALL" data-i18n="optAllMale">Todos</button>
               <button type="button" class="seg-btn" data-player="Chris">Chris</button>
               <button type="button" class="seg-btn" data-player="Edith">Edith</button>
-              <button type="button" class="seg-btn" data-player="Otro">Otro</button>
+              <button type="button" class="seg-btn" data-player="Otro" data-i18n="optOther">Otro</button>
             </div>
             <select id="dashPlayer" class="hidden" aria-hidden="true">
-              <option value="ALL">Todos</option>
+              <option value="ALL" data-i18n="optAllMale">Todos</option>
               <option value="Chris">Chris</option>
               <option value="Edith">Edith</option>
-              <option value="Otro">Otro</option>
+              <option value="Otro" data-i18n="optOther">Otro</option>
             </select>
 
             <div class="toolbar-actions">
               <button type="button" id="btnToggleDashFilters" class="btn btn-ghost btn-sm mobile-filter-btn">
-                🎛️ Filtros <span id="dashFilterBadge" class="pill hidden">0</span>
+                <span data-i18n="filtersBtn">🎛️ Filtros</span> <span id="dashFilterBadge" class="pill hidden">0</span>
               </button>
-              <button type="button" id="btnDashReset" class="btn btn-ghost btn-sm" title="Restablecer filtros">↺ Limpiar</button>
+              <button type="button" id="btnDashReset" class="btn btn-ghost btn-sm" data-i18n="resetBtn" data-i18n-title="resetTitle" title="Restablecer filtros">↺ Limpiar</button>
             </div>
           </div>
 
           <div id="dashFiltersDrawer" class="toolbar-drawer">
             <div class="filter-group five-cols">
               <label class="filter-field">
-                <span>Consola</span>
+                <span data-i18n="lblConsole">Consola</span>
                 <select id="dashConsole">
-                  <option value="ALL">Todas</option>
+                  <option value="ALL" data-i18n="optAllFem">Todas</option>
                 </select>
               </label>
               <label class="filter-field">
-                <span>Género</span>
+                <span data-i18n="lblGenre">Género</span>
                 <select id="dashCategory">
-                  <option value="ALL">Todos</option>
-                  <option value="Acción / Hack & Slash">Acción / Hack &amp; Slash</option>
-                  <option value="Aventura / Mundo Abierto">Aventura / Mundo Abierto</option>
-                  <option value="RPG">RPG</option>
-                  <option value="Plataformas / Metroidvania">Plataformas / Metroidvania</option>
-                  <option value="Shooter / Arcade">Shooter / Arcade</option>
-                  <option value="Terror / Survival">Terror / Survival</option>
-                  <option value="Lucha / Peleas">Lucha / Peleas</option>
-                  <option value="Party / Casual / Sim">Party / Casual / Sim</option>
-                  <option value="Carreras / Deportes">Carreras / Deportes</option>
+                  <option value="ALL" data-i18n="optAllMale">Todos</option>
+                  <option value="Acción / Hack & Slash" data-i18n="catAction">Acción / Hack &amp; Slash</option>
+                  <option value="Aventura / Mundo Abierto" data-i18n="catAdventure">Aventura / Mundo Abierto</option>
+                  <option value="RPG" data-i18n="catRpg">RPG</option>
+                  <option value="Plataformas / Metroidvania" data-i18n="catPlatform">Plataformas / Metroidvania</option>
+                  <option value="Shooter / Arcade" data-i18n="catShooter">Shooter / Arcade</option>
+                  <option value="Terror / Survival" data-i18n="catHorror">Terror / Survival</option>
+                  <option value="Lucha / Peleas" data-i18n="catFight">Lucha / Peleas</option>
+                  <option value="Party / Casual / Sim" data-i18n="catParty">Party / Casual / Sim</option>
+                  <option value="Carreras / Deportes" data-i18n="catRacing">Carreras / Deportes</option>
                 </select>
               </label>
               <label class="filter-field">
-                <span>Sección / Plan</span>
+                <span data-i18n="lblSectionPlan">Sección / Plan</span>
                 <select id="dashPlan">
-                  <option value="ALL">Todos</option>
-                  <option value="ACTIVE">Activos (sin Ignorar)</option>
-                  <option value="Finalizar base">Finalizar base</option>
-                  <option value="-">Sin plan (-)</option>
-                  <option value="Ignorar">Ignorar</option>
+                  <option value="ALL" data-i18n="optAllMale">Todos</option>
+                  <option value="ACTIVE" data-i18n="optPlanActive">Activos (sin Ignorar)</option>
+                  <option value="Finalizar base" data-i18n="optPlanBase">Finalizar base</option>
+                  <option value="-" data-i18n="optPlanNone">Sin plan (-)</option>
+                  <option value="Ignorar" data-i18n="optPlanIgnore">Ignorar</option>
                 </select>
               </label>
               <label class="filter-field">
-                <span>Estatus</span>
+                <span data-i18n="lblStatus">Estatus</span>
                 <select id="dashStatus">
-                  <option value="ALL">Todos</option>
-                  <option value="Pendiente">Pendiente</option>
-                  <option value="Terminado">Terminado</option>
+                  <option value="ALL" data-i18n="optAllMale">Todos</option>
+                  <option value="Pendiente" data-i18n="optPending">Pendiente</option>
+                  <option value="Terminado" data-i18n="optFinished">Terminado</option>
                 </select>
               </label>
               <label class="filter-field">
-                <span>Hardware</span>
+                <span data-i18n="lblHardware">Hardware</span>
                 <select id="dashConsoleStatus">
-                  <option value="ACTIVE" selected>Solo Activas</option>
-                  <option value="ALL">Activas + Vendidas</option>
-                  <option value="SOLD">Solo Vendidas</option>
+                  <option value="ACTIVE" selected data-i18n="optHwActive">Solo Activas</option>
+                  <option value="ALL" data-i18n="optHwAll">Activas + Vendidas</option>
+                  <option value="SOLD" data-i18n="optHwSold">Solo Vendidas</option>
                 </select>
               </label>
             </div>
@@ -155,11 +161,11 @@
 
         <div class="dashboard-split">
           <div class="card">
-            <h2>Por Consola (Pendientes e Inversión)</h2>
+            <h2 data-i18n="byConsoleTitle">Por Consola (Pendientes e Inversión)</h2>
             <div id="consoleBreakdown" class="breakdown-list"></div>
           </div>
           <div class="card">
-            <h2>Por Jugador (Horas Pendientes)</h2>
+            <h2 data-i18n="byPlayerTitle">Por Jugador (Horas Pendientes)</h2>
             <div id="playerBreakdown" class="breakdown-list"></div>
           </div>
         </div>
@@ -172,14 +178,14 @@
             </div>
             <div class="sort-pill-group">
               <select id="dashSortBy" class="select-compact" aria-label="Ordenar prioridad por">
-                <option value="progress">% Completado</option>
-                <option value="remaining">Tiempo restante</option>
-                <option value="duration">Duración total</option>
-                <option value="cost">Costo ($)</option>
-                <option value="name">Nombre</option>
+                <option value="progress" data-i18n="sortProgress">% Completado</option>
+                <option value="remaining" data-i18n="sortRemaining">Tiempo restante</option>
+                <option value="duration" data-i18n="sortDuration">Duración total</option>
+                <option value="cost" data-i18n="sortCost">Costo ($)</option>
+                <option value="name" data-i18n="sortName">Nombre</option>
                 <option value="id">ID</option>
               </select>
-              <button type="button" id="btnDashSortDir" class="btn btn-ghost btn-sm sort-dir-btn" title="Cambiar orden Mayor/Menor">↓ Mayor</button>
+              <button type="button" id="btnDashSortDir" class="btn btn-ghost btn-sm sort-dir-btn" title="Cambiar orden">↓ Mayor</button>
               <select id="dashSortDir" class="hidden" aria-hidden="true">
                 <option value="desc" selected>desc</option>
                 <option value="asc">asc</option>
@@ -193,47 +199,47 @@
       <!-- ¿QUÉ JUEGO HOY? -->
       <section id="tab-mood" class="tab-panel">
         <div class="card mood-box">
-          <h2>Selector "Cero Culpa" · ¿Qué se te antoja hoy?</h2>
-          <p class="muted">Elige tu humor, jugador y tiempo disponible. Si no te decides, gira la ruleta.</p>
+          <h2 data-i18n="moodTitle">Selector "Cero Culpa" · ¿Qué se te antoja hoy?</h2>
+          <p class="muted" data-i18n="moodDesc">Elige tu género, jugador y tiempo disponible. Si no te decides, gira la ruleta.</p>
 
           <div class="filters-grid">
             <label>
-              Jugador
+              <span data-i18n="lblPlayer">Jugador</span>
               <select id="moodPlayer">
-                <option value="ALL">Todos</option>
+                <option value="ALL" data-i18n="optAllMale">Todos</option>
                 <option value="Chris" selected>Chris</option>
                 <option value="Edith">Edith</option>
-                <option value="Otro">Otro</option>
+                <option value="Otro" data-i18n="optOther">Otro</option>
               </select>
             </label>
             <label>
-              Consola
+              <span data-i18n="lblConsole">Consola</span>
               <select id="moodConsole">
-                <option value="ALL">Todas</option>
+                <option value="ALL" data-i18n="optAllFem">Todas</option>
               </select>
             </label>
             <label>
-              Género
+              <span data-i18n="lblGenre">Género</span>
               <select id="moodCategory">
-                <option value="ALL">Cualquiera</option>
-                <option value="Acción / Hack & Slash">Acción / Hack &amp; Slash</option>
-                <option value="Aventura / Mundo Abierto">Aventura / Mundo Abierto</option>
-                <option value="RPG">RPG</option>
-                <option value="Plataformas / Metroidvania">Plataformas / Metroidvania</option>
-                <option value="Shooter / Arcade">Shooter / Arcade</option>
-                <option value="Terror / Survival">Terror / Survival</option>
-                <option value="Lucha / Peleas">Lucha / Peleas</option>
-                <option value="Party / Casual / Sim">Party / Casual / Sim</option>
-                <option value="Carreras / Deportes">Carreras / Deportes</option>
+                <option value="ALL" data-i18n="optAny">Cualquiera</option>
+                <option value="Acción / Hack & Slash" data-i18n="catAction">Acción / Hack &amp; Slash</option>
+                <option value="Aventura / Mundo Abierto" data-i18n="catAdventure">Aventura / Mundo Abierto</option>
+                <option value="RPG" data-i18n="catRpg">RPG</option>
+                <option value="Plataformas / Metroidvania" data-i18n="catPlatform">Plataformas / Metroidvania</option>
+                <option value="Shooter / Arcade" data-i18n="catShooter">Shooter / Arcade</option>
+                <option value="Terror / Survival" data-i18n="catHorror">Terror / Survival</option>
+                <option value="Lucha / Peleas" data-i18n="catFight">Lucha / Peleas</option>
+                <option value="Party / Casual / Sim" data-i18n="catParty">Party / Casual / Sim</option>
+                <option value="Carreras / Deportes" data-i18n="catRacing">Carreras / Deportes</option>
               </select>
             </label>
             <label>
-              Tiempo restante
+              <span data-i18n="lblRemainingTime">Tiempo restante</span>
               <select id="moodTime">
-                <option value="ALL">Cualquier duración</option>
-                <option value="SHORT">Corto (≤ 8 hrs restantes)</option>
-                <option value="MEDIUM">Medio (8 a 25 hrs)</option>
-                <option value="LONG">Largo (+25 hrs)</option>
+                <option value="ALL" data-i18n="optTimeAny">Cualquier duración</option>
+                <option value="SHORT" data-i18n="optTimeShort">Corto (≤ 8 hrs restantes)</option>
+                <option value="MEDIUM" data-i18n="optTimeMed">Medio (8 a 25 hrs)</option>
+                <option value="LONG" data-i18n="optTimeLong">Largo (+25 hrs)</option>
               </select>
             </label>
           </div>
@@ -241,9 +247,9 @@
           <div class="mood-actions">
             <label class="checkbox-inline">
               <input type="checkbox" id="moodOnlyBase" />
-              Solo marcados como "Finalizar base"
+              <span data-i18n="moodOnlyBase">Solo marcados como "Finalizar base"</span>
             </label>
-            <button id="btnPickRandom" class="btn btn-accent">🎲 ¡Sorpréndeme!</button>
+            <button type="button" id="btnPickRandom" class="btn btn-accent" data-i18n="moodSurprise">🎲 ¡Sorpréndeme!</button>
           </div>
         </div>
 
@@ -257,21 +263,21 @@
           <div class="toolbar-top library-top">
             <div class="search-box">
               <span class="search-icon" aria-hidden="true">🔍</span>
-              <input type="search" id="searchInput" placeholder="Buscar por nombre o ID (ej. J-066, Zelda...)" />
+              <input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Buscar por nombre o ID (ej. J-066, Zelda...)" />
             </div>
 
             <div class="toolbar-actions library-controls">
               <div class="sort-pill-group">
                 <select id="sortBy" class="select-compact" aria-label="Ordenar biblioteca por">
-                  <option value="id">ID / Recientes</option>
-                  <option value="progress">% Completado</option>
-                  <option value="remaining">Tiempo restante</option>
-                  <option value="duration">Duración total</option>
-                  <option value="cost">Costo ($)</option>
-                  <option value="rating">Calificación</option>
-                  <option value="name">Nombre</option>
+                  <option value="id" data-i18n="sortRecent">ID / Recientes</option>
+                  <option value="progress" data-i18n="sortProgress">% Completado</option>
+                  <option value="remaining" data-i18n="sortRemaining">Tiempo restante</option>
+                  <option value="duration" data-i18n="sortDuration">Duración total</option>
+                  <option value="cost" data-i18n="sortCost">Costo ($)</option>
+                  <option value="rating" data-i18n="sortRating">Calificación</option>
+                  <option value="name" data-i18n="sortName">Nombre</option>
                 </select>
-                <button type="button" id="btnLibSortDir" class="btn btn-ghost btn-sm sort-dir-btn" title="Cambiar orden Mayor/Menor">↓ Mayor</button>
+                <button type="button" id="btnLibSortDir" class="btn btn-ghost btn-sm sort-dir-btn" title="Cambiar orden">↓ Mayor</button>
                 <select id="sortDir" class="hidden" aria-hidden="true">
                   <option value="desc" selected>desc</option>
                   <option value="asc">asc</option>
@@ -279,9 +285,9 @@
               </div>
 
               <button type="button" id="btnToggleLibFilters" class="btn btn-ghost btn-sm mobile-filter-btn">
-                🎛️ Filtros <span id="libFilterBadge" class="pill hidden">0</span>
+                <span data-i18n="filtersBtn">🎛️ Filtros</span> <span id="libFilterBadge" class="pill hidden">0</span>
               </button>
-              <button type="button" id="btnFlipAllCards" class="btn btn-ghost btn-sm hidden" title="Girar todas las cartas en 3D">🪙 Voltear</button>
+              <button type="button" id="btnFlipAllCards" class="btn btn-ghost btn-sm hidden" data-i18n="flipAllBtn" title="Girar todas las cartas en 3D">🪙 Voltear</button>
               <button type="button" id="btnToggleNfcView" class="btn btn-accent btn-sm">🪪 Vista Tarjeta NFC</button>
             </div>
           </div>
@@ -289,35 +295,35 @@
           <div id="libFiltersDrawer" class="toolbar-drawer">
             <div class="filter-group four-cols">
               <label class="filter-field">
-                <span>Jugador</span>
+                <span data-i18n="lblPlayer">Jugador</span>
                 <select id="filterPlayer">
-                  <option value="ALL">Todos</option>
+                  <option value="ALL" data-i18n="optAllMale">Todos</option>
                   <option value="Chris">Chris</option>
                   <option value="Edith">Edith</option>
-                  <option value="Otro">Otro</option>
+                  <option value="Otro" data-i18n="optOther">Otro</option>
                 </select>
               </label>
               <label class="filter-field">
-                <span>Consola</span>
+                <span data-i18n="lblConsole">Consola</span>
                 <select id="filterConsole">
-                  <option value="ALL">Todas</option>
+                  <option value="ALL" data-i18n="optAllFem">Todas</option>
                 </select>
               </label>
               <label class="filter-field">
-                <span>Estatus</span>
+                <span data-i18n="lblStatus">Estatus</span>
                 <select id="filterStatus">
-                  <option value="ALL">Todos</option>
-                  <option value="Pendiente">Pendiente</option>
-                  <option value="Terminado">Terminado</option>
+                  <option value="ALL" data-i18n="optAllMale">Todos</option>
+                  <option value="Pendiente" data-i18n="optPending">Pendiente</option>
+                  <option value="Terminado" data-i18n="optFinished">Terminado</option>
                 </select>
               </label>
               <label class="filter-field">
-                <span>Plan</span>
+                <span data-i18n="lblPlan">Plan</span>
                 <select id="filterPlan">
-                  <option value="ALL">Todos</option>
-                  <option value="Finalizar base">Finalizar base</option>
-                  <option value="-">Sin plan (-)</option>
-                  <option value="Ignorar">Ignorar</option>
+                  <option value="ALL" data-i18n="optAllMale">Todos</option>
+                  <option value="Finalizar base" data-i18n="optPlanBase">Finalizar base</option>
+                  <option value="-" data-i18n="optPlanNone">Sin plan (-)</option>
+                  <option value="Ignorar" data-i18n="optPlanIgnore">Ignorar</option>
                 </select>
               </label>
             </div>
@@ -333,10 +339,10 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2>WishList</h2>
+              <h2 data-i18n="tabWish">WishList</h2>
               <p class="muted" id="wishlistSummary">Total estimado: $0</p>
             </div>
-            <button id="btnOpenAddWish" class="btn btn-primary">+ Agregar a WishList</button>
+            <button type="button" id="btnOpenAddWish" class="btn btn-primary" data-i18n="addWishBtn">+ Agregar a WishList</button>
           </div>
           <div id="wishlistGrid" class="wishlist-list"></div>
         </div>
@@ -347,10 +353,10 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2>Consolas, PC y Cuentas</h2>
+              <h2 data-i18n="consolesTitle">Consolas, PC y Cuentas</h2>
               <p class="muted" id="consolesSummary">Administra tus consolas físicas y cuentas digitales (PC, Steam, Game Pass, etc.).</p>
             </div>
-            <button id="btnOpenAddConsole" class="btn btn-primary">+ Agregar Consola / Cuenta</button>
+            <button type="button" id="btnOpenAddConsole" class="btn btn-primary" data-i18n="addConsoleBtn">+ Agregar Consola / Cuenta</button>
           </div>
           <div id="consolesGrid" class="wishlist-list"></div>
         </div>
@@ -359,45 +365,44 @@
       <!-- CONEXIÓN / SETTINGS -->
       <section id="tab-settings" class="tab-panel">
         <div class="card settings-card">
-          <h2>Conexión en Vivo con Google Sheets ("Mis Juegos")</h2>
-          <p class="muted">
-            Sin URL configurada, la app funciona en <strong>Modo Local</strong> usando una copia de tus 203 juegos guardada en tu navegador.
-            Para leer y guardar cambios directamente en tu Google Sheet, pega aquí la URL de tu Web App de Google Apps Script.
+          <h2 data-i18n="settingsTitle">Conexión en Vivo con Google Sheets ("Mis Juegos")</h2>
+          <p class="muted" data-i18n="settingsDesc">
+            Sin URL configurada, la app funciona en Modo Local guardando tus datos únicamente en este navegador (100% stateless). Para leer y guardar cambios directamente en tu Google Sheet, pega aquí la URL de tu Web App de Google Apps Script.
           </p>
 
-          <form id="settingsForm" class="form-stack">
+          <form id="settingsForm" class="form-stack" style="margin-top:14px">
             <label>
-              URL del Web App (Google Apps Script)
+              <span data-i18n="lblApiUrl">URL del Web App (Google Apps Script)</span>
               <input type="url" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
             </label>
             <label>
-              API Token (opcional, solo si definiste API_TOKEN en Code.gs)
-              <input type="password" id="apiTokenInput" placeholder="Dejar vacío si no usas token" />
+              <span data-i18n="lblApiToken">API Token (opcional, solo si definiste API_TOKEN en Code.gs)</span>
+              <input type="password" id="apiTokenInput" data-i18n-placeholder="phApiToken" placeholder="Dejar vacío si no usas token" />
             </label>
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary">Guardar y Sincronizar</button>
-              <button type="button" id="btnTestConn" class="btn btn-ghost">Probar conexión</button>
-              <button type="button" id="btnDisconnect" class="btn btn-danger-ghost">Volver a Modo Local</button>
+              <button type="submit" class="btn btn-primary" data-i18n="btnSaveSync">Guardar y Sincronizar</button>
+              <button type="button" id="btnTestConn" class="btn btn-ghost" data-i18n="btnTestConn">Probar conexión</button>
+              <button type="button" id="btnDisconnect" class="btn btn-danger-ghost" data-i18n="btnLocalMode">Volver a Modo Local</button>
             </div>
           </form>
 
           <hr class="divider" />
 
-          <h3>Portadas Automáticas (HowLongToBeat / Wikipedia)</h3>
-          <p class="muted" style="margin-bottom:10px">
-            Completa automáticamente portadas faltantes usando <strong>HowLongToBeat</strong> (cuando tienes conectado tu Apps Script o servidor local) y Wikipedia / CheapShark.
+          <h3 data-i18n="coversTitle">Portadas Automáticas (HowLongToBeat / Wikipedia)</h3>
+          <p class="muted" style="margin-bottom:10px" data-i18n="coversDesc">
+            Completa automáticamente portadas faltantes usando HowLongToBeat (cuando tienes conectado tu Apps Script) y Wikipedia / CheapShark.
           </p>
           <div class="form-actions">
-            <button type="button" id="btnFetchMissingCovers" class="btn btn-primary">✨ Buscar portadas faltantes</button>
+            <button type="button" id="btnFetchMissingCovers" class="btn btn-primary" data-i18n="btnFetchCovers">✨ Buscar portadas faltantes</button>
             <span id="coverProgress" class="muted" style="align-self:center"></span>
           </div>
 
           <hr class="divider" />
 
-          <h3>Respaldo y Exportación</h3>
+          <h3 data-i18n="backupTitle">Respaldo y Exportación</h3>
           <div class="form-actions">
-            <button id="btnExportCsv" class="btn btn-ghost">⬇ Descargar CSV (Juegos)</button>
-            <button id="btnResetLocal" class="btn btn-danger-ghost">Restaurar copia local original</button>
+            <button type="button" id="btnExportCsv" class="btn btn-ghost" data-i18n="btnExportCsv">⬇ Descargar CSV (Juegos)</button>
+            <button type="button" id="btnResetLocal" class="btn btn-danger-ghost" data-i18n="btnResetLocal">Limpiar caché local</button>
           </div>
         </div>
       </section>
@@ -411,17 +416,17 @@
       <!-- PANEL IZQUIERDO (WEB) / VISTA PREVIEW (MÓVIL): TARJETA NFC 3D EN VIVO -->
       <aside class="modal-preview-pane">
         <div class="preview-mobile-topbar">
-          <span class="badge badge-id">Vista Previa 3D</span>
+          <span class="badge badge-id" data-i18n="previewBadge">Vista Previa 3D</span>
           <button type="button" class="icon-btn" data-close="gameModal" aria-label="Cerrar">✕</button>
         </div>
 
         <div id="liveCardMount" class="live-card-stage"></div>
 
         <div class="preview-controls">
-          <button type="button" id="btnFlipPreviewCard" class="btn btn-ghost btn-sm">🪙 Girar Frente / Reverso</button>
-          <button type="button" id="btnBackToFormMobile" class="btn btn-primary btn-sm mobile-only-btn">✏️ Volver al Formulario</button>
+          <button type="button" id="btnFlipPreviewCard" class="btn btn-ghost btn-sm" data-i18n="btnFlipCard">🪙 Girar Frente / Reverso</button>
+          <button type="button" id="btnBackToFormMobile" class="btn btn-primary btn-sm mobile-only-btn" data-i18n="btnBackForm">✏️ Volver al Formulario</button>
         </div>
-        <p class="preview-hint">Se actualiza en tiempo real · Toca o mueve la carta en 3D</p>
+        <p class="preview-hint" data-i18n="previewHint">Se actualiza en tiempo real · Toca o mueve la carta en 3D</p>
       </aside>
 
       <!-- PANEL DERECHO (WEB) / PRIMERA VISTA (MÓVIL): FORMULARIO DE EDICIÓN -->
@@ -432,122 +437,122 @@
             <h2 id="modalGameTitle" style="margin:6px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Nombre del juego</h2>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-            <button type="button" id="btnShowPreviewMobile" class="btn btn-accent btn-sm mobile-only-btn">🪪 Ver Preview</button>
-            <button class="icon-btn" data-close="gameModal" aria-label="Cerrar">✕</button>
+            <button type="button" id="btnShowPreviewMobile" class="btn btn-accent btn-sm mobile-only-btn" data-i18n="btnSeePreview">🪪 Ver Preview</button>
+            <button type="button" class="icon-btn" data-close="gameModal" aria-label="Cerrar">✕</button>
           </div>
         </div>
 
         <form id="editGameForm" class="form-stack">
           <input type="hidden" id="editId" />
           <label>
-            Nombre del juego
+            <span data-i18n="lblGameName">Nombre del juego</span>
             <input type="text" id="editNombre" required />
           </label>
           <div class="form-row">
             <label>
-              Consola
+              <span data-i18n="lblConsole">Consola</span>
               <input type="text" id="editConsola" required />
             </label>
             <label>
-              Propietario
+              <span data-i18n="lblOwner">Propietario</span>
               <select id="editPropietario">
                 <option value="Chris">Chris</option>
                 <option value="Edith">Edith</option>
-                <option value="Otro">Otro</option>
+                <option value="Otro" data-i18n="optOther">Otro</option>
               </select>
             </label>
           </div>
 
           <div class="form-row">
             <label>
-              Duración total (hrs)
+              <span data-i18n="lblTotalDuration">Duración total (hrs)</span>
               <div style="display:flex;gap:6px;">
                 <input type="number" step="1" min="0" id="editDuracion" style="flex:1" />
-                <button type="button" id="btnImportHltb" class="btn btn-accent btn-sm" title="Obtener horas y portada directo desde HowLongToBeat">⚡ HLTB</button>
+                <button type="button" id="btnImportHltb" class="btn btn-accent btn-sm" title="HowLongToBeat">⚡ HLTB</button>
               </div>
             </label>
             <label>
-              Costo ($ MXN)
+              <span data-i18n="lblCostMxn">Costo ($ MXN)</span>
               <input type="number" step="1" min="0" id="editCosto" />
             </label>
           </div>
 
           <label>
-            Avance: <strong id="editPctLabel">0%</strong> (<span id="editRestanteLabel">0 hrs</span> restantes)
+            <span><span data-i18n="lblProgress">Avance</span>: <strong id="editPctLabel">0%</strong> (<span id="editRestanteLabel">0 hrs</span> <span data-i18n="lblRemainingSuffix">restantes</span>)</span>
             <input type="range" id="editPct" min="0" max="100" step="1" />
             <div class="quick-pct">
               <button type="button" class="chip" data-pct="0">0%</button>
               <button type="button" class="chip" data-pct="25">25%</button>
               <button type="button" class="chip" data-pct="50">50%</button>
               <button type="button" class="chip" data-pct="75">75%</button>
-              <button type="button" class="chip chip-win" data-pct="100">100% Terminado</button>
+              <button type="button" class="chip chip-win" data-pct="100" data-i18n="chip100">100% Terminado</button>
             </div>
           </label>
 
           <div class="form-row">
             <label>
-              Planes
+              <span data-i18n="lblPlan">Plan</span>
               <select id="editPlanes">
-                <option value="-">Sin plan (-)</option>
-                <option value="Finalizar base">Finalizar base</option>
-                <option value="Ignorar">Ignorar</option>
+                <option value="-" data-i18n="optPlanNone">Sin plan (-)</option>
+                <option value="Finalizar base" data-i18n="optPlanBase">Finalizar base</option>
+                <option value="Ignorar" data-i18n="optPlanIgnore">Ignorar</option>
               </select>
             </label>
             <label>
-              Género
+              <span data-i18n="lblGenre">Género</span>
               <select id="editCategoria">
-                <option value="Acción / Hack & Slash">Acción / Hack &amp; Slash</option>
-                <option value="Aventura / Mundo Abierto">Aventura / Mundo Abierto</option>
-                <option value="RPG">RPG</option>
-                <option value="Plataformas / Metroidvania">Plataformas / Metroidvania</option>
-                <option value="Shooter / Arcade">Shooter / Arcade</option>
-                <option value="Terror / Survival">Terror / Survival</option>
-                <option value="Lucha / Peleas">Lucha / Peleas</option>
-                <option value="Party / Casual / Sim">Party / Casual / Sim</option>
-                <option value="Carreras / Deportes">Carreras / Deportes</option>
+                <option value="Acción / Hack & Slash" data-i18n="catAction">Acción / Hack &amp; Slash</option>
+                <option value="Aventura / Mundo Abierto" data-i18n="catAdventure">Aventura / Mundo Abierto</option>
+                <option value="RPG" data-i18n="catRpg">RPG</option>
+                <option value="Plataformas / Metroidvania" data-i18n="catPlatform">Plataformas / Metroidvania</option>
+                <option value="Shooter / Arcade" data-i18n="catShooter">Shooter / Arcade</option>
+                <option value="Terror / Survival" data-i18n="catHorror">Terror / Survival</option>
+                <option value="Lucha / Peleas" data-i18n="catFight">Lucha / Peleas</option>
+                <option value="Party / Casual / Sim" data-i18n="catParty">Party / Casual / Sim</option>
+                <option value="Carreras / Deportes" data-i18n="catRacing">Carreras / Deportes</option>
               </select>
             </label>
           </div>
 
           <label>
-            Calificación
+            <span data-i18n="lblRating">Calificación</span>
             <input type="hidden" id="editCalif" value="0" />
             <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Calificación">
-              <button type="button" class="star-btn" data-star="1" aria-label="1 estrella">★</button>
-              <button type="button" class="star-btn" data-star="2" aria-label="2 estrellas">★</button>
-              <button type="button" class="star-btn" data-star="3" aria-label="3 estrellas">★</button>
-              <button type="button" class="star-btn" data-star="4" aria-label="4 estrellas">★</button>
-              <button type="button" class="star-btn" data-star="5" aria-label="5 estrellas">★</button>
+              <button type="button" class="star-btn" data-star="1" aria-label="1 ★">★</button>
+              <button type="button" class="star-btn" data-star="2" aria-label="2 ★">★</button>
+              <button type="button" class="star-btn" data-star="3" aria-label="3 ★">★</button>
+              <button type="button" class="star-btn" data-star="4" aria-label="4 ★">★</button>
+              <button type="button" class="star-btn" data-star="5" aria-label="5 ★">★</button>
               <span id="starLabel" class="muted" style="margin-left:8px;font-size:0.82rem;">Sin calificar</span>
             </div>
           </label>
 
           <label>
-            URL de HowLongToBeat (opcional, para importar directo)
+            <span data-i18n="lblHltbUrl">URL de HowLongToBeat (opcional, para importar directo)</span>
             <div class="input-action-row">
               <input type="url" id="editHltbUrl" placeholder="https://howlongtobeat.com/game/129956" />
-              <button type="button" id="btnImportHltbUrl" class="btn btn-ghost btn-sm">⚡ Importar</button>
+              <button type="button" id="btnImportHltbUrl" class="btn btn-ghost btn-sm" data-i18n="btnImportUrl">⚡ Importar</button>
             </div>
           </label>
 
           <label>
-            URL de Imagen / Portada
+            <span data-i18n="lblCoverUrl">URL de Imagen / Portada</span>
             <div class="input-action-row">
               <input type="url" id="editImagen" placeholder="https://..." />
               <div class="input-action-btns">
-                <button type="button" id="btnPasteCover" class="btn btn-ghost btn-sm" title="Pegar URL del portapapeles">📋 Pegar</button>
-                <button type="button" id="btnFindCover" class="btn btn-ghost btn-sm" title="Buscar portada automática">🔍 Buscar</button>
+                <button type="button" id="btnPasteCover" class="btn btn-ghost btn-sm" data-i18n="btnPaste">📋 Pegar</button>
+                <button type="button" id="btnFindCover" class="btn btn-ghost btn-sm" data-i18n="btnSearch">🔍 Buscar</button>
               </div>
             </div>
           </label>
 
-          <button type="button" id="btnShowPreviewMobileBottom" class="btn btn-ghost mobile-only-btn">🪪 Ver Preview de la Card en 3D</button>
+          <button type="button" id="btnShowPreviewMobileBottom" class="btn btn-ghost mobile-only-btn" data-i18n="btnSeePreview3d">🪪 Ver Preview de la Card en 3D</button>
 
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Guardar cambios</button>
-            <button type="button" id="btnCopyNfcUrl" class="btn btn-ghost">🪪 Copiar URL NFC</button>
-            <button type="button" class="btn btn-ghost" data-close="gameModal">Cancelar</button>
-            <button type="button" id="btnDeleteGame" class="btn btn-danger-ghost" style="margin-left:auto" title="Eliminar este juego de la biblioteca">🗑️ Eliminar</button>
+          <div class="form-actions edit-modal-actions">
+            <button type="submit" class="btn btn-primary" data-i18n="btnSaveChanges">Guardar cambios</button>
+            <button type="button" id="btnCopyNfcUrl" class="btn btn-ghost" data-i18n="btnCopyNfc">🪪 Copiar URL NFC</button>
+            <button type="button" class="btn btn-ghost" data-close="gameModal" data-i18n="btnCancel">Cancelar</button>
+            <button type="button" id="btnDeleteGame" class="btn btn-danger-ghost btn-delete-push" data-i18n="deleteBtn">🗑️ Eliminar</button>
           </div>
         </form>
       </div>
@@ -559,17 +564,17 @@
     <div class="modal-backdrop" data-close="addGameModal"></div>
     <div class="modal-card">
       <div class="modal-header">
-        <h2>Agregar Nuevo Juego</h2>
-        <button class="icon-btn" data-close="addGameModal" aria-label="Cerrar">✕</button>
+        <h2 data-i18n="modalAddGameTitle">Agregar Nuevo Juego</h2>
+        <button type="button" class="icon-btn" data-close="addGameModal" aria-label="Cerrar">✕</button>
       </div>
       <form id="addGameForm" class="form-stack">
         <label>
-          Nombre del juego *
-          <input type="text" id="newNombre" required placeholder="Ej. Elden Ring" />
+          <span data-i18n="lblGameNameReq">Nombre del juego *</span>
+          <input type="text" id="newNombre" required placeholder="Elden Ring" />
         </label>
         <div class="form-row">
           <label>
-            Consola
+            <span data-i18n="lblConsole">Consola</span>
             <select id="newConsola">
               <option value="Xbox">Xbox</option>
               <option value="Switch">Switch</option>
@@ -578,44 +583,44 @@
             </select>
           </label>
           <label>
-            Propietario
+            <span data-i18n="lblOwner">Propietario</span>
             <select id="newPropietario">
               <option value="Chris">Chris</option>
               <option value="Edith">Edith</option>
-              <option value="Otro">Otro</option>
+              <option value="Otro" data-i18n="optOther">Otro</option>
             </select>
           </label>
         </div>
         <div class="form-row">
           <label>
-            Duración estimada (hrs)
+            <span data-i18n="lblEstDuration">Duración estimada (hrs)</span>
             <div style="display:flex;gap:6px;">
               <input type="number" step="1" min="0" id="newDuracion" value="15" style="flex:1" />
-              <button type="button" id="btnNewHltb" class="btn btn-accent btn-sm" title="Obtener horas desde HowLongToBeat">⚡ HLTB</button>
+              <button type="button" id="btnNewHltb" class="btn btn-accent btn-sm" title="HowLongToBeat">⚡ HLTB</button>
             </div>
           </label>
           <label>
-            Costo ($ MXN)
+            <span data-i18n="lblCostMxn">Costo ($ MXN)</span>
             <input type="number" step="1" min="0" id="newCosto" value="0" />
           </label>
         </div>
         <div class="form-row">
           <label>
-            Planes
+            <span data-i18n="lblPlan">Plan</span>
             <select id="newPlanes">
-              <option value="Finalizar base">Finalizar base</option>
-              <option value="-">Sin plan (-)</option>
-              <option value="Ignorar">Ignorar</option>
+              <option value="Finalizar base" data-i18n="optPlanBase">Finalizar base</option>
+              <option value="-" data-i18n="optPlanNone">Sin plan (-)</option>
+              <option value="Ignorar" data-i18n="optPlanIgnore">Ignorar</option>
             </select>
           </label>
           <label>
-            % Completado inicial
+            <span data-i18n="lblInitialPct">% Completado inicial</span>
             <input type="number" min="0" max="100" id="newPct" value="0" />
           </label>
         </div>
         <div class="form-actions">
-          <button type="submit" class="btn btn-primary">Guardar Juego</button>
-          <button type="button" class="btn btn-ghost" data-close="addGameModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" data-i18n="btnSaveGame">Guardar Juego</button>
+          <button type="button" class="btn btn-ghost" data-close="addGameModal" data-i18n="btnCancel">Cancelar</button>
         </div>
       </form>
     </div>
@@ -626,39 +631,40 @@
     <div class="modal-backdrop" data-close="addWishModal"></div>
     <div class="modal-card">
       <div class="modal-header">
-        <h2>Agregar a WishList</h2>
-        <button class="icon-btn" data-close="addWishModal" aria-label="Cerrar">✕</button>
+        <h2 data-i18n="modalAddWishTitle">Agregar a WishList</h2>
+        <button type="button" class="icon-btn" data-close="addWishModal" aria-label="Cerrar">✕</button>
       </div>
       <form id="addWishForm" class="form-stack">
         <label>
-          Nombre del juego *
-          <input type="text" id="wishNombre" required placeholder="Ej. Hollow Knight: Silksong" />
+          <span data-i18n="lblGameNameReq">Nombre del juego *</span>
+          <input type="text" id="wishNombre" required placeholder="Hollow Knight: Silksong" />
         </label>
         <div class="form-row">
           <label>
-            Consola
+            <span data-i18n="lblConsole">Consola</span>
             <select id="wishConsola">
               <option value="Xbox">Xbox</option>
               <option value="Switch">Switch</option>
               <option value="2DS">2DS</option>
+              <option value="PC">PC</option>
             </select>
           </label>
           <label>
-            Prioridad
+            <span data-i18n="lblPriority">Prioridad</span>
             <select id="wishPrioridad">
-              <option value="Alta">Alta</option>
-              <option value="Media" selected>Media</option>
-              <option value="Baja">Baja</option>
+              <option value="Alta" data-i18n="prioHigh">Alta</option>
+              <option value="Media" selected data-i18n="prioMed">Media</option>
+              <option value="Baja" data-i18n="prioLow">Baja</option>
             </select>
           </label>
         </div>
         <label>
-          Precio estimado ($ MXN)
+          <span data-i18n="lblEstPrice">Precio estimado ($ MXN)</span>
           <input type="number" step="1" min="0" id="wishPrecio" value="500" />
         </label>
         <div class="form-actions">
-          <button type="submit" class="btn btn-primary">Agregar</button>
-          <button type="button" class="btn btn-ghost" data-close="addWishModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" data-i18n="btnAdd">Agregar</button>
+          <button type="button" class="btn btn-ghost" data-close="addWishModal" data-i18n="btnCancel">Cancelar</button>
         </div>
       </form>
     </div>
@@ -670,45 +676,45 @@
     <div class="modal-card">
       <div class="modal-header">
         <h2 id="consoleModalTitle">Agregar Consola / Cuenta</h2>
-        <button class="icon-btn" data-close="consoleModal" aria-label="Cerrar">✕</button>
+        <button type="button" class="icon-btn" data-close="consoleModal" aria-label="Cerrar">✕</button>
       </div>
       <form id="consoleForm" class="form-stack">
         <input type="hidden" id="consoleEditId" />
         <label>
-          Nombre de la consola o cuenta *
-          <input type="text" id="consoleNombre" required placeholder="Ej. PC Gamer / Steam, Xbox Series X, Switch 2..." />
+          <span data-i18n="lblConsoleNameReq">Nombre de la consola o cuenta *</span>
+          <input type="text" id="consoleNombre" required placeholder="PC Gamer / Steam, Xbox Series X, Switch 2..." />
         </label>
         <div class="form-row">
           <label>
-            Plataforma / Marca
-            <input type="text" id="consoleMarca" required placeholder="Ej. Xbox, Switch, PC, Steam, 2DS" />
+            <span data-i18n="lblBrand">Plataforma / Marca</span>
+            <input type="text" id="consoleMarca" required placeholder="Xbox, Switch, PC, Steam, 2DS" />
           </label>
           <label>
-            Pertenece a
+            <span data-i18n="lblBelongsTo">Pertenece a</span>
             <select id="consoleOwner">
               <option value="Chris">Chris</option>
               <option value="Edith">Edith</option>
-              <option value="Otro">Otro</option>
+              <option value="Otro" data-i18n="optOther">Otro</option>
             </select>
           </label>
         </div>
         <div class="form-row">
           <label>
-            Estatus
+            <span data-i18n="lblStatus">Estatus</span>
             <select id="consoleStatus">
-              <option value="En Uso">En Uso</option>
-              <option value="Vendida">Vendida</option>
-              <option value="En Pausa">En Pausa</option>
+              <option value="En Uso" data-i18n="statusInUse">En Uso</option>
+              <option value="Vendida" data-i18n="statusSold">Vendida</option>
+              <option value="En Pausa" data-i18n="statusPaused">En Pausa</option>
             </select>
           </label>
           <label>
-            Costo ($ MXN)
+            <span data-i18n="lblCostMxn">Costo ($ MXN)</span>
             <input type="number" step="1" min="0" id="consoleCosto" value="0" />
           </label>
         </div>
         <div class="form-actions">
-          <button type="submit" class="btn btn-primary">Guardar</button>
-          <button type="button" class="btn btn-ghost" data-close="consoleModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" data-i18n="btnSave">Guardar</button>
+          <button type="button" class="btn btn-ghost" data-close="consoleModal" data-i18n="btnCancel">Cancelar</button>
         </div>
       </form>
     </div>
@@ -720,61 +726,61 @@
     <div class="modal-card modal-welcome">
       <div class="modal-header">
         <div style="display:flex;align-items:center;gap:12px;">
-          <div class="brand-logo" style="width:40px;height:40px;font-size:16px;">GD</div>
+          <div class="brand-logo" style="width:40px;height:40px;font-size:16px;flex-shrink:0;">GD</div>
           <div>
-            <h2 style="margin:0;">Bienvenido a GameDeck Hub</h2>
-            <p class="muted" style="margin-top:2px;">Tu backlog phygital 100% stateless conectado a Google Sheets</p>
+            <h2 style="margin:0;" data-i18n="welcomeTitle">Bienvenido a GameDeck Hub</h2>
+            <p class="muted" style="margin-top:2px;" data-i18n="welcomeSub">Tu backlog phygital 100% stateless conectado a Google Sheets</p>
           </div>
         </div>
-        <button class="icon-btn" data-close="welcomeModal" aria-label="Cerrar">✕</button>
+        <button type="button" class="icon-btn" data-close="welcomeModal" aria-label="Cerrar">✕</button>
       </div>
 
       <div class="welcome-grid">
         <div class="welcome-step">
           <span class="step-num">1</span>
           <div>
-            <strong>Conecta tu Google Sheet</strong>
-            <p class="muted">Abre tu hoja con pestañas <code>Juegos</code>, <code>Consolas</code> y <code>WishList</code>, pega <code>apps-script/Code.gs</code> en <em>Extensiones → Apps Script</em> y despliégalo como <strong>Aplicación web</strong> (acceso: Cualquier usuario).</p>
+            <strong data-i18n="welcomeStep1Title">Conecta tu Google Sheet</strong>
+            <p class="muted" id="welcomeStep1Body">Abre tu hoja con pestañas <code>Juegos</code>, <code>Consolas</code> y <code>WishList</code>, pega <code>apps-script/Code.gs</code> en <em>Extensiones → Apps Script</em> y despliégalo como <strong>Aplicación web</strong> (acceso: Cualquier usuario).</p>
           </div>
         </div>
         <div class="welcome-step">
           <span class="step-num">2</span>
           <div>
-            <strong>Protege y vincula en 1 clic</strong>
-            <p class="muted">Opcional: pon una clave en <code>API_TOKEN</code> dentro de <code>Code.gs</code>. Luego pega tu URL y token en la pestaña <strong>Conexión</strong> (o abre <code>?api=TU_URL&amp;token=TU_CLAVE</code>).</p>
+            <strong data-i18n="welcomeStep2Title">Protege y vincula en 1 clic</strong>
+            <p class="muted" id="welcomeStep2Body">Opcional: pon una clave en <code>API_TOKEN</code> dentro de <code>Code.gs</code>. Luego pega tu URL y token en la pestaña <strong>Conexión</strong> (o abre <code>?api=TU_URL&amp;token=TU_CLAVE</code>).</p>
           </div>
         </div>
         <div class="welcome-step">
           <span class="step-num">3</span>
           <div>
-            <strong>Úsalo en móvil y tarjetas NFC</strong>
-            <p class="muted">Instálalo desde Safari/Chrome (<em>Agregar a pantalla de inicio</em>) y graba <code>?id=J-001</code> en tus chips <code>NTAG215</code> para abrir cualquier juego al instante.</p>
+            <strong data-i18n="welcomeStep3Title">Úsalo en móvil y tarjetas NFC</strong>
+            <p class="muted" id="welcomeStep3Body">Instálalo desde Safari/Chrome (<em>Agregar a pantalla de inicio</em>) y graba <code>?id=J-001</code> en tus chips <code>NTAG215</code> para abrir cualquier juego al instante.</p>
           </div>
         </div>
       </div>
 
       <div class="welcome-features">
-        <span class="badge">📊 Dashboard con filtros</span>
-        <span class="badge">🎲 Ruleta "¿Qué juego hoy?"</span>
-        <span class="badge">🪪 Tarjeta NFC 3D al abrir</span>
-        <span class="badge">⚡ Importar horas desde HLTB</span>
-        <span class="badge">⭐ WishList y Consolas/PC</span>
+        <span class="badge" data-i18n="featDash">📊 Dashboard con filtros</span>
+        <span class="badge" data-i18n="featMood">🎲 Ruleta "¿Qué juego hoy?"</span>
+        <span class="badge" data-i18n="featNfc">🪪 Tarjeta NFC 3D al abrir</span>
+        <span class="badge" data-i18n="featHltb">⚡ Horas desde HLTB</span>
+        <span class="badge" data-i18n="featWish">⭐ WishList y Consolas/PC</span>
       </div>
 
       <label class="checkbox-inline" style="margin:12px 0;">
         <input type="checkbox" id="chkHideWelcome" />
-        No volver a mostrar automáticamente al inicio
+        <span data-i18n="welcomeHideLabel">No volver a mostrar automáticamente al inicio</span>
       </label>
 
-      <div class="form-actions">
-        <button type="button" id="btnWelcomeGoSettings" class="btn btn-primary">⚙️ Configurar Google Sheets</button>
-        <button type="button" id="btnWelcomeExplore" class="btn btn-ghost" data-close="welcomeModal">🚀 Empezar a usar</button>
+      <div class="form-actions welcome-actions">
+        <button type="button" id="btnWelcomeGoSettings" class="btn btn-primary" data-i18n="welcomeGoSettings">⚙️ Configurar Google Sheets</button>
+        <button type="button" id="btnWelcomeExplore" class="btn btn-ghost" data-close="welcomeModal" data-i18n="welcomeExplore">🚀 Empezar a usar</button>
       </div>
     </div>
   </div>
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=20261201d"></script>
 </body>
 </html>

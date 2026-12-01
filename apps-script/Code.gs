@@ -287,8 +287,12 @@ function batchUpdateCategories(payload) {
   // Limpia cualquier ARRAYFORMULA previo en E2 para permitir categorías individuales por fila
   sheet.getRange("E2").clearContent();
   items.forEach(function (it) {
-    if (it.row >= 2 && it.categoria) {
-      sheet.getRange(it.row, 5).setValue(it.categoria);
+    if (it.row >= 2) {
+      if (it.categoria) sheet.getRange(it.row, 5).setValue(it.categoria);
+      if (it.duracionHrs !== undefined && Number(it.duracionHrs) > 0) {
+        sheet.getRange(it.row, 6).setValue(Math.round(Number(it.duracionHrs)));
+      }
+      if (it.imagenUrl) sheet.getRange(it.row, 13).setValue(it.imagenUrl);
     }
   });
   SpreadsheetApp.flush();
@@ -508,67 +512,5 @@ function updateConsole(payload) {
     perteneceA: String(r[3] || "").trim(),
     estatus: String(r[4] || "").trim(),
     costo: Number(r[5]) || 0,
-  };
-}
-
-function findHltbIdByName(name) {
-  const q = encodeURIComponent(name.trim());
-  const searchUrl = "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=" + q + "&language=en&format=json&limit=5";
-  const res = UrlFetchApp.fetch(searchUrl, {
-    muteHttpExceptions: true,
-    headers: { "User-Agent": "GameDeckHub/1.0" },
-  });
-  if (res.getResponseCode() !== 200) return null;
-  const searchJson = JSON.parse(res.getContentText());
-  const ids = (searchJson.search || []).map(function (x) { return x.id; });
-  if (!ids.length) return null;
-
-  const entUrl = "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=" + ids.join("|") + "&props=claims&format=json";
-  const entRes = UrlFetchApp.fetch(entUrl, {
-    muteHttpExceptions: true,
-    headers: { "User-Agent": "GameDeckHub/1.0" },
-  });
-  if (entRes.getResponseCode() !== 200) return null;
-  const ents = JSON.parse(entRes.getContentText()).entities || {};
-  for (var i = 0; i < ids.length; i++) {
-    var claims = (ents[ids[i]] && ents[ids[i]].claims) || {};
-    if (claims.P2816 && claims.P2816[0] && claims.P2816[0].mainsnak && claims.P2816[0].mainsnak.datavalue) {
-      return claims.P2816[0].mainsnak.datavalue.value;
-    }
-  }
-  return null;
-}
-
-function fetchHltb(url, name) {
-  let targetUrl = (url || "").trim();
-  if (!targetUrl && name) {
-    const hltbId = findHltbIdByName(name);
-    if (!hltbId) throw new Error("No se encontró el juego en Wikidata/HLTB. Pega la URL directa de HLTB.");
-    targetUrl = "https://howlongtobeat.com/game/" + hltbId;
-  }
-  if (!/^https:\/\/howlongtobeat\.com\/game\/\d+/.test(targetUrl)) {
-    throw new Error("URL de HowLongToBeat inválida. Ej: https://howlongtobeat.com/game/129956");
-  }
-  const res = UrlFetchApp.fetch(targetUrl, {
-    muteHttpExceptions: true,
-    headers: {
-      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    },
-  });
-  if (res.getResponseCode() !== 200) {
-    throw new Error("HowLongToBeat respondió HTTP " + res.getResponseCode());
-  }
-  const html = res.getContentText();
-  const match = html.match(/<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/);
-  if (!match) throw new Error("No se encontró __NEXT_DATA__ en la página");
-  const json = JSON.parse(match[1]);
-  const game = json.props.pageProps.game.data.game[0];
-  return {
-    hltbUrl: targetUrl,
-    nombre: game.game_name || "",
-    imagenUrl: game.game_image ? "https://howlongtobeat.com/games/" + game.game_image : "",
-    mainHrs: Math.round((game.comp_main || 0) / 3600),
-    plusHrs: Math.round((game.comp_plus || 0) / 3600),
-    comp100Hrs: Math.round((game.comp_100 || 0) / 3600),
   };
 }

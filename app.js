@@ -6,12 +6,16 @@ const STORAGE_KEY_LANG = "gamedeck_lang_v1";
 const I18N = {
   es: {
     subtitle: "Backlog Phygital & Sync con Google Sheets",
+    connStatusTitle: "Estado de conexión",
     modeLocal: "Modo Local",
-    modeLive: "En Vivo · Google Sheets",
+    modeLive: "En Vivo · Sheets",
     modeCfg: "Sheets configurado",
-    helpBtn: "❓ Ayuda",
-    syncBtn: "↻ Sincronizar",
-    newGameBtn: "+ Nuevo Juego",
+    helpLabel: "Ayuda",
+    helpTitle: "Guía de uso y configuración",
+    syncLabel: "Sincronizar",
+    syncTitle: "Sincronizar con Google Sheets",
+    newGameLabel: "Nuevo Juego",
+    newGameShort: "Juego",
     tabDash: "Dashboard",
     tabDashShort: "Inicio",
     tabMood: "¿Qué juego hoy?",
@@ -24,58 +28,197 @@ const I18N = {
     tabConsolesShort: "Consolas",
     tabSync: "Conexión",
     tabSyncShort: "Sync",
-    resetBtn: "↺ Limpiar",
+    optAllMale: "Todos",
+    optAllFem: "Todas",
+    optAny: "Cualquiera",
+    optOther: "Otro",
     filtersBtn: "🎛️ Filtros",
+    resetBtn: "↺ Limpiar",
+    resetTitle: "Restablecer filtros",
+    lblPlayer: "Jugador",
+    lblConsole: "Consola",
+    lblGenre: "Género",
+    lblSectionPlan: "Sección / Plan",
+    lblPlan: "Plan",
+    lblStatus: "Estatus",
+    lblHardware: "Hardware",
+    lblRemainingTime: "Tiempo restante",
+    lblOwner: "Propietario",
+    catAction: "Acción / Hack & Slash",
+    catAdventure: "Aventura / Mundo Abierto",
+    catRpg: "RPG",
+    catPlatform: "Plataformas / Metroidvania",
+    catShooter: "Shooter / Arcade",
+    catHorror: "Terror / Survival",
+    catFight: "Lucha / Peleas",
+    catParty: "Party / Casual / Sim",
+    catRacing: "Carreras / Deportes",
+    optPlanActive: "Activos (sin Ignorar)",
+    optPlanBase: "Finalizar base",
+    optPlanNone: "Sin plan (-)",
+    optPlanIgnore: "Ignorar",
+    optPending: "Pendiente",
+    optFinished: "Terminado",
+    optHwActive: "Solo Activas",
+    optHwAll: "Activas + Vendidas",
+    optHwSold: "Solo Vendidas",
+    optTimeAny: "Cualquier duración",
+    optTimeShort: "Corto (≤ 8 hrs restantes)",
+    optTimeMed: "Medio (8 a 25 hrs)",
+    optTimeLong: "Largo (+25 hrs)",
+    sortRecent: "ID / Recientes",
+    sortProgress: "% Completado",
+    sortRemaining: "Tiempo restante",
+    sortDuration: "Duración total",
+    sortCost: "Costo ($)",
+    sortRating: "Calificación",
+    sortName: "Nombre",
     sortOrderDirDesc: "↓ Mayor",
     sortOrderDirAsc: "↑ Menor",
     kpiTotalGames: "Total Juegos",
     kpiActivePending: "pendientes activos",
+    kpiDoneWord: "terminados",
+    kpiIgnoredWord: "ignorados",
     kpiBacklogReal: "Backlog Real (sin Ignorar)",
+    kpiProgressWord: "Avance",
+    kpiIgnoredHrs: "ignoradas",
     kpiInvTotal: "Inversión Total",
     kpiInvFilter: "Inversión en Juegos (filtro)",
+    kpiGamesWord: "Juegos",
+    kpiFilteredExcl: "juegos filtrados · (consolas excluidas)",
+    kpiConsolesActive: "Consolas Activas",
+    kpiConsolesSold: "Consolas Vendidas",
+    kpiConsolesAll: "Consolas (Todas)",
     byConsoleTitle: "Por Consola (Pendientes e Inversión)",
     byPlayerTitle: "Por Jugador (Horas Pendientes)",
+    activeHrsLabel: "hrs activas",
+    activeCountLabel: "activos",
+    noFilterData: "Sin datos para este filtro.",
     focusTitleDefault: 'Prioridad: "Finalizar base"',
+    focusTitleDone: "Juegos Terminados (filtro)",
+    focusTitleList: "Lista Pendiente",
+    totalShort: "total",
+    remShort: "rest.",
     moodTitle: 'Selector "Cero Culpa" · ¿Qué se te antoja hoy?',
     moodDesc: "Elige tu género, jugador y tiempo disponible. Si no te decides, gira la ruleta.",
+    moodOnlyBase: 'Solo marcados como "Finalizar base"',
     moodSurprise: "🎲 ¡Sorpréndeme!",
+    moodEmpty: "No hay juegos que coincidan con ese filtro. Prueba ampliar tu búsqueda.",
+    moodPickBadge: "🎲 Recomendado para hoy",
+    moodUpdateBtn: "Actualizar avance",
     searchPlaceholder: "Buscar por nombre o ID (ej. J-066, Zelda...)",
     nfcViewBtn: "🪪 Vista Tarjeta NFC",
     compactViewBtn: "📋 Vista Compacta",
     flipAllBtn: "🪙 Voltear",
-    addWishBtn: "+ Agregar a WishList",
-    consolesTitle: "Consolas, PC y Cuentas",
-    addConsoleBtn: "+ Agregar Consola / Cuenta",
-    settingsTitle: 'Conexión en Vivo con Google Sheets ("Mis Juegos")',
-    welcomeTitle: "Bienvenido a GameDeck Hub",
-    welcomeSub: "Tu backlog phygital 100% stateless conectado a Google Sheets",
-    welcomeStep1Title: "Conecta tu Google Sheet",
-    welcomeStep1Body: "Abre tu hoja con pestañas Juegos, Consolas y WishList, pega apps-script/Code.gs en Extensiones → Apps Script y despliégalo como Aplicación web.",
-    welcomeStep2Title: "Protege y vincula en 1 clic",
-    welcomeStep2Body: "Opcional: pon una clave en API_TOKEN dentro de Code.gs. Pega tu URL y token en Conexión (o abre ?api=TU_URL&token=TU_CLAVE).",
-    welcomeStep3Title: "Úsalo en móvil y tarjetas NFC",
-    welcomeStep3Body: "Instálalo desde Safari/Chrome (Agregar a pantalla de inicio) y graba ?id=J-001 en tus chips NTAG215 para abrir cualquier juego al instante.",
-    welcomeHideLabel: "No volver a mostrar automáticamente al inicio",
-    welcomeGoSettings: "⚙️ Configurar Google Sheets",
-    welcomeExplore: "🚀 Empezar a usar",
+    noResults: "Sin resultados.",
     prevPage: "← Anterior",
     nextPage: "Siguiente →",
     pageLabel: "Página",
     ofLabel: "de",
     gamesLabel: "juegos",
+    untitled: "Sin título",
+    unrated: "Sin calificar",
+    unratedShort: "Sin calif.",
+    completedWord: "completado",
+    freePass: "Gratis / Pass",
     editBtn: "Editar",
     finishBtn: "✓ Terminar",
+    addWishBtn: "+ Agregar a WishList",
+    wishSummaryTpl: "{n} juegos · Total estimado: ${total} MXN",
+    wishEmpty: "Tu WishList está vacía.",
+    lblPriority: "Prioridad",
+    prioHigh: "Alta",
+    prioMed: "Media",
+    prioLow: "Baja",
     buyWishBtn: "Comprado → Biblioteca",
     deleteBtn: "🗑️ Eliminar",
+    confirmDeleteShort: "⚠️ ¿Borrar?",
+    confirmDeleteLong: "⚠️ Confirmar borrado",
+    consolesTitle: "Consolas, PC y Cuentas",
+    addConsoleBtn: "+ Agregar Consola / Cuenta",
+    consolesSummaryTpl: "{active} activas de {total} registradas · Inversión activa: ${inv} MXN",
+    consolesEmpty: "No hay consolas o cuentas registradas.",
+    statusInUse: "En Uso",
+    statusSold: "Vendida",
+    statusPaused: "En Pausa",
+    settingsTitle: 'Conexión en Vivo con Google Sheets ("Mis Juegos")',
+    settingsDesc: "Sin URL configurada, la app funciona en Modo Local guardando tus datos únicamente en este navegador (100% stateless). Para leer y guardar cambios directamente en tu Google Sheet, pega aquí la URL de tu Web App de Google Apps Script.",
+    lblApiUrl: "URL del Web App (Google Apps Script)",
+    lblApiToken: "API Token (opcional, solo si definiste API_TOKEN en Code.gs)",
+    phApiToken: "Dejar vacío si no usas token",
+    btnSaveSync: "Guardar y Sincronizar",
+    btnTestConn: "Probar conexión",
+    btnLocalMode: "Volver a Modo Local",
+    coversTitle: "Portadas Automáticas (HowLongToBeat / Wikipedia)",
+    coversDesc: "Completa automáticamente portadas faltantes usando HowLongToBeat (cuando tienes conectado tu Apps Script) y Wikipedia / CheapShark.",
+    btnFetchCovers: "✨ Buscar portadas faltantes",
+    backupTitle: "Respaldo y Exportación",
+    btnExportCsv: "⬇ Descargar CSV (Juegos)",
+    btnResetLocal: "Limpiar caché local",
+    previewBadge: "Vista Previa 3D",
+    btnFlipCard: "🪙 Girar Frente / Reverso",
+    btnBackForm: "✏️ Volver al Formulario",
+    previewHint: "Se actualiza en tiempo real · Toca o mueve la carta en 3D",
+    btnSeePreview: "🪪 Preview",
+    btnSeePreview3d: "🪪 Ver Preview de la Card en 3D",
+    lblGameName: "Nombre del juego",
+    lblGameNameReq: "Nombre del juego *",
+    lblTotalDuration: "Duración total (hrs)",
+    lblEstDuration: "Duración estimada (hrs)",
+    lblCostMxn: "Costo ($ MXN)",
+    lblProgress: "Avance",
+    lblRemainingSuffix: "restantes",
+    chip100: "100% Terminado",
+    lblRating: "Calificación",
+    lblHltbUrl: "URL de HowLongToBeat (opcional, para importar directo)",
+    btnImportUrl: "⚡ Importar",
+    lblCoverUrl: "URL de Imagen / Portada",
+    btnPaste: "📋 Pegar",
+    btnSearch: "🔍 Buscar",
+    btnSaveChanges: "Guardar cambios",
+    btnCopyNfc: "🪪 Copiar URL NFC",
+    btnCancel: "Cancelar",
+    modalAddGameTitle: "Agregar Nuevo Juego",
+    lblInitialPct: "% Completado inicial",
+    btnSaveGame: "Guardar Juego",
+    modalAddWishTitle: "Agregar a WishList",
+    lblEstPrice: "Precio estimado ($ MXN)",
+    btnAdd: "Agregar",
+    modalAddConsoleTitle: "Agregar Consola / Cuenta",
+    modalEditConsolePrefix: "Editar",
+    lblConsoleNameReq: "Nombre de la consola o cuenta *",
+    lblBrand: "Plataforma / Marca",
+    lblBelongsTo: "Pertenece a",
+    btnSave: "Guardar",
+    welcomeTitle: "Bienvenido a GameDeck Hub",
+    welcomeSub: "Tu backlog phygital 100% stateless conectado a Google Sheets",
+    welcomeStep1Title: "Conecta tu Google Sheet",
+    welcomeStep1Html: 'Abre tu hoja con pestañas <code>Juegos</code>, <code>Consolas</code> y <code>WishList</code>, pega <code>apps-script/Code.gs</code> en <em>Extensiones → Apps Script</em> y despliégalo como <strong>Aplicación web</strong> (acceso: Cualquier usuario).',
+    welcomeStep2Title: "Protege y vincula en 1 clic",
+    welcomeStep2Html: 'Opcional: pon una clave en <code>API_TOKEN</code> dentro de <code>Code.gs</code>. Luego pega tu URL y token en la pestaña <strong>Conexión</strong> (o abre <code>?api=TU_URL&amp;token=TU_CLAVE</code>).',
+    welcomeStep3Title: "Úsalo en móvil y tarjetas NFC",
+    welcomeStep3Html: 'Instálalo desde Safari/Chrome (<em>Agregar a pantalla de inicio</em>) y graba <code>?id=J-001</code> en tus chips <code>NTAG215</code> para abrir cualquier juego al instante.',
+    featDash: "📊 Dashboard con filtros",
+    featMood: '🎲 Ruleta "¿Qué juego hoy?"',
+    featNfc: "🪪 Tarjeta NFC 3D al abrir",
+    featHltb: "⚡ Horas desde HLTB",
+    featWish: "⭐ WishList y Consolas/PC",
+    welcomeHideLabel: "No volver a mostrar automáticamente al inicio",
+    welcomeGoSettings: "⚙️ Configurar Google Sheets",
+    welcomeExplore: "🚀 Empezar a usar",
   },
   en: {
     subtitle: "Phygital Backlog & Google Sheets Sync",
+    connStatusTitle: "Connection status",
     modeLocal: "Local Mode",
-    modeLive: "Live · Google Sheets",
+    modeLive: "Live · Sheets",
     modeCfg: "Sheets configured",
-    helpBtn: "❓ Help",
-    syncBtn: "↻ Sync",
-    newGameBtn: "+ New Game",
+    helpLabel: "Help",
+    helpTitle: "Setup & usage guide",
+    syncLabel: "Sync",
+    syncTitle: "Sync with Google Sheets",
+    newGameLabel: "New Game",
+    newGameShort: "Game",
     tabDash: "Dashboard",
     tabDashShort: "Home",
     tabMood: "What to play?",
@@ -88,58 +231,197 @@ const I18N = {
     tabConsolesShort: "Consoles",
     tabSync: "Connection",
     tabSyncShort: "Sync",
-    resetBtn: "↺ Reset",
+    optAllMale: "All",
+    optAllFem: "All",
+    optAny: "Any",
+    optOther: "Other",
     filtersBtn: "🎛️ Filters",
-    sortOrderDirDesc: "↓ High-Low",
-    sortOrderDirAsc: "↑ Low-High",
+    resetBtn: "↺ Reset",
+    resetTitle: "Reset filters",
+    lblPlayer: "Player",
+    lblConsole: "Console",
+    lblGenre: "Genre",
+    lblSectionPlan: "Section / Plan",
+    lblPlan: "Plan",
+    lblStatus: "Status",
+    lblHardware: "Hardware",
+    lblRemainingTime: "Time left",
+    lblOwner: "Owner",
+    catAction: "Action / Hack & Slash",
+    catAdventure: "Adventure / Open World",
+    catRpg: "RPG",
+    catPlatform: "Platformer / Metroidvania",
+    catShooter: "Shooter / Arcade",
+    catHorror: "Horror / Survival",
+    catFight: "Fighting",
+    catParty: "Party / Casual / Sim",
+    catRacing: "Racing / Sports",
+    optPlanActive: "Active (excl. Ignore)",
+    optPlanBase: "Finish base",
+    optPlanNone: "No plan (-)",
+    optPlanIgnore: "Ignore",
+    optPending: "Pending",
+    optFinished: "Completed",
+    optHwActive: "Active Only",
+    optHwAll: "Active + Sold",
+    optHwSold: "Sold Only",
+    optTimeAny: "Any length",
+    optTimeShort: "Short (≤ 8 hrs left)",
+    optTimeMed: "Medium (8 to 25 hrs)",
+    optTimeLong: "Long (+25 hrs)",
+    sortRecent: "ID / Recent",
+    sortProgress: "% Completed",
+    sortRemaining: "Time left",
+    sortDuration: "Total length",
+    sortCost: "Cost ($)",
+    sortRating: "Rating",
+    sortName: "Name",
+    sortOrderDirDesc: "↓ High",
+    sortOrderDirAsc: "↑ Low",
     kpiTotalGames: "Total Games",
     kpiActivePending: "active pending",
+    kpiDoneWord: "completed",
+    kpiIgnoredWord: "ignored",
     kpiBacklogReal: "Active Backlog",
+    kpiProgressWord: "Progress",
+    kpiIgnoredHrs: "ignored",
     kpiInvTotal: "Total Investment",
     kpiInvFilter: "Games Spend (filtered)",
+    kpiGamesWord: "Games",
+    kpiFilteredExcl: "filtered games · (consoles excluded)",
+    kpiConsolesActive: "Active Consoles",
+    kpiConsolesSold: "Sold Consoles",
+    kpiConsolesAll: "Consoles (All)",
     byConsoleTitle: "By Console (Pending & Spend)",
     byPlayerTitle: "By Player (Pending Hours)",
-    focusTitleDefault: 'Priority: "Finish Base"',
+    activeHrsLabel: "active hrs",
+    activeCountLabel: "active",
+    noFilterData: "No data for this filter.",
+    focusTitleDefault: 'Priority: "Finish base"',
+    focusTitleDone: "Completed Games (filtered)",
+    focusTitleList: "Pending List",
+    totalShort: "total",
+    remShort: "left",
     moodTitle: '"Zero Guilt" Picker · What are you in the mood for?',
     moodDesc: "Pick your genre, player, and available time. Can't decide? Spin the wheel.",
+    moodOnlyBase: 'Only tagged "Finish base"',
     moodSurprise: "🎲 Surprise me!",
+    moodEmpty: "No games match that filter. Try broadening your search.",
+    moodPickBadge: "🎲 Picked for today",
+    moodUpdateBtn: "Update progress",
     searchPlaceholder: "Search by name or ID (e.g. J-066, Zelda...)",
     nfcViewBtn: "🪪 NFC Card View",
     compactViewBtn: "📋 Compact View",
     flipAllBtn: "🪙 Flip All",
-    addWishBtn: "+ Add to WishList",
-    consolesTitle: "Consoles, PC & Accounts",
-    addConsoleBtn: "+ Add Console / Account",
-    settingsTitle: 'Live Google Sheets Connection ("Mis Juegos")',
-    welcomeTitle: "Welcome to GameDeck Hub",
-    welcomeSub: "Your 100% stateless phygital backlog powered by Google Sheets",
-    welcomeStep1Title: "Connect your Google Sheet",
-    welcomeStep1Body: "Open your Sheet with Juegos, Consolas, and WishList tabs, paste apps-script/Code.gs in Extensions → Apps Script, and deploy as Web App.",
-    welcomeStep2Title: "Secure & link in 1 click",
-    welcomeStep2Body: "Optional: set API_TOKEN in Code.gs. Paste your URL & token in Connection (or open ?api=YOUR_URL&token=YOUR_TOKEN).",
-    welcomeStep3Title: "Use on mobile & NFC cards",
-    welcomeStep3Body: "Install via Safari/Chrome (Add to Home Screen) and write ?id=J-001 to your NTAG215 tags to launch any game instantly.",
-    welcomeHideLabel: "Don't show automatically on startup",
-    welcomeGoSettings: "⚙️ Setup Google Sheets",
-    welcomeExplore: "🚀 Start using",
+    noResults: "No results.",
     prevPage: "← Prev",
     nextPage: "Next →",
     pageLabel: "Page",
     ofLabel: "of",
     gamesLabel: "games",
+    untitled: "Untitled",
+    unrated: "Unrated",
+    unratedShort: "Unrated",
+    completedWord: "completed",
+    freePass: "Free / Pass",
     editBtn: "Edit",
     finishBtn: "✓ Finish",
+    addWishBtn: "+ Add to WishList",
+    wishSummaryTpl: "{n} games · Estimated total: ${total} MXN",
+    wishEmpty: "Your WishList is empty.",
+    lblPriority: "Priority",
+    prioHigh: "High",
+    prioMed: "Medium",
+    prioLow: "Low",
     buyWishBtn: "Bought → Library",
     deleteBtn: "🗑️ Delete",
+    confirmDeleteShort: "⚠️ Delete?",
+    confirmDeleteLong: "⚠️ Confirm delete",
+    consolesTitle: "Consoles, PC & Accounts",
+    addConsoleBtn: "+ Add Console / Account",
+    consolesSummaryTpl: "{active} active of {total} registered · Active spend: ${inv} MXN",
+    consolesEmpty: "No consoles or accounts registered.",
+    statusInUse: "In Use",
+    statusSold: "Sold",
+    statusPaused: "Paused",
+    settingsTitle: 'Live Google Sheets Connection ("Mis Juegos")',
+    settingsDesc: "Without a Web App URL, the app runs in Local Mode storing your data only in this browser (100% stateless). Paste your Google Apps Script Web App URL below to sync live with your Google Sheet.",
+    lblApiUrl: "Web App URL (Google Apps Script)",
+    lblApiToken: "API Token (optional, only if API_TOKEN is set in Code.gs)",
+    phApiToken: "Leave empty if not using a token",
+    btnSaveSync: "Save & Sync",
+    btnTestConn: "Test connection",
+    btnLocalMode: "Switch to Local Mode",
+    coversTitle: "Automatic Covers (HowLongToBeat / Wikipedia)",
+    coversDesc: "Automatically fill missing cover art using HowLongToBeat (when Apps Script is connected) and Wikipedia / CheapShark.",
+    btnFetchCovers: "✨ Find missing covers",
+    backupTitle: "Backup & Export",
+    btnExportCsv: "⬇ Download CSV (Games)",
+    btnResetLocal: "Clear local cache",
+    previewBadge: "3D Live Preview",
+    btnFlipCard: "🪙 Flip Front / Back",
+    btnBackForm: "✏️ Back to Form",
+    previewHint: "Updates in real time · Tap or tilt the 3D card",
+    btnSeePreview: "🪪 Preview",
+    btnSeePreview3d: "🪪 View 3D Card Preview",
+    lblGameName: "Game title",
+    lblGameNameReq: "Game title *",
+    lblTotalDuration: "Total length (hrs)",
+    lblEstDuration: "Estimated length (hrs)",
+    lblCostMxn: "Cost ($ MXN)",
+    lblProgress: "Progress",
+    lblRemainingSuffix: "left",
+    chip100: "100% Completed",
+    lblRating: "Rating",
+    lblHltbUrl: "HowLongToBeat URL (optional, direct import)",
+    btnImportUrl: "⚡ Import",
+    lblCoverUrl: "Cover Image URL",
+    btnPaste: "📋 Paste",
+    btnSearch: "🔍 Search",
+    btnSaveChanges: "Save changes",
+    btnCopyNfc: "🪪 Copy NFC URL",
+    btnCancel: "Cancel",
+    modalAddGameTitle: "Add New Game",
+    lblInitialPct: "Initial % completed",
+    btnSaveGame: "Save Game",
+    modalAddWishTitle: "Add to WishList",
+    lblEstPrice: "Estimated price ($ MXN)",
+    btnAdd: "Add",
+    modalAddConsoleTitle: "Add Console / Account",
+    modalEditConsolePrefix: "Edit",
+    lblConsoleNameReq: "Console or account name *",
+    lblBrand: "Platform / Brand",
+    lblBelongsTo: "Belongs to",
+    btnSave: "Save",
+    welcomeTitle: "Welcome to GameDeck Hub",
+    welcomeSub: "Your 100% stateless phygital backlog powered by Google Sheets",
+    welcomeStep1Title: "Connect your Google Sheet",
+    welcomeStep1Html: 'Open your Sheet with <code>Juegos</code>, <code>Consolas</code>, and <code>WishList</code> tabs, paste <code>apps-script/Code.gs</code> in <em>Extensions → Apps Script</em>, and deploy as a <strong>Web App</strong> (access: Anyone).',
+    welcomeStep2Title: "Secure & link in 1 click",
+    welcomeStep2Html: 'Optional: set a secret key in <code>API_TOKEN</code> inside <code>Code.gs</code>. Paste your URL &amp; token in <strong>Connection</strong> (or open <code>?api=YOUR_URL&amp;token=YOUR_KEY</code>).',
+    welcomeStep3Title: "Use on mobile & NFC cards",
+    welcomeStep3Html: 'Install from Safari/Chrome (<em>Add to Home Screen</em>) and write <code>?id=J-001</code> onto your <code>NTAG215</code> tags to open any game instantly.',
+    featDash: "📊 Filtered Dashboard",
+    featMood: '🎲 "What to play?" wheel',
+    featNfc: "🪪 3D NFC Card preview",
+    featHltb: "⚡ HLTB hours import",
+    featWish: "⭐ WishList & Consoles/PC",
+    welcomeHideLabel: "Don't show automatically on startup",
+    welcomeGoSettings: "⚙️ Setup Google Sheets",
+    welcomeExplore: "🚀 Start using",
   },
   pt: {
     subtitle: "Backlog Phygital & Sync com Google Sheets",
+    connStatusTitle: "Status da conexão",
     modeLocal: "Modo Local",
-    modeLive: "Ao Vivo · Google Sheets",
+    modeLive: "Ao Vivo · Sheets",
     modeCfg: "Sheets configurado",
-    helpBtn: "❓ Ajuda",
-    syncBtn: "↻ Sincronizar",
-    newGameBtn: "+ Novo Jogo",
+    helpLabel: "Ajuda",
+    helpTitle: "Guia de uso e configuração",
+    syncLabel: "Sincronizar",
+    syncTitle: "Sincronizar com Google Sheets",
+    newGameLabel: "Novo Jogo",
+    newGameShort: "Jogo",
     tabDash: "Dashboard",
     tabDashShort: "Início",
     tabMood: "O que jogar hoje?",
@@ -152,110 +434,220 @@ const I18N = {
     tabConsolesShort: "Consoles",
     tabSync: "Conexão",
     tabSyncShort: "Sync",
-    resetBtn: "↺ Limpar",
+    optAllMale: "Todos",
+    optAllFem: "Todas",
+    optAny: "Qualquer",
+    optOther: "Outro",
     filtersBtn: "🎛️ Filtros",
+    resetBtn: "↺ Limpar",
+    resetTitle: "Redefinir filtros",
+    lblPlayer: "Jogador",
+    lblConsole: "Console",
+    lblGenre: "Gênero",
+    lblSectionPlan: "Seção / Plano",
+    lblPlan: "Plano",
+    lblStatus: "Status",
+    lblHardware: "Hardware",
+    lblRemainingTime: "Tempo restante",
+    lblOwner: "Proprietário",
+    catAction: "Ação / Hack & Slash",
+    catAdventure: "Aventura / Mundo Aberto",
+    catRpg: "RPG",
+    catPlatform: "Plataforma / Metroidvania",
+    catShooter: "Shooter / Arcade",
+    catHorror: "Terror / Survival",
+    catFight: "Luta",
+    catParty: "Party / Casual / Sim",
+    catRacing: "Corrida / Esportes",
+    optPlanActive: "Ativos (sem Ignorar)",
+    optPlanBase: "Finalizar base",
+    optPlanNone: "Sem plano (-)",
+    optPlanIgnore: "Ignorar",
+    optPending: "Pendente",
+    optFinished: "Concluído",
+    optHwActive: "Somente Ativos",
+    optHwAll: "Ativos + Vendidos",
+    optHwSold: "Somente Vendidos",
+    optTimeAny: "Qualquer duração",
+    optTimeShort: "Curto (≤ 8h restantes)",
+    optTimeMed: "Médio (8 a 25h)",
+    optTimeLong: "Longo (+25h)",
+    sortRecent: "ID / Recentes",
+    sortProgress: "% Concluído",
+    sortRemaining: "Tempo restante",
+    sortDuration: "Duração total",
+    sortCost: "Custo ($)",
+    sortRating: "Avaliação",
+    sortName: "Nome",
     sortOrderDirDesc: "↓ Maior",
     sortOrderDirAsc: "↑ Menor",
     kpiTotalGames: "Total de Jogos",
     kpiActivePending: "pendentes ativos",
+    kpiDoneWord: "concluídos",
+    kpiIgnoredWord: "ignorados",
     kpiBacklogReal: "Backlog Ativo",
+    kpiProgressWord: "Progresso",
+    kpiIgnoredHrs: "ignoradas",
     kpiInvTotal: "Investimento Total",
     kpiInvFilter: "Gasto em Jogos (filtro)",
+    kpiGamesWord: "Jogos",
+    kpiFilteredExcl: "jogos filtrados · (consoles excluídos)",
+    kpiConsolesActive: "Consoles Ativos",
+    kpiConsolesSold: "Consoles Vendidos",
+    kpiConsolesAll: "Consoles (Todos)",
     byConsoleTitle: "Por Console (Pendentes e Gasto)",
     byPlayerTitle: "Por Jogador (Horas Pendentes)",
+    activeHrsLabel: "hrs ativas",
+    activeCountLabel: "ativos",
+    noFilterData: "Sem dados para este filtro.",
     focusTitleDefault: 'Prioridade: "Finalizar base"',
+    focusTitleDone: "Jogos Concluídos (filtro)",
+    focusTitleList: "Lista Pendente",
+    totalShort: "total",
+    remShort: "rest.",
     moodTitle: 'Seletor "Zero Culpa" · O que jogar hoje?',
-    moodDesc: "Escolha o gênero, jogador e tempo disponível. Se estiver em dúvida, gire a roleta.",
+    moodDesc: "Escolha o gênero, jogador e tempo disponível. Na dúvida, gire a roleta.",
+    moodOnlyBase: 'Somente marcados como "Finalizar base"',
     moodSurprise: "🎲 Surpreenda-me!",
+    moodEmpty: "Nenhum jogo corresponde a esse filtro. Tente ampliar a busca.",
+    moodPickBadge: "🎲 Recomendado para hoje",
+    moodUpdateBtn: "Atualizar progresso",
     searchPlaceholder: "Buscar por nome ou ID (ex. J-066, Zelda...)",
     nfcViewBtn: "🪪 Visão Cartão NFC",
     compactViewBtn: "📋 Visão Compacta",
     flipAllBtn: "🪙 Virar",
-    addWishBtn: "+ Adicionar à WishList",
-    consolesTitle: "Consoles, PC e Contas",
-    addConsoleBtn: "+ Adicionar Console / Conta",
-    settingsTitle: 'Conexão ao Vivo com Google Sheets ("Mis Juegos")',
-    welcomeTitle: "Bem-vindo ao GameDeck Hub",
-    welcomeSub: "Seu backlog phygital 100% stateless conectado ao Google Sheets",
-    welcomeStep1Title: "Conecte seu Google Sheet",
-    welcomeStep1Body: "Abra sua planilha com as abas Juegos, Consolas e WishList, cole apps-script/Code.gs em Extensões → Apps Script e implante como App da Web.",
-    welcomeStep2Title: "Proteja e conecte em 1 clique",
-    welcomeStep2Body: "Opcional: defina API_TOKEN no Code.gs. Cole sua URL e token em Conexão (ou abra ?api=SUA_URL&token=SEU_TOKEN).",
-    welcomeStep3Title: "Use no celular e cartões NFC",
-    welcomeStep3Body: "Instale pelo Safari/Chrome (Adicionar à tela inicial) e grave ?id=J-001 nas suas tags NTAG215 para abrir qualquer jogo na hora.",
-    welcomeHideLabel: "Não mostrar automaticamente ao iniciar",
-    welcomeGoSettings: "⚙️ Configurar Google Sheets",
-    welcomeExplore: "🚀 Começar a usar",
+    noResults: "Sem resultados.",
     prevPage: "← Anterior",
     nextPage: "Próxima →",
     pageLabel: "Página",
     ofLabel: "de",
     gamesLabel: "jogos",
+    untitled: "Sem título",
+    unrated: "Sem avaliação",
+    unratedShort: "Sem aval.",
+    completedWord: "concluído",
+    freePass: "Grátis / Pass",
     editBtn: "Editar",
     finishBtn: "✓ Concluir",
+    addWishBtn: "+ Adicionar à WishList",
+    wishSummaryTpl: "{n} jogos · Total estimado: ${total} MXN",
+    wishEmpty: "Sua WishList está vazia.",
+    lblPriority: "Prioridade",
+    prioHigh: "Alta",
+    prioMed: "Média",
+    prioLow: "Baixa",
     buyWishBtn: "Comprado → Biblioteca",
     deleteBtn: "🗑️ Excluir",
+    confirmDeleteShort: "⚠️ Excluir?",
+    confirmDeleteLong: "⚠️ Confirmar exclusão",
+    consolesTitle: "Consoles, PC e Contas",
+    addConsoleBtn: "+ Adicionar Console / Conta",
+    consolesSummaryTpl: "{active} ativos de {total} registrados · Investimento ativo: ${inv} MXN",
+    consolesEmpty: "Nenhum console ou conta registrada.",
+    statusInUse: "Em Uso",
+    statusSold: "Vendido",
+    statusPaused: "Em Pausa",
+    settingsTitle: 'Conexão ao Vivo com Google Sheets ("Mis Juegos")',
+    settingsDesc: "Sem URL configurada, o app funciona em Modo Local salvando seus dados apenas neste navegador (100% stateless). Cole a URL do seu Web App do Google Apps Script para sincronizar com sua planilha.",
+    lblApiUrl: "URL do Web App (Google Apps Script)",
+    lblApiToken: "API Token (opcional, apenas se definiu API_TOKEN no Code.gs)",
+    phApiToken: "Deixe vazio se não usar token",
+    btnSaveSync: "Salvar e Sincronizar",
+    btnTestConn: "Testar conexão",
+    btnLocalMode: "Voltar ao Modo Local",
+    coversTitle: "Capas Automáticas (HowLongToBeat / Wikipedia)",
+    coversDesc: "Preenche automaticamente capas ausentes usando HowLongToBeat (com Apps Script conectado) e Wikipedia / CheapShark.",
+    btnFetchCovers: "✨ Buscar capas ausentes",
+    backupTitle: "Backup e Exportação",
+    btnExportCsv: "⬇ Baixar CSV (Jogos)",
+    btnResetLocal: "Limpar cache local",
+    previewBadge: "Prévia 3D ao Vivo",
+    btnFlipCard: "🪙 Virar Frente / Verso",
+    btnBackForm: "✏️ Voltar ao Formulário",
+    previewHint: "Atualiza em tempo real · Toque ou incline o cartão 3D",
+    btnSeePreview: "🪪 Prévia",
+    btnSeePreview3d: "🪪 Ver Prévia do Cartão 3D",
+    lblGameName: "Nome do jogo",
+    lblGameNameReq: "Nome do jogo *",
+    lblTotalDuration: "Duração total (hrs)",
+    lblEstDuration: "Duração estimada (hrs)",
+    lblCostMxn: "Custo ($ MXN)",
+    lblProgress: "Progresso",
+    lblRemainingSuffix: "restantes",
+    chip100: "100% Concluído",
+    lblRating: "Avaliação",
+    lblHltbUrl: "URL do HowLongToBeat (opcional, importação direta)",
+    btnImportUrl: "⚡ Importar",
+    lblCoverUrl: "URL da Imagem / Capa",
+    btnPaste: "📋 Colar",
+    btnSearch: "🔍 Buscar",
+    btnSaveChanges: "Salvar alterações",
+    btnCopyNfc: "🪪 Copiar URL NFC",
+    btnCancel: "Cancelar",
+    modalAddGameTitle: "Adicionar Novo Jogo",
+    lblInitialPct: "% Concluído inicial",
+    btnSaveGame: "Salvar Jogo",
+    modalAddWishTitle: "Adicionar à WishList",
+    lblEstPrice: "Preço estimado ($ MXN)",
+    btnAdd: "Adicionar",
+    modalAddConsoleTitle: "Adicionar Console / Conta",
+    modalEditConsolePrefix: "Editar",
+    lblConsoleNameReq: "Nome do console ou conta *",
+    lblBrand: "Plataforma / Marca",
+    lblBelongsTo: "Pertence a",
+    btnSave: "Salvar",
+    welcomeTitle: "Bem-vindo ao GameDeck Hub",
+    welcomeSub: "Seu backlog phygital 100% stateless conectado ao Google Sheets",
+    welcomeStep1Title: "Conecte seu Google Sheet",
+    welcomeStep1Html: 'Abra sua planilha com as abas <code>Juegos</code>, <code>Consolas</code> e <code>WishList</code>, cole <code>apps-script/Code.gs</code> em <em>Extensões → Apps Script</em> e implante como <strong>App da Web</strong> (acesso: Qualquer pessoa).',
+    welcomeStep2Title: "Proteja e vincule em 1 clique",
+    welcomeStep2Html: 'Opcional: defina uma chave em <code>API_TOKEN</code> dentro do <code>Code.gs</code>. Cole sua URL e token na aba <strong>Conexão</strong> (ou abra <code>?api=SUA_URL&amp;token=SUA_CHAVE</code>).',
+    welcomeStep3Title: "Use no celular e cartões NFC",
+    welcomeStep3Html: 'Instale pelo Safari/Chrome (<em>Adicionar à tela inicial</em>) e grave <code>?id=J-001</code> nas suas tags <code>NTAG215</code> para abrir qualquer jogo na hora.',
+    featDash: "📊 Dashboard com filtros",
+    featMood: '🎲 Roleta "O que jogar?"',
+    featNfc: "🪪 Cartão NFC 3D ao abrir",
+    featHltb: "⚡ Horas do HLTB",
+    featWish: "⭐ WishList e Consoles/PC",
+    welcomeHideLabel: "Não mostrar automaticamente ao iniciar",
+    welcomeGoSettings: "⚙️ Configurar Google Sheets",
+    welcomeExplore: "🚀 Começar a usar",
   },
 };
 
+const SHEET_VALUE_I18N = {
+  "Acción / Hack & Slash": "catAction",
+  "Aventura / Mundo Abierto": "catAdventure",
+  "RPG": "catRpg",
+  "Plataformas / Metroidvania": "catPlatform",
+  "Shooter / Arcade": "catShooter",
+  "Terror / Survival": "catHorror",
+  "Lucha / Peleas": "catFight",
+  "Party / Casual / Sim": "catParty",
+  "Carreras / Deportes": "catRacing",
+  "Pendiente": "optPending",
+  "Terminado": "optFinished",
+  "Finalizar base": "optPlanBase",
+  "Ignorar": "optPlanIgnore",
+  "-": "optPlanNone",
+  "Otro": "optOther",
+  "Alta": "prioHigh",
+  "Media": "prioMed",
+  "Baja": "prioLow",
+  "En Uso": "statusInUse",
+  "Vendida": "statusSold",
+  "En Pausa": "statusPaused",
+};
+
+const $ = (id) => document.getElementById(id);
+
 function getLang() {
-  const saved = localStorage.getItem(STORAGE_KEY_LANG);
-  if (saved && I18N[saved]) return saved;
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY_LANG);
+    if (saved && I18N[saved]) return saved;
+  } catch {}
   const nav = (navigator.language || "es").slice(0, 2).toLowerCase();
   return I18N[nav] ? nav : "es";
-}
-
-function t(key) {
-  const lang = state.lang || "es";
-  return (I18N[lang] && I18N[lang][key]) || I18N.es[key] || key;
-}
-
-function applyTranslations() {
-  document.documentElement.lang = state.lang || "es";
-  if ($("langSelect")) $("langSelect").value = state.lang || "es";
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.getAttribute("data-i18n");
-    if (key) el.textContent = t(key);
-  });
-  if ($("searchInput")) $("searchInput").placeholder = t("searchPlaceholder");
-  const sub = document.querySelector(".subtitle");
-  if (sub) sub.textContent = t("subtitle");
-  if ($("btnToggleNfcView")) {
-    $("btnToggleNfcView").textContent = state.nfcView ? t("compactViewBtn") : t("nfcViewBtn");
-  }
-  if ($("btnDashReset")) $("btnDashReset").textContent = t("resetBtn");
-  if ($("btnPickRandom")) $("btnPickRandom").textContent = t("moodSurprise");
-  if ($("btnOpenAddWish")) $("btnOpenAddWish").textContent = t("addWishBtn");
-  if ($("btnOpenAddConsole")) $("btnOpenAddConsole").textContent = t("addConsoleBtn");
-  if ($("btnFlipAllCards")) $("btnFlipAllCards").textContent = t("flipAllBtn");
-  if ($("btnDashSortDir")) $("btnDashSortDir").textContent = $("dashSortDir")?.value === "asc" ? t("sortOrderDirAsc") : t("sortOrderDirDesc");
-  if ($("btnLibSortDir")) $("btnLibSortDir").textContent = $("sortDir")?.value === "asc" ? t("sortOrderDirAsc") : t("sortOrderDirDesc");
-  const moodH2 = document.querySelector("#tab-mood .mood-box h2");
-  if (moodH2) moodH2.textContent = t("moodTitle");
-  const moodP = document.querySelector("#tab-mood .mood-box p");
-  if (moodP) moodP.textContent = t("moodDesc");
-  const consH2 = document.querySelector("#tab-consolas h2");
-  if (consH2) consH2.textContent = t("consolesTitle");
-  const setH2 = document.querySelector("#tab-settings h2");
-  if (setH2) setH2.textContent = t("settingsTitle");
-  const wH2 = document.querySelector("#welcomeModal h2");
-  if (wH2) wH2.textContent = t("welcomeTitle");
-  const wSub = document.querySelector("#welcomeModal .modal-header p");
-  if (wSub) wSub.textContent = t("welcomeSub");
-  const steps = document.querySelectorAll("#welcomeModal .welcome-step");
-  if (steps.length === 3) {
-    steps[0].querySelector("strong").textContent = t("welcomeStep1Title");
-    steps[0].querySelector("p").textContent = t("welcomeStep1Body");
-    steps[1].querySelector("strong").textContent = t("welcomeStep2Title");
-    steps[1].querySelector("p").textContent = t("welcomeStep2Body");
-    steps[2].querySelector("strong").textContent = t("welcomeStep3Title");
-    steps[2].querySelector("p").textContent = t("welcomeStep3Body");
-  }
-  const wChk = $("chkHideWelcome")?.parentElement;
-  if (wChk && wChk.lastChild) wChk.lastChild.textContent = " " + t("welcomeHideLabel");
-  if ($("btnWelcomeGoSettings")) $("btnWelcomeGoSettings").textContent = t("welcomeGoSettings");
-  if ($("btnWelcomeExplore")) $("btnWelcomeExplore").textContent = t("welcomeExplore");
-  updateSyncBadge();
 }
 
 const state = {
@@ -273,14 +665,74 @@ const state = {
   pageSize: 24,
 };
 
-const $ = (id) => document.getElementById(id);
+function t(key) {
+  const lang = state.lang || "es";
+  return (I18N[lang] && I18N[lang][key]) || I18N.es[key] || key;
+}
+
+function trVal(val) {
+  const raw = String(val ?? "").trim();
+  const key = SHEET_VALUE_I18N[raw];
+  return key ? t(key) : raw;
+}
+
+function applyTranslations() {
+  const lang = state.lang || "es";
+  document.documentElement.lang = lang;
+  if ($("langSelect")) $("langSelect").value = lang;
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (key) el.textContent = t(key);
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    if (key) el.placeholder = t(key);
+  });
+
+  document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-title");
+    if (key) el.title = t(key);
+  });
+
+  if ($("btnToggleNfcView")) {
+    $("btnToggleNfcView").textContent = state.nfcView ? t("compactViewBtn") : t("nfcViewBtn");
+  }
+  if ($("btnDashSortDir")) {
+    $("btnDashSortDir").textContent = $("dashSortDir")?.value === "asc" ? t("sortOrderDirAsc") : t("sortOrderDirDesc");
+  }
+  if ($("btnLibSortDir")) {
+    $("btnLibSortDir").textContent = $("sortDir")?.value === "asc" ? t("sortOrderDirAsc") : t("sortOrderDirDesc");
+  }
+
+  if ($("welcomeStep1Body")) $("welcomeStep1Body").innerHTML = t("welcomeStep1Html");
+  if ($("welcomeStep2Body")) $("welcomeStep2Body").innerHTML = t("welcomeStep2Html");
+  if ($("welcomeStep3Body")) $("welcomeStep3Body").innerHTML = t("welcomeStep3Html");
+
+  if ($("editCalif")) {
+    setStarRating(Number($("editCalif").value) || 0);
+  }
+  resetDeleteGameBtn();
+  updateSyncBadge();
+}
 
 function showToast(msg) {
   const el = $("toast");
+  if (!el) return;
   el.textContent = msg;
   el.classList.remove("hidden");
   clearTimeout(showToast._t);
   showToast._t = setTimeout(() => el.classList.add("hidden"), 3200);
+}
+
+function openWelcomeModal() {
+  try {
+    if ($("chkHideWelcome")) {
+      $("chkHideWelcome").checked = localStorage.getItem(STORAGE_KEY_WELCOME) === "1";
+    }
+  } catch {}
+  $("welcomeModal")?.classList.remove("hidden");
 }
 
 function loadConfig() {
@@ -295,27 +747,32 @@ function loadConfig() {
       };
     }
   } catch {}
-  // Permitir configurar por URL: ?api=https://script.google.com/.../exec
+  // Permitir configurar por URL: ?api=https://script.google.com/.../exec&token=...
   const params = new URLSearchParams(window.location.search);
   const urlApi = params.get("api");
   const urlToken = params.get("token");
   if (urlApi) {
     state.config.apiUrl = urlApi.trim();
     if (urlToken !== null) state.config.apiToken = urlToken.trim();
-    localStorage.setItem(STORAGE_KEY_CFG, JSON.stringify(state.config));
+    try {
+      localStorage.setItem(STORAGE_KEY_CFG, JSON.stringify(state.config));
+    } catch {}
   }
-  $("apiUrlInput").value = state.config.apiUrl || "";
-  $("apiTokenInput").value = state.config.apiToken || "";
+  if ($("apiUrlInput")) $("apiUrlInput").value = state.config.apiUrl || "";
+  if ($("apiTokenInput")) $("apiTokenInput").value = state.config.apiToken || "";
   updateSyncBadge();
 }
 
 function saveConfig() {
-  localStorage.setItem(STORAGE_KEY_CFG, JSON.stringify(state.config));
+  try {
+    localStorage.setItem(STORAGE_KEY_CFG, JSON.stringify(state.config));
+  } catch {}
   updateSyncBadge();
 }
 
 function updateSyncBadge() {
   const badge = $("syncBadge");
+  if (!badge) return;
   if (state.config.apiUrl) {
     badge.textContent = state.isLive ? t("modeLive") : t("modeCfg");
     badge.className = "badge badge-live";
@@ -361,22 +818,24 @@ function inferCategory(nombre) {
   if (/street fighter|marvel vs|killer instinct|kirby clash|shovel knight showdown|phantom dust/.test(n)) return "Lucha / Peleas";
   if (/forza|motogp|mx unleashed|mx vs|hydro thunder|slipstream|space ribbon|moto delivery|swos|olimpicos|harms way/.test(n)) return "Carreras / Deportes";
   if (/xenoblade|metaphor|shin megami|tokyo mirage|dragon quest|pokemon|pokémon|final fantasy|witcher|cyberpunk|fallout|starfield|monster hunter|like a dragon: infinite|omori|child of light|cat quest|sacred|too human|jade empire/.test(n)) return "RPG";
-  if (/hollow knight|silksong|metroid dread|castlevania: symphony|afterimage|donkey kong|kirby and the forgotten|sonic|rayman|klonoa|meat boy|yooka|rogue legacy|splosion|runner|woodle|insanely twisted/.test(n)) return "Plataformas / Metroidvania";
-  if (/halo|doom|titanfall|wolfenstein|deep rock|helldivers|battlefront|squadrons|splatoon|metroid prime|space marine|cuphead|risk of rain|gungeon|vampire survivors|ikaruga|radiant silvergun|ace combat|panzer dragoon|crimson dragon|space invaders|daemon x|orcs must die|star fox|starlink|chorus|robonauts|inferno/.test(n)) return "Shooter / Arcade";
-  if (/animal crossing|tomodachi|overcooked|party animals|just dance|viva piñata|puyo|pikmin|rabbids|graveyard|pokopia|ludo|talisman|game of life|rhythm heaven|suicide guy|gardens between|not not|scribblenauts|thrillville|outpost|band of bugs|ilomilo|the maw/.test(n)) return "Party / Casual / Sim";
-  if (/zelda|assassin|batman|hogwarts|crackdown|just cause|saints row|sea of thieves|hitman|okami|luigi|lego|tell me why|turnip|dave the diver|aer|recore|hydrophobia|port royale/.test(n)) return "Aventura / Mundo Abierto";
+  if (/hollow knight|silksong|metroid dread|castlevania: symphony|afterimage|donkey kong|kirby and the forgotten|sonic|rayman|klonoa|meat boy|yooka|rogue legacy|splosion|runner|woodle|insanely twisted|dinnho/.test(n)) return "Plataformas / Metroidvania";
+  if (/halo|doom|titanfall|wolfenstein|deep rock|helldivers|battlefront|squadrons|splatoon|metroid prime|space marine|cuphead|risk of rain|gungeon|vampire survivors|ikaruga|radiant silvergun|ace combat|panzer dragoon|crimson dragon|space invaders|daemon x|orcs must die|star fox|starlink|chorus|robonauts|inferno|dark void|lost planet/.test(n)) return "Shooter / Arcade";
+  if (/animal crossing|tomodachi|overcooked|party animals|just dance|viva piñata|puyo|pikmin|rabbids|graveyard|pokopia|ludo|talisman|game of life|rhythm heaven|suicide guy|gardens between|not not|scribblenauts|thrillville|outpost|band of bugs|ilomilo|the maw|sponge-bob|spongebob|\btorn\b|doritos|crawl/.test(n)) return "Party / Casual / Sim";
+  if (/zelda|assassin|batman|hogwarts|crackdown|just cause|saints row|sea of thieves|hitman|okami|luigi|lego|tell me why|turnip|dave the diver|aer|recore|hydrophobia|port royale|conker/.test(n)) return "Aventura / Mundo Abierto";
   return "Acción / Hack & Slash";
 }
 
 function saveLocalCache() {
-  localStorage.setItem(
-    STORAGE_KEY_DATA,
-    JSON.stringify({
-      juegos: state.juegos,
-      consolas: state.consolas,
-      wishlist: state.wishlist,
-    })
-  );
+  try {
+    localStorage.setItem(
+      STORAGE_KEY_DATA,
+      JSON.stringify({
+        juegos: state.juegos,
+        consolas: state.consolas,
+        wishlist: state.wishlist,
+      })
+    );
+  } catch {}
 }
 
 async function loadInitialData() {
@@ -385,7 +844,6 @@ async function loadInitialData() {
     try {
       const res = await apiRequest("getAll");
       state.juegos = res.data.juegos || [];
-      // Si el Sheet aún no tiene Imagen_URL, usar portadas de seed.json como respaldo visual
       try {
         const seedRes = await fetch("data/seed.json");
         const seed = await seedRes.json();
@@ -409,19 +867,25 @@ async function loadInitialData() {
     }
   }
 
-  const cached = localStorage.getItem(STORAGE_KEY_DATA);
-  if (cached) {
-    const parsed = JSON.parse(cached);
-    state.juegos = parsed.juegos || [];
-    state.consolas = parsed.consolas || [];
-    state.wishlist = parsed.wishlist || [];
-  } else {
-    const res = await fetch("data/seed.json");
-    const seed = await res.json();
-    state.juegos = seed.juegos || [];
-    state.consolas = seed.consolas || [];
-    state.wishlist = seed.wishlist || [];
-    saveLocalCache();
+  try {
+    const cached = localStorage.getItem(STORAGE_KEY_DATA);
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      state.juegos = parsed.juegos || [];
+      state.consolas = parsed.consolas || [];
+      state.wishlist = parsed.wishlist || [];
+    } else {
+      const res = await fetch("data/seed.json");
+      const seed = await res.json();
+      state.juegos = seed.juegos || [];
+      state.consolas = seed.consolas || [];
+      state.wishlist = seed.wishlist || [];
+      saveLocalCache();
+    }
+  } catch {
+    state.juegos = [];
+    state.consolas = [];
+    state.wishlist = [];
   }
   renderAll();
   checkUrlGameParam();
@@ -429,7 +893,10 @@ async function loadInitialData() {
 }
 
 function maybeShowWelcome() {
-  const hiddenPref = localStorage.getItem(STORAGE_KEY_WELCOME) === "1";
+  let hiddenPref = false;
+  try {
+    hiddenPref = localStorage.getItem(STORAGE_KEY_WELCOME) === "1";
+  } catch {}
   if ($("chkHideWelcome")) $("chkHideWelcome").checked = hiddenPref;
   if (!hiddenPref && !state.config.apiUrl && state.juegos.length === 0) {
     $("welcomeModal")?.classList.remove("hidden");
@@ -443,29 +910,50 @@ function renderAll() {
   renderLibrary();
   renderWishlist();
   renderConsoles();
-  $("libraryCount").textContent = state.juegos.length;
-  $("wishlistCount").textContent = state.wishlist.length;
+  if ($("libraryCount")) $("libraryCount").textContent = state.juegos.length;
+  if ($("wishlistCount")) $("wishlistCount").textContent = state.wishlist.length;
   if ($("consolesCount")) $("consolesCount").textContent = state.consolas.length;
 }
 
 function populateConsoleSelects() {
   const fromGames = state.juegos.map((g) => g.consola).filter(Boolean);
   const fromConsoles = state.consolas.map((c) => c.marca).filter((m) => m && m !== "Otro");
-  const consoles = [...new Set([...fromGames, ...fromConsoles, "PC"])].sort();
+  const consoles = [...new Set(["Xbox", "Switch", "2DS", "PC", ...fromGames, ...fromConsoles])].sort();
   for (const selId of ["dashConsole", "moodConsole", "filterConsole"]) {
     const sel = $(selId);
     if (!sel) continue;
     const prev = sel.value;
-    sel.innerHTML = `<option value="ALL">Todas</option>` +
+    sel.innerHTML = `<option value="ALL">${t("optAllFem")}</option>` +
       consoles.map((c) => `<option value="${c}">${c}</option>`).join("");
     if (consoles.includes(prev)) sel.value = prev;
   }
-  const newSel = $("newConsola");
-  if (newSel) {
+  for (const selId of ["newConsola", "wishConsola"]) {
+    const newSel = $(selId);
+    if (!newSel) continue;
     const prevNew = newSel.value;
     newSel.innerHTML = consoles.map((c) => `<option value="${c}">${c}</option>`).join("");
     if (consoles.includes(prevNew)) newSel.value = prevNew;
   }
+}
+
+const VALID_GENRES = new Set([
+  "Acción / Hack & Slash",
+  "Aventura / Mundo Abierto",
+  "RPG",
+  "Plataformas / Metroidvania",
+  "Shooter / Arcade",
+  "Terror / Survival",
+  "Lucha / Peleas",
+  "Party / Casual / Sim",
+  "Carreras / Deportes",
+]);
+
+function getEffectiveCategory(g) {
+  const raw = (g.categoriaHumor || "").trim();
+  if (!VALID_GENRES.has(raw)) {
+    return inferCategory(g.nombre);
+  }
+  return raw;
 }
 
 function renderDashboard() {
@@ -479,7 +967,7 @@ function renderDashboard() {
   const filteredGames = state.juegos.filter((g) => {
     if (fPlayer !== "ALL" && g.propietario !== fPlayer) return false;
     if (fConsole !== "ALL" && g.consola !== fConsole) return false;
-    if (fCat !== "ALL" && g.categoriaHumor !== fCat) return false;
+    if (fCat !== "ALL" && getEffectiveCategory(g) !== fCat) return false;
     if (fPlan === "ACTIVE" && g.planes === "Ignorar") return false;
     if (fPlan !== "ALL" && fPlan !== "ACTIVE" && (g.planes || "-") !== fPlan) return false;
     if (fStatus !== "ALL" && g.estatus !== fStatus) return false;
@@ -510,25 +998,27 @@ function renderDashboard() {
 
   const invJuegos = filteredGames.reduce((acc, g) => acc + (g.costo || 0), 0);
   const invConsolas = includeConsoles ? filteredConsoles.reduce((acc, c) => acc + (c.costo || 0), 0) : 0;
-  const consoleLabel = fConsoleStatus === "ACTIVE" ? "Consolas Activas" : (fConsoleStatus === "SOLD" ? "Consolas Vendidas" : "Consolas (Todas)");
+  const consoleLabel = fConsoleStatus === "ACTIVE"
+    ? t("kpiConsolesActive")
+    : (fConsoleStatus === "SOLD" ? t("kpiConsolesSold") : t("kpiConsolesAll"));
 
   $("kpiGrid").innerHTML = `
     <div class="kpi-card">
-      <div class="kpi-label">Total Juegos (${total})</div>
-      <div class="kpi-value">${activePending.length} <span style="font-size:0.9rem;font-weight:500;color:var(--muted)">pendientes activos</span></div>
-      <div class="kpi-sub">${done} terminados · ${ignoredPending.length} ignorados</div>
+      <div class="kpi-label">${t("kpiTotalGames")} (${total})</div>
+      <div class="kpi-value">${activePending.length} <span style="font-size:0.9rem;font-weight:500;color:var(--muted)">${t("kpiActivePending")}</span></div>
+      <div class="kpi-sub">${done} ${t("kpiDoneWord")} · ${ignoredPending.length} ${t("kpiIgnoredWord")}</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">Backlog Real (sin Ignorar)</div>
+      <div class="kpi-label">${t("kpiBacklogReal")}</div>
       <div class="kpi-value">${pendingHrs.toFixed(1)} hrs</div>
-      <div class="kpi-sub">Avance: ${pctGlobal.toFixed(1)}% · (+${ignoredHrs.toFixed(0)}h ignoradas)</div>
+      <div class="kpi-sub">${t("kpiProgressWord")}: ${pctGlobal.toFixed(1)}% · (+${ignoredHrs.toFixed(0)}h ${t("kpiIgnoredHrs")})</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">${includeConsoles ? "Inversión Total" : "Inversión en Juegos (filtro)"}</div>
+      <div class="kpi-label">${includeConsoles ? t("kpiInvTotal") : t("kpiInvFilter")}</div>
       <div class="kpi-value">$${(invJuegos + invConsolas).toLocaleString("es-MX")}</div>
       <div class="kpi-sub">${includeConsoles
-        ? `Juegos: $${invJuegos.toLocaleString("es-MX")} · ${consoleLabel}: $${invConsolas.toLocaleString("es-MX")}`
-        : `${total} juegos filtrados · (consolas excluidas por filtro)`}</div>
+        ? `${t("kpiGamesWord")}: $${invJuegos.toLocaleString("es-MX")} · ${consoleLabel}: $${invConsolas.toLocaleString("es-MX")}`
+        : `${total} ${t("kpiFilteredExcl")}`}</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">${consoleLabel}</div>
@@ -540,7 +1030,7 @@ function renderDashboard() {
   // Por consola (solo horas pendientes activas)
   const byConsole = {};
   for (const g of filteredGames) {
-    const k = g.consola || "Otro";
+    const k = g.consola || trVal("Otro");
     if (!byConsole[k]) byConsole[k] = { hrs: 0, gasto: 0, count: 0 };
     if (g.estatus !== "Terminado" && g.planes !== "Ignorar") {
       byConsole[k].hrs += g.restanteHrs || 0;
@@ -555,13 +1045,13 @@ function renderDashboard() {
       <div class="breakdown-row">
         <div class="breakdown-top">
           <strong>${name} (${d.count})</strong>
-          <span class="muted">${d.hrs.toFixed(1)} hrs activas · $${d.gasto.toLocaleString("es-MX")}</span>
+          <span class="muted">${d.hrs.toFixed(1)} ${t("activeHrsLabel")} · $${d.gasto.toLocaleString("es-MX")}</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" style="width:${(d.hrs / maxHrs) * 100}%"></div>
         </div>
       </div>
-    `).join("") || `<p class="muted">Sin datos para este filtro.</p>`;
+    `).join("") || `<p class="muted">${t("noFilterData")}</p>`;
 
   // Por jugador (solo horas pendientes activas)
   const byPlayer = {};
@@ -579,14 +1069,14 @@ function renderDashboard() {
     .map(([name, d]) => `
       <div class="breakdown-row">
         <div class="breakdown-top">
-          <strong>${name}</strong>
-          <span class="muted">${d.hrs.toFixed(1)} hrs (${d.pending} activos)</span>
+          <strong>${trVal(name)}</strong>
+          <span class="muted">${d.hrs.toFixed(1)} hrs (${d.pending} ${t("activeCountLabel")})</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" style="width:${(d.hrs / maxP) * 100}%"></div>
         </div>
       </div>
-    `).join("") || `<p class="muted">Sin datos para este filtro.</p>`;
+    `).join("") || `<p class="muted">${t("noFilterData")}</p>`;
 
   // Focus list ("Finalizar base" por defecto, o según filtro activo)
   const isDefaultFocus = (fPlan === "ALL" || fPlan === "ACTIVE") && fStatus !== "Terminado";
@@ -597,8 +1087,8 @@ function renderDashboard() {
   });
   if ($("focusTitle")) {
     $("focusTitle").textContent = isDefaultFocus
-      ? 'Prioridad: "Finalizar base"'
-      : (fStatus === "Terminado" ? "Juegos Terminados (filtro)" : `Lista Pendiente (${fPlan === "ALL" ? "Todos" : fPlan})`);
+      ? t("focusTitleDefault")
+      : (fStatus === "Terminado" ? t("focusTitleDone") : `${t("focusTitleList")} (${fPlan === "ALL" ? t("optAllMale") : trVal(fPlan)})`);
   }
   const dSort = $("dashSortBy")?.value || "progress";
   const dDir = $("dashSortDir")?.value === "asc" ? 1 : -1;
@@ -612,23 +1102,23 @@ function renderDashboard() {
     else cmp = (a.row || 0) - (b.row || 0);
     return cmp * dDir;
   });
-  $("focusCount").textContent = `${focus.length} juegos`;
+  $("focusCount").textContent = `${focus.length} ${t("gamesLabel")}`;
   const focusEl = $("focusList");
   focusEl.className = "priority-list";
   focusEl.innerHTML = focus.map((g) => {
     const pct = Math.round((g.completadoPct || 0) * 100);
-    const done = g.estatus === "Terminado";
+    const isDone = g.estatus === "Terminado";
     const frameClass = getNfcFrameClass(g.consola);
     const safeLabel = (g.consola || "GD").slice(0, 6).replace(/'/g, "");
     const thumbHtml = g.imagenUrl
       ? `<img src="${g.imagenUrl}" alt="${g.nombre}" loading="lazy" onerror="this.outerHTML='<span>${safeLabel}</span>'" />`
       : `<span>${safeLabel}</span>`;
-    const hrsLabel = done
-      ? `${Math.round(g.duracionHrs || 0)}h total`
-      : `${(g.restanteHrs || 0).toFixed(1)}h rest.`;
+    const hrsLabel = isDone
+      ? `${Math.round(g.duracionHrs || 0)}h ${t("totalShort")}`
+      : `${(g.restanteHrs || 0).toFixed(1)}h ${t("remShort")}`;
     return `
       <div class="priority-row" data-open-id="${g.id}">
-        <div class="priority-thumb ${frameClass}" title="Tarjeta ${g.id}">
+        <div class="priority-thumb ${frameClass}" title="${g.id}">
           <div class="priority-thumb-art">
             ${thumbHtml}
           </div>
@@ -636,19 +1126,19 @@ function renderDashboard() {
         <div class="priority-info">
           <div class="priority-top">
             <strong>${g.nombre}</strong>
-            <span class="priority-pct ${done ? "done" : ""}">${pct}%</span>
+            <span class="priority-pct ${isDone ? "done" : ""}">${pct}%</span>
           </div>
           <div class="priority-sub">
-            <span>${g.id} · ${g.consola} · ${g.propietario}</span>
+            <span>${g.id} · ${g.consola} · ${trVal(g.propietario)}</span>
             <span>${hrsLabel}</span>
           </div>
           <div class="progress-track" style="height:6px">
-            <div class="progress-fill ${done ? "done" : ""}" style="width:${pct}%"></div>
+            <div class="progress-fill ${isDone ? "done" : ""}" style="width:${pct}%"></div>
           </div>
         </div>
       </div>
     `;
-  }).join("") || `<p class="muted">No hay juegos para este filtro.</p>`;
+  }).join("") || `<p class="muted">${t("noFilterData")}</p>`;
 }
 
 function getMoodFiltered() {
@@ -662,7 +1152,7 @@ function getMoodFiltered() {
     if (g.estatus === "Terminado" || g.planes === "Ignorar") return false;
     if (player !== "ALL" && g.propietario !== player) return false;
     if (consoleVal !== "ALL" && g.consola !== consoleVal) return false;
-    if (cat !== "ALL" && g.categoriaHumor !== cat) return false;
+    if (cat !== "ALL" && getEffectiveCategory(g) !== cat) return false;
     if (onlyBase && g.planes !== "Finalizar base") return false;
     const rem = g.restanteHrs || 0;
     if (time === "SHORT" && rem > 8) return false;
@@ -677,7 +1167,7 @@ function renderMood() {
   const grid = $("moodResults");
   grid.className = state.nfcView ? "nfc-grid" : "games-grid";
   grid.innerHTML = list.slice(0, 24).map(state.nfcView ? renderNfcCard : renderGameCard).join("") ||
-    `<div class="card"><p class="muted">No hay juegos que coincidan con ese filtro. Prueba ampliar tu búsqueda.</p></div>`;
+    `<div class="card"><p class="muted">${t("moodEmpty")}</p></div>`;
 }
 
 function pickRandomMood() {
@@ -685,19 +1175,19 @@ function pickRandomMood() {
   const box = $("moodSpotlight");
   if (!list.length) {
     box.classList.add("hidden");
-    showToast("No hay juegos disponibles con esos filtros");
+    showToast(t("moodEmpty"));
     return;
   }
   const pick = list[Math.floor(Math.random() * list.length)];
   box.classList.remove("hidden");
   box.innerHTML = `
     <div>
-      <span class="badge badge-id">🎲 Recomendado para hoy · ${pick.id}</span>
+      <span class="badge badge-id">${t("moodPickBadge")} · ${pick.id}</span>
       <h2 style="margin:8px 0 4px">${pick.nombre}</h2>
-      <p class="muted">${pick.consola} · ${pick.propietario} · ${pick.categoriaHumor} · ${(pick.restanteHrs || 0).toFixed(1)}h restantes</p>
+      <p class="muted">${pick.consola} · ${trVal(pick.propietario)} · ${trVal(getEffectiveCategory(pick))} · ${(pick.restanteHrs || 0).toFixed(1)}h ${t("lblRemainingSuffix")}</p>
     </div>
     <div style="display:flex;gap:8px;">
-      <button class="btn btn-primary" data-open-id="${pick.id}">Actualizar avance</button>
+      <button type="button" class="btn btn-primary" data-open-id="${pick.id}">${t("moodUpdateBtn")}</button>
     </div>
   `;
 }
@@ -740,8 +1230,8 @@ function renderLibrary() {
 
   const grid = $("libraryGrid");
   grid.className = state.nfcView ? "nfc-grid" : "games-grid";
-  grid.innerHTML = (state.nfcView ? pageItems.map(renderNfcCard) : pageItems.map(renderGameCard)).join("") ||
-    `<div class="card"><p class="muted">Sin resultados.</p></div>`;
+  grid.innerHTML = (state.nfcView ? pageItems.map((g) => renderNfcCard(g)) : pageItems.map(renderGameCard)).join("") ||
+    `<div class="card"><p class="muted">${t("noResults")}</p></div>`;
 
   renderPagination(totalItems, totalPages);
 }
@@ -750,13 +1240,13 @@ function renderPagination(totalItems, totalPages) {
   const el = $("libraryPagination");
   if (!el) return;
   if (totalItems <= state.pageSize) {
-    el.innerHTML = totalItems ? `<span class="pagination-info">${totalItems} juegos</span>` : "";
+    el.innerHTML = totalItems ? `<span class="pagination-info">${totalItems} ${t("gamesLabel")}</span>` : "";
     return;
   }
   el.innerHTML = `
-    <button class="btn btn-ghost btn-sm" data-page="${state.page - 1}" ${state.page <= 1 ? "disabled" : ""}>${t("prevPage")}</button>
+    <button type="button" class="btn btn-ghost btn-sm" data-page="${state.page - 1}" ${state.page <= 1 ? "disabled" : ""}>${t("prevPage")}</button>
     <span class="pagination-info">${t("pageLabel")} <strong>${state.page}</strong> ${t("ofLabel")} <strong>${totalPages}</strong> (${totalItems} ${t("gamesLabel")})</span>
-    <button class="btn btn-ghost btn-sm" data-page="${state.page + 1}" ${state.page >= totalPages ? "disabled" : ""}>${t("nextPage")}</button>
+    <button type="button" class="btn btn-ghost btn-sm" data-page="${state.page + 1}" ${state.page >= totalPages ? "disabled" : ""}>${t("nextPage")}</button>
   `;
 }
 
@@ -773,14 +1263,14 @@ function renderNfcCard(g, opts = {}) {
   const pct = Math.round((g.completadoPct || 0) * 100);
   const done = g.estatus === "Terminado" || pct >= 100;
   const frameClass = getNfcFrameClass(g.consola);
-  const safeName = (g.nombre || "Sin título").replace(/'/g, "");
+  const safeName = (g.nombre || t("untitled")).replace(/'/g, "");
   const artHtml = g.imagenUrl
     ? `<img src="${g.imagenUrl}" alt="${g.nombre}" loading="lazy" onload="if(this.naturalHeight>this.naturalWidth)this.classList.add('portrait')" onerror="this.outerHTML='<div class=\\'nfc-art-placeholder\\'>${safeName}</div>'" />`
-    : `<div class="nfc-art-placeholder">${g.nombre || "Sin título"}</div>`;
+    : `<div class="nfc-art-placeholder">${g.nombre || t("untitled")}</div>`;
 
   const frontActionAttr = isPreview
-    ? `data-flip-card="1" title="Clic para lanzar/girar carta en 3D"`
-    : `data-open-id="${g.id}" title="Clic para girar y abrir editor"`;
+    ? `data-flip-card="1"`
+    : `data-open-id="${g.id}"`;
 
   return `
     <article class="nfc-card" data-card-id="${g.id}" data-rendered-img="${(g.imagenUrl || "").replace(/"/g, "&quot;")}">
@@ -799,7 +1289,7 @@ function renderNfcCard(g, opts = {}) {
           <div class="nfc-footer">
             <h3 class="nfc-title">${g.nombre}</h3>
             <div class="nfc-sub">
-              <span class="nfc-sub-owner">${g.propietario} · ${done ? "✓ 100%" : pct + "%"}</span>
+              <span class="nfc-sub-owner">${trVal(g.propietario)} · ${done ? "✓ 100%" : pct + "%"}</span>
               <span class="nfc-sub-hrs">${Math.round(g.duracionHrs || 0)}h</span>
             </div>
             <div class="progress-track" style="height:5px">
@@ -812,7 +1302,7 @@ function renderNfcCard(g, opts = {}) {
           </div>
         </div>
 
-        <div class="nfc-face nfc-face-back" data-flip-card="1" title="Clic para girar de vuelta al frente">
+        <div class="nfc-face nfc-face-back" data-flip-card="1">
           <div class="nfc-back-frame">
             <div class="nfc-back-wordmark">GAMEDECK</div>
 
@@ -847,39 +1337,40 @@ function getCoverClass(consola) {
 function renderGameCard(g) {
   const pct = Math.round((g.completadoPct || 0) * 100);
   const done = g.estatus === "Terminado";
-  const stars = g.calificacion ? "★".repeat(Math.round(g.calificacion)) : "Sin calif.";
+  const stars = g.calificacion ? "★".repeat(Math.min(5, Math.max(1, Math.round(g.calificacion)))) : t("unratedShort");
   const coverClass = getCoverClass(g.consola);
   const fallbackHtml = `<div class="game-cover-fallback ${coverClass}"><span>${g.consola || "Game"}</span></div>`;
   const coverHtml = g.imagenUrl
     ? `<img src="${g.imagenUrl}" alt="${g.nombre}" loading="lazy" onerror="this.outerHTML='<div class=\\'game-cover-fallback ${coverClass}\\'><span>${(g.consola || "Game").replace(/'/g, "")}</span></div>'" />`
     : fallbackHtml;
+  const catLabel = trVal(getEffectiveCategory(g));
 
   return `
     <article class="game-card">
       <div class="game-cover" data-open-id="${g.id}" style="cursor:pointer">
         ${coverHtml}
         <span class="badge badge-id cover-badge-id">${g.id}</span>
-        <span class="badge ${done ? "badge-done" : "badge-pending"} cover-badge-top">${g.estatus}</span>
+        <span class="badge ${done ? "badge-done" : "badge-pending"} cover-badge-top">${trVal(g.estatus || "Pendiente")}</span>
       </div>
 
       <div class="game-body">
         <div class="game-top">
           <div>
             <h3 class="game-title">${g.nombre}</h3>
-            <span class="muted" style="font-size:0.75rem">${g.categoriaHumor || "General"}</span>
+            <span class="muted" style="font-size:0.75rem">${catLabel}</span>
           </div>
         </div>
 
         <div class="game-meta">
           <span class="badge">${g.consola}</span>
-          <span class="badge">${g.propietario}</span>
-          ${g.planes && g.planes !== "-" ? `<span class="badge badge-plan">${g.planes}</span>` : ""}
+          <span class="badge">${trVal(g.propietario)}</span>
+          ${g.planes && g.planes !== "-" ? `<span class="badge badge-plan">${trVal(g.planes)}</span>` : ""}
         </div>
 
         <div>
           <div class="game-stats">
-            <span>${pct}% completado</span>
-            <span>${(g.restanteHrs || 0).toFixed(1)}h / ${(g.duracionHrs || 0).toFixed(1)}h</span>
+            <span>${pct}% ${t("completedWord")}</span>
+            <span>${(g.restanteHrs || 0).toFixed(1)}h / ${Math.round(g.duracionHrs || 0)}h</span>
           </div>
           <div class="progress-track" style="margin-top:5px">
             <div class="progress-fill ${done ? "done" : ""}" style="width:${pct}%"></div>
@@ -887,14 +1378,14 @@ function renderGameCard(g) {
         </div>
 
         <div class="game-stats">
-          <span>${stars}</span>
-          <span>${g.costo ? "$" + g.costo.toLocaleString("es-MX") : "Gratis / Pass"}</span>
+          <span style="${g.calificacion ? "color:#fbbf24;letter-spacing:1px;" : ""}">${stars}</span>
+          <span>${g.costo ? "$" + g.costo.toLocaleString("es-MX") : t("freePass")}</span>
         </div>
 
         <div class="game-actions">
-          <button class="btn btn-ghost btn-sm" data-open-id="${g.id}">${t("editBtn")}</button>
-          ${!done ? `<button class="btn btn-ghost btn-sm" data-bump-id="${g.id}">+10%</button>` : ""}
-          ${!done ? `<button class="btn btn-primary btn-sm" data-finish-id="${g.id}">${t("finishBtn")}</button>` : ""}
+          <button type="button" class="btn btn-ghost btn-sm" data-open-id="${g.id}">${t("editBtn")}</button>
+          ${!done ? `<button type="button" class="btn btn-ghost btn-sm" data-bump-id="${g.id}">+10%</button>` : ""}
+          ${!done ? `<button type="button" class="btn btn-primary btn-sm" data-finish-id="${g.id}">${t("finishBtn")}</button>` : ""}
         </div>
       </div>
     </article>
@@ -907,7 +1398,10 @@ function renderConsoles() {
   const active = state.consolas.filter((c) => /uso|activ/i.test(c.estatus));
   const totalInv = active.reduce((acc, c) => acc + (c.costo || 0), 0);
   if ($("consolesSummary")) {
-    $("consolesSummary").textContent = `${active.length} activas de ${state.consolas.length} registradas · Inversión activa: $${totalInv.toLocaleString("es-MX")} MXN`;
+    $("consolesSummary").textContent = t("consolesSummaryTpl")
+      .replace("{active}", active.length)
+      .replace("{total}", state.consolas.length)
+      .replace("{inv}", totalInv.toLocaleString("es-MX"));
   }
   el.innerHTML = state.consolas.map((c) => {
     const isActive = /uso|activ/i.test(c.estatus);
@@ -915,20 +1409,20 @@ function renderConsoles() {
       <div class="wish-row">
         <div>
           <strong>${c.nombre}</strong>
-          <div class="muted">${c.id || ""} · ${c.marca || "General"} · ${c.perteneceA || "Chris"} · $${(c.costo || 0).toLocaleString("es-MX")}</div>
+          <div class="muted">${c.id || ""} · ${c.marca || "General"} · ${trVal(c.perteneceA || "Chris")} · $${(c.costo || 0).toLocaleString("es-MX")}</div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
-          <span class="badge ${isActive ? "badge-done" : ""}">${c.estatus || "En Uso"}</span>
-          <button class="btn btn-ghost btn-sm" data-edit-console="${c.id}">Editar</button>
+          <span class="badge ${isActive ? "badge-done" : ""}">${trVal(c.estatus || "En Uso")}</span>
+          <button type="button" class="btn btn-ghost btn-sm" data-edit-console="${c.id}">${t("editBtn")}</button>
         </div>
       </div>
     `;
-  }).join("") || `<p class="muted">No hay consolas o cuentas registradas.</p>`;
+  }).join("") || `<p class="muted">${t("consolesEmpty")}</p>`;
 }
 
 function openConsoleModal(id = "") {
   const c = id ? state.consolas.find((x) => x.id === id) : null;
-  $("consoleModalTitle").textContent = c ? `Editar ${c.id}` : "Agregar Consola / Cuenta";
+  $("consoleModalTitle").textContent = c ? `${t("modalEditConsolePrefix")} ${c.id}` : t("modalAddConsoleTitle");
   $("consoleEditId").value = c ? c.id : "";
   $("consoleNombre").value = c ? c.nombre : "";
   $("consoleMarca").value = c ? c.marca : "";
@@ -940,20 +1434,22 @@ function openConsoleModal(id = "") {
 
 function renderWishlist() {
   const total = state.wishlist.reduce((acc, w) => acc + (w.precioEstimado || 0), 0);
-  $("wishlistSummary").textContent = `${state.wishlist.length} juegos · Total estimado: $${total.toLocaleString("es-MX")} MXN`;
+  $("wishlistSummary").textContent = t("wishSummaryTpl")
+    .replace("{n}", state.wishlist.length)
+    .replace("{total}", total.toLocaleString("es-MX"));
   $("wishlistGrid").innerHTML = state.wishlist.map((w) => `
     <div class="wish-row">
       <div>
         <strong>${w.nombre}</strong>
-        <div class="muted">${w.id || ""} · ${w.consola} · Prioridad: ${w.prioridad || "Media"} · $${(w.precioEstimado || 0).toLocaleString("es-MX")}</div>
+        <div class="muted">${w.id || ""} · ${w.consola} · ${t("lblPriority")}: ${trVal(w.prioridad || "Media")} · $${(w.precioEstimado || 0).toLocaleString("es-MX")}</div>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-        <span class="badge">${w.estatusCompra || "Pendiente"}</span>
-        <button class="btn btn-primary btn-sm" data-buy-wish="${w.id}">Comprado → Biblioteca</button>
-        <button class="btn btn-danger-ghost btn-sm" data-delete-wish="${w.id}" title="Eliminar de WishList">🗑️ Eliminar</button>
+        <span class="badge">${trVal(w.estatusCompra || "Pendiente")}</span>
+        <button type="button" class="btn btn-primary btn-sm" data-buy-wish="${w.id}">${t("buyWishBtn")}</button>
+        <button type="button" class="btn btn-danger-ghost btn-sm" data-delete-wish="${w.id}">${t("deleteBtn")}</button>
       </div>
     </div>
-  `).join("") || `<p class="muted">Tu WishList está vacía.</p>`;
+  `).join("") || `<p class="muted">${t("wishEmpty")}</p>`;
 }
 
 function playCardSpinEntrance(card) {
@@ -980,7 +1476,7 @@ function syncLivePreviewCard() {
   if (!card) return;
 
   const id = $("editId").value || "J-000";
-  const nombre = $("editNombre").value.trim() || "Sin título";
+  const nombre = $("editNombre").value.trim() || t("untitled");
   const consola = $("editConsola").value.trim() || "Game";
   const propietario = $("editPropietario").value || "Chris";
   const duracionHrs = Math.round(Number($("editDuracion").value) || 0);
@@ -1002,7 +1498,7 @@ function syncLivePreviewCard() {
   if (serialEl) serialEl.textContent = `${id} · ${consola}`;
 
   const ownerEl = card.querySelector(".nfc-sub-owner");
-  if (ownerEl) ownerEl.textContent = `${propietario} · ${done ? "✓ 100%" : pct + "%"}`;
+  if (ownerEl) ownerEl.textContent = `${trVal(propietario)} · ${done ? "✓ 100%" : pct + "%"}`;
 
   const hrsEl = card.querySelector(".nfc-sub-hrs");
   if (hrsEl) hrsEl.textContent = `${duracionHrs}h`;
@@ -1047,7 +1543,7 @@ function openEditModal(id) {
   $("editCosto").value = g.costo || 0;
   $("editPct").value = Math.round((g.completadoPct || 0) * 100);
   $("editPlanes").value = g.planes || "-";
-  if ($("editCategoria")) $("editCategoria").value = g.categoriaHumor || inferCategory(g.nombre);
+  if ($("editCategoria")) $("editCategoria").value = getEffectiveCategory(g);
   setStarRating(g.calificacion || 0);
   $("editImagen").value = g.imagenUrl || "";
   if ($("editHltbUrl")) $("editHltbUrl").value = "";
@@ -1062,8 +1558,8 @@ function resetDeleteGameBtn() {
   if (!btn) return;
   clearTimeout(btn._confirmTimer);
   delete btn.dataset.confirming;
-  btn.textContent = "🗑️ Eliminar";
-  btn.className = "btn btn-danger-ghost";
+  btn.textContent = t("deleteBtn");
+  btn.className = "btn btn-danger-ghost btn-delete-push";
 }
 
 async function removeGameItem(id) {
@@ -1079,17 +1575,16 @@ async function removeGameItem(id) {
     try {
       const res = await apiRequest("deleteGame", { id: target.id, row: target.row });
       if (Array.isArray(res.juegos)) {
-        // Conservar respaldo visual de portadas de seed si alguna fila quedó sin Imagen_URL
         state.juegos = res.juegos;
         saveLocalCache();
         renderAll();
       }
       showToast(`Eliminado de Google Sheets: ${target.nombre}`);
     } catch (err) {
-      showToast(`Eliminado local (actualiza tu Apps Script para borrar en Sheets: ${err.message})`);
+      showToast(`Eliminado local (${err.message})`);
     }
   } else {
-    showToast(`Juego eliminado: ${target.nombre}`);
+    showToast(`Eliminado: ${target.nombre}`);
   }
 }
 
@@ -1109,9 +1604,9 @@ async function removeWishlistItem(id) {
         saveLocalCache();
         renderAll();
       }
-      showToast(`Eliminado de WishList en Sheets: ${target.nombre}`);
+      showToast(`Eliminado de WishList: ${target.nombre}`);
     } catch (err) {
-      showToast(`Eliminado local (actualiza tu Apps Script para borrar en Sheets: ${err.message})`);
+      showToast(`Eliminado local (${err.message})`);
     }
   } else {
     showToast(`Eliminado de WishList: ${target.nombre}`);
@@ -1126,7 +1621,6 @@ async function fetchGameMetadata(nombre) {
   const cleanName = (nombre || "").trim();
   if (!cleanName) return { imageUrl: "", playtime: 0 };
 
-  // 1. HowLongToBeat directo (via servidor local o Apps Script conectado)
   try {
     const h = await lookupHltbDirect(cleanName);
     if (h && (h.imagenUrl || h.mainHrs > 0)) {
@@ -1137,7 +1631,6 @@ async function fetchGameMetadata(nombre) {
     }
   } catch {}
 
-  // 2. Wikipedia (portadas oficiales de artículos de videojuegos, sin API key)
   try {
     const q = encodeURIComponent(`${cleanName} video game`);
     const r = await fetch(`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${q}&gsrlimit=1&prop=pageimages&pithumbsize=600&format=json&origin=*`);
@@ -1146,7 +1639,6 @@ async function fetchGameMetadata(nombre) {
     if (pages[0]?.thumbnail?.source) return { imageUrl: pages[0].thumbnail.source, playtime: 0 };
   } catch {}
 
-  // 3. CheapShark (miniaturas de PC/Steam, sin API key)
   try {
     const r = await fetch(`https://www.cheapshark.com/api/1.0/games?title=${encodeURIComponent(cleanName)}&limit=1`);
     const d = await r.json();
@@ -1190,12 +1682,12 @@ async function persistGameUpdate(id, patch) {
         saveLocalCache();
         renderAll();
       }
-      showToast(`Guardado en Google Sheets: ${merged.nombre}`);
+      showToast(`Sheets: ${merged.nombre}`);
     } catch (err) {
-      showToast(`Guardado local (error Sheets: ${err.message})`);
+      showToast(`Local (${err.message})`);
     }
   } else {
-    showToast(`Actualizado localmente: ${merged.nombre}`);
+    showToast(`${merged.nombre} ✓`);
   }
 }
 
@@ -1218,22 +1710,27 @@ async function createNewGame(payload) {
     imagenUrl: "",
   };
 
+  const payloadWithCat = {
+    ...payload,
+    categoriaHumor: inferCategory(payload.nombre),
+  };
+
   if (state.config.apiUrl) {
     try {
-      const res = await apiRequest("addGame", payload);
+      const res = await apiRequest("addGame", payloadWithCat);
       state.juegos.push(res.game || localGame);
       saveLocalCache();
       renderAll();
-      showToast(`Agregado a Google Sheets: ${payload.nombre}`);
+      showToast(`Sheets: ${payload.nombre}`);
       return;
     } catch (err) {
-      showToast(`Guardado local (error Sheets: ${err.message})`);
+      showToast(`Local (${err.message})`);
     }
   }
   state.juegos.push(localGame);
   saveLocalCache();
   renderAll();
-  showToast(`Juego agregado: ${localGame.nombre}`);
+  showToast(`${localGame.nombre} ✓`);
 }
 
 function checkUrlGameParam() {
@@ -1247,7 +1744,7 @@ function exportCsv() {
   const lines = [headers.join(",")];
   for (const g of state.juegos) {
     const vals = [
-      g.id, g.nombre, g.consola, g.propietario, g.categoriaHumor,
+      g.id, g.nombre, g.consola, g.propietario, getEffectiveCategory(g),
       g.duracionHrs, g.completadoPct, g.restanteHrs, g.estatus,
       g.planes, g.costo, g.calificacion, g.imagenUrl
     ].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`);
@@ -1260,13 +1757,14 @@ function exportCsv() {
   a.click();
 }
 
-// Eventos
+// Navegación por pestañas
 document.querySelectorAll(".tab").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
     document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
     btn.classList.add("active");
-    $(`tab-${btn.dataset.tab}`).classList.add("active");
+    $(`tab-${btn.dataset.tab}`)?.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 });
 
@@ -1277,7 +1775,7 @@ function triggerCoinFlip(card, forceToBack) {
   if (goBack === currentlyBack) return;
 
   card.classList.remove("anim-flip-back", "anim-flip-front");
-  void card.offsetWidth; // reflow para reiniciar animación
+  void card.offsetWidth;
   card.classList.add("is-tossing");
   if (goBack) {
     card.classList.add("is-flipped", "anim-flip-back");
@@ -1289,7 +1787,19 @@ function triggerCoinFlip(card, forceToBack) {
   card._tossTimer = setTimeout(() => card.classList.remove("is-tossing"), 850);
 }
 
+// Cerrar modales con tecla Escape
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    document.querySelectorAll(".modal:not(.hidden)").forEach((m) => m.classList.add("hidden"));
+  }
+});
+
 document.addEventListener("click", async (e) => {
+  if (e.target.closest("#btnOpenHelp")) {
+    openWelcomeModal();
+    return;
+  }
+
   const flipBtn = e.target.closest("[data-flip-card]");
   if (flipBtn) {
     e.stopPropagation();
@@ -1327,11 +1837,11 @@ document.addEventListener("click", async (e) => {
       await removeWishlistItem(wishId);
     } else {
       delWishBtn.dataset.confirming = "1";
-      delWishBtn.textContent = "⚠️ ¿Borrar?";
+      delWishBtn.textContent = t("confirmDeleteShort");
       delWishBtn.className = "btn btn-danger btn-sm";
       delWishBtn._confirmTimer = setTimeout(() => {
         delete delWishBtn.dataset.confirming;
-        delWishBtn.textContent = "🗑️ Eliminar";
+        delWishBtn.textContent = t("deleteBtn");
         delWishBtn.className = "btn btn-danger-ghost btn-sm";
       }, 3500);
     }
@@ -1360,7 +1870,7 @@ document.addEventListener("click", async (e) => {
   }
 
   const closeModal = e.target.closest("[data-close]")?.dataset.close;
-  if (closeModal) $(closeModal).classList.add("hidden");
+  if (closeModal) $(closeModal)?.classList.add("hidden");
 
   const editConsoleId = e.target.closest("[data-edit-console]")?.dataset.editConsole;
   if (editConsoleId) return openConsoleModal(editConsoleId);
@@ -1369,7 +1879,7 @@ document.addEventListener("click", async (e) => {
   if (pageTarget && !pageTarget.disabled) {
     state.page = Number(pageTarget.dataset.page) || 1;
     renderLibrary();
-    $("tab-library").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("tab-library")?.scrollIntoView({ behavior: "smooth", block: "start" });
     return;
   }
 
@@ -1428,7 +1938,7 @@ $("btnDashSortDir")?.addEventListener("click", () => {
   const sel = $("dashSortDir");
   if (!sel) return;
   sel.value = sel.value === "desc" ? "asc" : "desc";
-  $("btnDashSortDir").textContent = sel.value === "desc" ? "↓ Mayor" : "↑ Menor";
+  $("btnDashSortDir").textContent = sel.value === "desc" ? t("sortOrderDirDesc") : t("sortOrderDirAsc");
   renderDashboard();
 });
 
@@ -1436,7 +1946,7 @@ $("btnLibSortDir")?.addEventListener("click", () => {
   const sel = $("sortDir");
   if (!sel) return;
   sel.value = sel.value === "desc" ? "asc" : "desc";
-  $("btnLibSortDir").textContent = sel.value === "desc" ? "↓ Mayor" : "↑ Menor";
+  $("btnLibSortDir").textContent = sel.value === "desc" ? t("sortOrderDirDesc") : t("sortOrderDirAsc");
   state.page = 1;
   renderLibrary();
 });
@@ -1447,6 +1957,7 @@ $("btnLibSortDir")?.addEventListener("click", () => {
     renderDashboard();
   })
 );
+
 $("btnDashReset")?.addEventListener("click", () => {
   ["dashPlayer", "dashConsole", "dashCategory", "dashPlan", "dashStatus"].forEach((id) => {
     if ($(id)) $(id).value = "ALL";
@@ -1460,17 +1971,20 @@ $("btnDashReset")?.addEventListener("click", () => {
 });
 
 ["moodPlayer", "moodConsole", "moodCategory", "moodTime", "moodOnlyBase"].forEach((id) =>
-  $(id).addEventListener("change", renderMood)
+  $(id)?.addEventListener("change", renderMood)
 );
-$("btnPickRandom").addEventListener("click", pickRandomMood);
+$("btnPickRandom")?.addEventListener("click", pickRandomMood);
 
-["searchInput", "filterPlayer", "filterConsole", "filterStatus", "filterPlan", "sortBy", "sortDir"].forEach((id) =>
-  $(id)?.addEventListener("input", () => {
+["searchInput", "filterPlayer", "filterConsole", "filterStatus", "filterPlan", "sortBy", "sortDir"].forEach((id) => {
+  const el = $(id);
+  if (!el) return;
+  const evt = el.tagName === "SELECT" ? "change" : "input";
+  el.addEventListener(evt, () => {
     state.page = 1;
     updateFilterBadges();
     renderLibrary();
-  })
-);
+  });
+});
 
 function setStarRating(val) {
   const rating = Math.max(0, Math.min(5, Math.round(Number(val) || 0)));
@@ -1479,7 +1993,7 @@ function setStarRating(val) {
     b.classList.toggle("active", Number(b.dataset.star) <= rating);
   });
   if ($("starLabel")) {
-    $("starLabel").textContent = rating > 0 ? `${rating} / 5 ★` : "Sin calificar";
+    $("starLabel").textContent = rating > 0 ? `${rating} / 5 ★` : t("unrated");
   }
 }
 
@@ -1488,13 +2002,12 @@ $("starPicker")?.addEventListener("click", (e) => {
   if (!btn) return;
   const clicked = Number(btn.dataset.star);
   const current = Number($("editCalif")?.value || 0);
-  // Si vuelve a picar la misma estrella, limpia a 0
   setStarRating(clicked === current ? 0 : clicked);
 });
 
-$("editPct").addEventListener("input", updatePctPreview);
-$("editDuracion").addEventListener("input", updatePctPreview);
-$("editImagen").addEventListener("input", syncLivePreviewCard);
+$("editPct")?.addEventListener("input", updatePctPreview);
+$("editDuracion")?.addEventListener("input", updatePctPreview);
+$("editImagen")?.addEventListener("input", syncLivePreviewCard);
 ["editNombre", "editConsola", "editPropietario"].forEach((id) =>
   $(id)?.addEventListener("input", syncLivePreviewCard)
 );
@@ -1509,6 +2022,7 @@ $("btnShowPreviewMobileBottom")?.addEventListener("click", showMobilePreviewPane
 $("btnBackToFormMobile")?.addEventListener("click", () => {
   $("gameModalCard")?.setAttribute("data-mobile-view", "form");
 });
+
 $("btnDeleteGame")?.addEventListener("click", async () => {
   const btn = $("btnDeleteGame");
   const id = $("editId").value;
@@ -1518,8 +2032,8 @@ $("btnDeleteGame")?.addEventListener("click", async () => {
     await removeGameItem(id);
   } else {
     btn.dataset.confirming = "1";
-    btn.textContent = "⚠️ Confirmar borrado";
-    btn.className = "btn btn-danger";
+    btn.textContent = t("confirmDeleteLong");
+    btn.className = "btn btn-danger btn-delete-push";
     btn._confirmTimer = setTimeout(resetDeleteGameBtn, 3500);
   }
 });
@@ -1540,7 +2054,7 @@ async function lookupHltbDirect(name, url = "") {
     const res = await apiRequest("fetchHltb", { name, url });
     return res.hltb;
   }
-  throw new Error("Sin servidor local ni Apps Script conectado");
+  throw new Error("Conecta primero tu Apps Script en Conexión");
 }
 
 function applyHltbResult(h) {
@@ -1556,7 +2070,7 @@ function applyHltbResult(h) {
   showToast(`HLTB: ${hrs}h (${h.nombre})`);
 }
 
-$("btnImportHltb").addEventListener("click", async () => {
+$("btnImportHltb")?.addEventListener("click", async () => {
   const name = $("editNombre").value.trim() || $("modalGameTitle").textContent.trim();
   const url = $("editHltbUrl").value.trim();
   const btn = $("btnImportHltb");
@@ -1567,17 +2081,17 @@ $("btnImportHltb").addEventListener("click", async () => {
     if (h.hltbUrl && !url) $("editHltbUrl").value = h.hltbUrl;
     applyHltbResult(h);
   } catch (err) {
-    showToast("No encontrado en HLTB: " + err.message);
+    showToast("HLTB: " + err.message);
   } finally {
     btn.disabled = false;
     btn.textContent = "⚡ HLTB";
   }
 });
 
-$("btnImportHltbUrl").addEventListener("click", async () => {
+$("btnImportHltbUrl")?.addEventListener("click", async () => {
   const url = $("editHltbUrl").value.trim();
   if (!/^https:\/\/howlongtobeat\.com\/game\/\d+/.test(url)) {
-    return showToast("Pega una URL válida, ej: https://howlongtobeat.com/game/129956");
+    return showToast("Ej: https://howlongtobeat.com/game/129956");
   }
   const btn = $("btnImportHltbUrl");
   btn.disabled = true;
@@ -1586,16 +2100,16 @@ $("btnImportHltbUrl").addEventListener("click", async () => {
     const h = await lookupHltbDirect("", url);
     applyHltbResult(h);
   } catch (err) {
-    showToast("Error HLTB: " + err.message);
+    showToast("HLTB: " + err.message);
   } finally {
     btn.disabled = false;
-    btn.textContent = "⚡ Importar";
+    btn.textContent = t("btnImportUrl");
   }
 });
 
-$("btnNewHltb").addEventListener("click", async () => {
+$("btnNewHltb")?.addEventListener("click", async () => {
   const name = $("newNombre").value.trim();
-  if (!name) return showToast("Escribe primero el nombre del juego");
+  if (!name) return showToast(t("lblGameNameReq"));
   const btn = $("btnNewHltb");
   btn.disabled = true;
   btn.textContent = "...";
@@ -1605,33 +2119,34 @@ $("btnNewHltb").addEventListener("click", async () => {
     if (hrs > 0) $("newDuracion").value = hrs;
     showToast(`HLTB: ${hrs}h`);
   } catch (err) {
-    showToast("No encontrado en HLTB: " + err.message);
+    showToast("HLTB: " + err.message);
   } finally {
     btn.disabled = false;
     btn.textContent = "⚡ HLTB";
   }
 });
 
-$("btnPasteCover").addEventListener("click", async () => {
+$("btnPasteCover")?.addEventListener("click", async () => {
   try {
     const text = (await navigator.clipboard.readText()).trim();
-    if (!text) return showToast("El portapapeles está vacío");
+    if (!text) return showToast("Portapapeles vacío");
     $("editImagen").value = text;
     updateCoverPreview(text);
-    showToast("URL pegada");
+    showToast("URL ✓");
   } catch {
     $("editImagen").focus();
-    showToast("Pega la URL con Ctrl+V");
+    showToast("Ctrl+V / Pegar");
   }
 });
 
-$("btnFindCover").addEventListener("click", async () => {
+$("btnFindCover")?.addEventListener("click", async () => {
   const title = $("editNombre").value.trim() || $("modalGameTitle").textContent;
-  $("btnFindCover").disabled = true;
-  $("btnFindCover").textContent = "...";
+  const btn = $("btnFindCover");
+  btn.disabled = true;
+  btn.textContent = "...";
   const meta = await fetchGameMetadata(title);
-  $("btnFindCover").disabled = false;
-  $("btnFindCover").textContent = "🔍 Buscar";
+  btn.disabled = false;
+  btn.textContent = t("btnSearch");
   if (meta.imageUrl) {
     $("editImagen").value = meta.imageUrl;
     updateCoverPreview(meta.imageUrl);
@@ -1641,16 +2156,16 @@ $("btnFindCover").addEventListener("click", async () => {
     updatePctPreview();
   }
   if (meta.imageUrl || meta.playtime > 0) {
-    showToast(meta.playtime > 0 ? `Portada y duración (~${meta.playtime}h) obtenidas` : "Portada encontrada");
+    showToast(meta.playtime > 0 ? `~${meta.playtime}h ✓` : "✓");
   } else {
     showToast("No se encontró portada automática");
   }
 });
 
-$("btnFetchMissingCovers").addEventListener("click", async () => {
+$("btnFetchMissingCovers")?.addEventListener("click", async () => {
   const missing = state.juegos.filter((g) => !g.imagenUrl);
   if (!missing.length) {
-    showToast("Todos tus juegos ya tienen portada");
+    showToast("✓ 100%");
     return;
   }
   const btn = $("btnFetchMissingCovers");
@@ -1660,7 +2175,7 @@ $("btnFetchMissingCovers").addEventListener("click", async () => {
 
   for (let i = 0; i < missing.length; i++) {
     const g = missing[i];
-    prog.textContent = `Buscando ${i + 1} / ${missing.length} (${found} encontradas)...`;
+    prog.textContent = `${i + 1} / ${missing.length} (${found})...`;
     const url = await fetchGameCover(g.nombre);
     if (url) {
       g.imagenUrl = url;
@@ -1674,12 +2189,12 @@ $("btnFetchMissingCovers").addEventListener("click", async () => {
   }
 
   btn.disabled = false;
-  prog.textContent = `Listo: ${found} portadas agregadas.`;
+  prog.textContent = `✓ ${found}`;
   renderAll();
-  showToast(`Se encontraron ${found} portadas nuevas`);
+  showToast(`+${found} ✓`);
 });
 
-$("editGameForm").addEventListener("submit", async (e) => {
+$("editGameForm")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const id = $("editId").value;
   await persistGameUpdate(id, {
@@ -1706,33 +2221,30 @@ $("btnFlipAllCards")?.addEventListener("click", () => {
   });
 });
 
-$("btnToggleNfcView").addEventListener("click", () => {
+$("btnToggleNfcView")?.addEventListener("click", () => {
   state.nfcView = !state.nfcView;
-  $("btnToggleNfcView").textContent = state.nfcView ? "📋 Vista Compacta" : "🪪 Vista Tarjeta NFC";
+  $("btnToggleNfcView").textContent = state.nfcView ? t("compactViewBtn") : t("nfcViewBtn");
   if ($("btnFlipAllCards")) $("btnFlipAllCards").classList.toggle("hidden", !state.nfcView);
   renderMood();
   renderLibrary();
 });
 
-$("btnCopyNfcUrl").addEventListener("click", async () => {
+$("btnCopyNfcUrl")?.addEventListener("click", async () => {
   const id = $("editId").value;
   const baseUrl = `${window.location.origin}${window.location.pathname}`;
   const nfcUrl = `${baseUrl}?id=${encodeURIComponent(id)}`;
   try {
     await navigator.clipboard.writeText(nfcUrl);
-    showToast(`URL NFC copiada: ?id=${id}`);
+    showToast(`NFC URL: ?id=${id}`);
   } catch {
-    showToast(`URL NFC: ${nfcUrl}`);
+    showToast(nfcUrl);
   }
 });
 
-$("btnOpenHelp")?.addEventListener("click", () => {
-  if ($("chkHideWelcome")) $("chkHideWelcome").checked = localStorage.getItem(STORAGE_KEY_WELCOME) === "1";
-  $("welcomeModal")?.classList.remove("hidden");
-});
-
 $("chkHideWelcome")?.addEventListener("change", (e) => {
-  localStorage.setItem(STORAGE_KEY_WELCOME, e.target.checked ? "1" : "0");
+  try {
+    localStorage.setItem(STORAGE_KEY_WELCOME, e.target.checked ? "1" : "0");
+  } catch {}
 });
 
 $("btnWelcomeGoSettings")?.addEventListener("click", () => {
@@ -1743,9 +2255,9 @@ $("btnWelcomeGoSettings")?.addEventListener("click", () => {
   $("tab-settings")?.classList.add("active");
 });
 
-$("btnOpenAddConsole").addEventListener("click", () => openConsoleModal(""));
+$("btnOpenAddConsole")?.addEventListener("click", () => openConsoleModal(""));
 
-$("consoleForm").addEventListener("submit", async (e) => {
+$("consoleForm")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const editId = $("consoleEditId").value.trim();
   const payload = {
@@ -1767,11 +2279,11 @@ $("consoleForm").addEventListener("submit", async (e) => {
         apiRequest("updateConsole", updated)
           .then((r) => {
             if (r.consola) { state.consolas[idx] = r.consola; saveLocalCache(); renderAll(); }
-            showToast(`Consola actualizada en Sheets: ${updated.nombre}`);
+            showToast(`Sheets: ${updated.nombre}`);
           })
-          .catch((err) => showToast(`Guardado local (error Sheets: ${err.message})`));
+          .catch((err) => showToast(`Local (${err.message})`));
       } else {
-        showToast(`Consola actualizada: ${updated.nombre}`);
+        showToast(`${updated.nombre} ✓`);
       }
     }
   } else {
@@ -1786,25 +2298,25 @@ $("consoleForm").addEventListener("submit", async (e) => {
         state.consolas.push(res.consola || localItem);
         saveLocalCache();
         renderAll();
-        showToast(`Agregado a Google Sheets: ${payload.nombre}`);
+        showToast(`Sheets: ${payload.nombre}`);
       } catch (err) {
         state.consolas.push(localItem);
         saveLocalCache();
         renderAll();
-        showToast(`Guardado local (error Sheets: ${err.message})`);
+        showToast(`Local (${err.message})`);
       }
     } else {
       state.consolas.push(localItem);
       saveLocalCache();
       renderAll();
-      showToast(`Agregado localmente: ${localItem.nombre}`);
+      showToast(`${localItem.nombre} ✓`);
     }
   }
   $("consoleModal").classList.add("hidden");
 });
 
-$("btnOpenAddGame").addEventListener("click", () => $("addGameModal").classList.remove("hidden"));
-$("addGameForm").addEventListener("submit", async (e) => {
+$("btnOpenAddGame")?.addEventListener("click", () => $("addGameModal")?.classList.remove("hidden"));
+$("addGameForm")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   await createNewGame({
     nombre: $("newNombre").value.trim(),
@@ -1816,11 +2328,11 @@ $("addGameForm").addEventListener("submit", async (e) => {
     completadoPct: (Number($("newPct").value) || 0) / 100,
   });
   e.target.reset();
-  $("addGameModal").classList.add("hidden");
+  $("addGameModal")?.classList.add("hidden");
 });
 
-$("btnOpenAddWish").addEventListener("click", () => $("addWishModal").classList.remove("hidden"));
-$("addWishForm").addEventListener("submit", async (e) => {
+$("btnOpenAddWish")?.addEventListener("click", () => $("addWishModal")?.classList.remove("hidden"));
+$("addWishForm")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const item = {
     id: `W-${String(state.wishlist.length + 1).padStart(3, "0")}`,
@@ -1833,88 +2345,76 @@ $("addWishForm").addEventListener("submit", async (e) => {
   state.wishlist.push(item);
   saveLocalCache();
   renderWishlist();
-  $("wishlistCount").textContent = state.wishlist.length;
+  if ($("wishlistCount")) $("wishlistCount").textContent = state.wishlist.length;
   e.target.reset();
-  $("addWishModal").classList.add("hidden");
+  $("addWishModal")?.classList.add("hidden");
   if (state.config.apiUrl) {
-    apiRequest("addWishlist", item).then(() => showToast("WishList actualizada en Sheets")).catch(() => {});
+    apiRequest("addWishlist", item).then(() => showToast(`Sheets: ${item.nombre}`)).catch(() => {});
   } else {
-    showToast("Agregado a WishList local");
+    showToast(`${item.nombre} ✓`);
   }
 });
 
-$("settingsForm").addEventListener("submit", async (e) => {
+$("settingsForm")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   state.config.apiUrl = $("apiUrlInput").value.trim();
   state.config.apiToken = $("apiTokenInput").value.trim();
   saveConfig();
-  await $("langSelect")?.addEventListener("change", (e) => {
-  state.lang = e.target.value;
-  localStorage.setItem(STORAGE_KEY_LANG, state.lang);
-  applyTranslations();
-  renderAll();
+  await loadInitialData();
+  if (state.isLive) showToast(t("modeLive"));
 });
 
-applyTranslations();
-loadInitialData();
-  if (state.isLive) showToast("Conectado y sincronizado con Google Sheets");
-});
-
-$("btnTestConn").addEventListener("click", async () => {
+$("btnTestConn")?.addEventListener("click", async () => {
   state.config.apiUrl = $("apiUrlInput").value.trim();
   state.config.apiToken = $("apiTokenInput").value.trim();
   try {
     const res = await apiRequest("ping");
-    showToast(res.message || "Conexión exitosa");
+    showToast(res.message || "OK ✓");
   } catch (err) {
     showToast("Error: " + err.message);
   }
 });
 
-$("btnSyncNow").addEventListener("click", async () => {
+$("btnSyncNow")?.addEventListener("click", async () => {
   if (!state.config.apiUrl) {
-    showToast("Configura primero la URL en la pestaña Conexión");
+    document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+    document.querySelector('.tab[data-tab="settings"]')?.classList.add("active");
+    $("tab-settings")?.classList.add("active");
+    showToast(t("welcomeGoSettings"));
     return;
   }
-  await $("langSelect")?.addEventListener("change", (e) => {
-  state.lang = e.target.value;
-  localStorage.setItem(STORAGE_KEY_LANG, state.lang);
-  applyTranslations();
-  renderAll();
+  const btn = $("btnSyncNow");
+  if (btn) btn.disabled = true;
+  try {
+    await loadInitialData();
+    if (state.isLive) showToast(`${t("modeLive")} ✓`);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 });
 
-applyTranslations();
-loadInitialData();
-  if (state.isLive) showToast("Sincronizado con Google Sheets");
-});
-
-$("btnDisconnect").addEventListener("click", () => {
+$("btnDisconnect")?.addEventListener("click", () => {
   state.config.apiUrl = "";
   state.config.apiToken = "";
   state.isLive = false;
   saveConfig();
-  $("apiUrlInput").value = "";
-  $("apiTokenInput").value = "";
-  showToast("Cambiado a Modo Local");
+  if ($("apiUrlInput")) $("apiUrlInput").value = "";
+  if ($("apiTokenInput")) $("apiTokenInput").value = "";
+  showToast(t("modeLocal"));
 });
 
-$("btnResetLocal").addEventListener("click", async () => {
-  localStorage.removeItem(STORAGE_KEY_DATA);
-  await $("langSelect")?.addEventListener("change", (e) => {
-  state.lang = e.target.value;
-  localStorage.setItem(STORAGE_KEY_LANG, state.lang);
-  applyTranslations();
-  renderAll();
+$("btnResetLocal")?.addEventListener("click", async () => {
+  try {
+    localStorage.removeItem(STORAGE_KEY_DATA);
+  } catch {}
+  await loadInitialData();
+  showToast("✓");
 });
 
-applyTranslations();
-loadInitialData();
-  showToast("Copia local restaurada desde seed.json");
-});
+$("btnExportCsv")?.addEventListener("click", exportCsv);
 
-$("btnExportCsv").addEventListener("click", exportCsv);
-
-// Efecto 3D holográfico tipo carta Pokémon en tarjetas NFC (mouse en web, y táctil habilitado dentro del Preview 3D)
+// Efecto 3D holográfico tipo carta Pokémon en tarjetas NFC
 document.addEventListener("pointermove", (e) => {
   const card = e.target.closest(".nfc-card");
   if (!card) return;
@@ -1954,7 +2454,9 @@ document.addEventListener("pointerup", (e) => {
 
 $("langSelect")?.addEventListener("change", (e) => {
   state.lang = e.target.value;
-  localStorage.setItem(STORAGE_KEY_LANG, state.lang);
+  try {
+    localStorage.setItem(STORAGE_KEY_LANG, state.lang);
+  } catch {}
   applyTranslations();
   renderAll();
 });

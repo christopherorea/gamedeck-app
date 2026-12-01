@@ -1060,6 +1060,7 @@ function maybeShowWelcome() {
 
 function renderAll() {
   populateConsoleSelects();
+  populatePlayerSelects();
   renderDashboard();
   renderMood();
   renderLibrary();
@@ -1068,6 +1069,50 @@ function renderAll() {
   if ($("libraryCount")) $("libraryCount").textContent = state.juegos.length;
   if ($("wishlistCount")) $("wishlistCount").textContent = state.wishlist.length;
   if ($("consolesCount")) $("consolesCount").textContent = state.consolas.length;
+}
+
+function getPlayersList() {
+  const fromGames = state.juegos.map((g) => (g.propietario || "").trim()).filter(Boolean);
+  const fromConsoles = state.consolas.map((c) => (c.perteneceA || "").trim()).filter(Boolean);
+  const uniq = [...new Set([...fromGames, ...fromConsoles])].filter((p) => p !== "Otro");
+  uniq.sort((a, b) => a.localeCompare(b));
+  if (!uniq.length) uniq.push("Jugador 1");
+  uniq.push("Otro");
+  return uniq;
+}
+
+function getDefaultOwner() {
+  const list = getPlayersList().filter((p) => p !== "Otro");
+  return list[0] || "Jugador 1";
+}
+
+function populatePlayerSelects() {
+  const players = getPlayersList();
+  const dashVal = $("dashPlayer")?.value || "ALL";
+  const pillsEl = $("dashPlayerPills");
+  if (pillsEl) {
+    const activeVal = players.includes(dashVal) ? dashVal : "ALL";
+    pillsEl.innerHTML = `<button type="button" class="seg-btn ${activeVal === "ALL" ? "active" : ""}" data-player="ALL">${t("optAllMale")}</button>` +
+      players.map((p) => `<button type="button" class="seg-btn ${activeVal === p ? "active" : ""}" data-player="${p}">${trVal(p)}</button>`).join("");
+  }
+
+  for (const selId of ["dashPlayer", "moodPlayer", "filterPlayer"]) {
+    const sel = $(selId);
+    if (!sel) continue;
+    const prev = sel.value;
+    sel.innerHTML = `<option value="ALL">${t("optAllMale")}</option>` +
+      players.map((p) => `<option value="${p}">${trVal(p)}</option>`).join("");
+    sel.value = players.includes(prev) ? prev : "ALL";
+  }
+
+  const dl = $("playersList");
+  if (dl) {
+    dl.innerHTML = players.map((p) => `<option value="${p}"></option>`).join("");
+  }
+
+  if ($("newPropietario") && !$("newPropietario").value) {
+    $("newPropietario").value = getDefaultOwner();
+  }
 }
 
 function populateConsoleSelects() {
@@ -1564,7 +1609,7 @@ function renderConsoles() {
       <div class="wish-row">
         <div>
           <strong>${c.nombre}</strong>
-          <div class="muted">${c.id || ""} · ${c.marca || "General"} · ${trVal(c.perteneceA || "Chris")} · $${(c.costo || 0).toLocaleString("es-MX")}</div>
+          <div class="muted">${c.id || ""} · ${c.marca || "General"} · ${trVal(c.perteneceA || getDefaultOwner())} · $${(c.costo || 0).toLocaleString("es-MX")}</div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
           <span class="badge ${isActive ? "badge-done" : ""}">${trVal(c.estatus || "En Uso")}</span>
@@ -1582,7 +1627,7 @@ function openConsoleModal(id = "") {
   $("consoleEditId").value = c ? c.id : "";
   $("consoleNombre").value = c ? c.nombre : "";
   $("consoleMarca").value = c ? c.marca : "";
-  $("consoleOwner").value = c ? c.perteneceA || "Chris" : "Chris";
+  $("consoleOwner").value = c ? c.perteneceA || getDefaultOwner() : getDefaultOwner();
   $("consoleStatus").value = c ? c.estatus || "En Uso" : "En Uso";
   $("consoleCosto").value = c ? c.costo || 0 : 0;
   $("consoleModal").classList.remove("hidden");
@@ -1634,7 +1679,7 @@ function syncLivePreviewCard() {
   const id = $("editId").value || "J-000";
   const nombre = $("editNombre").value.trim() || t("untitled");
   const consola = $("editConsola").value.trim() || "Game";
-  const propietario = $("editPropietario").value || "Chris";
+  const propietario = $("editPropietario").value.trim() || getDefaultOwner();
   const duracionHrs = Math.round(Number($("editDuracion").value) || 0);
   const pct = Math.max(0, Math.min(100, Math.round(Number($("editPct").value) || 0)));
   const done = pct >= 100;
@@ -1694,7 +1739,7 @@ function openEditModal(id) {
   $("editId").value = g.id;
   $("editNombre").value = g.nombre || "";
   $("editConsola").value = g.consola || "";
-  $("editPropietario").value = g.propietario || "Chris";
+  $("editPropietario").value = g.propietario || getDefaultOwner();
   $("editDuracion").value = Math.round(g.duracionHrs || 0);
   $("editCosto").value = g.costo || 0;
   $("editPct").value = Math.round((g.completadoPct || 0) * 100);
@@ -2011,7 +2056,7 @@ document.addEventListener("click", async (e) => {
       await createNewGame({
         nombre: w.nombre,
         consola: w.consola || "Xbox",
-        propietario: "Chris",
+        propietario: getDefaultOwner(),
         duracionHrs: 15,
         costo: w.precioEstimado || 0,
         planes: "Finalizar base",

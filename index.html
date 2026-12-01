@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
-  <link rel="stylesheet" href="styles.css?v=20261201n" />
+  <link rel="stylesheet" href="styles.css?v=20261201o" />
 </head>
 <body>
   <div class="app-shell">
@@ -86,15 +86,9 @@
           <div class="toolbar-top">
             <div class="segmented" id="dashPlayerPills" role="group" aria-label="Filtrar por jugador">
               <button type="button" class="seg-btn active" data-player="ALL" data-i18n="optAllMale">Todos</button>
-              <button type="button" class="seg-btn" data-player="Chris">Chris</button>
-              <button type="button" class="seg-btn" data-player="Edith">Edith</button>
-              <button type="button" class="seg-btn" data-player="Otro" data-i18n="optOther">Otro</button>
             </div>
             <select id="dashPlayer" class="hidden" aria-hidden="true">
               <option value="ALL" data-i18n="optAllMale">Todos</option>
-              <option value="Chris">Chris</option>
-              <option value="Edith">Edith</option>
-              <option value="Otro" data-i18n="optOther">Otro</option>
             </select>
 
             <div class="toolbar-actions">
@@ -208,9 +202,6 @@
               <span data-i18n="lblPlayer">Jugador</span>
               <select id="moodPlayer">
                 <option value="ALL" data-i18n="optAllMale">Todos</option>
-                <option value="Chris" selected>Chris</option>
-                <option value="Edith">Edith</option>
-                <option value="Otro" data-i18n="optOther">Otro</option>
               </select>
             </label>
             <label>
@@ -300,9 +291,6 @@
                 <span data-i18n="lblPlayer">Jugador</span>
                 <select id="filterPlayer">
                   <option value="ALL" data-i18n="optAllMale">Todos</option>
-                  <option value="Chris">Chris</option>
-                  <option value="Edith">Edith</option>
-                  <option value="Otro" data-i18n="optOther">Otro</option>
                 </select>
               </label>
               <label class="filter-field">
@@ -516,11 +504,7 @@
             </label>
             <label>
               <span data-i18n="lblOwner">Propietario</span>
-              <select id="editPropietario">
-                <option value="Chris">Chris</option>
-                <option value="Edith">Edith</option>
-                <option value="Otro" data-i18n="optOther">Otro</option>
-              </select>
+              <input type="text" id="editPropietario" list="playersList" required />
             </label>
           </div>
 
@@ -647,11 +631,7 @@
           </label>
           <label>
             <span data-i18n="lblOwner">Propietario</span>
-            <select id="newPropietario">
-              <option value="Chris">Chris</option>
-              <option value="Edith">Edith</option>
-              <option value="Otro" data-i18n="optOther">Otro</option>
-            </select>
+            <input type="text" id="newPropietario" list="playersList" required />
           </label>
         </div>
         <div class="form-row">
@@ -754,11 +734,7 @@
           </label>
           <label>
             <span data-i18n="lblBelongsTo">Pertenece a</span>
-            <select id="consoleOwner">
-              <option value="Chris">Chris</option>
-              <option value="Edith">Edith</option>
-              <option value="Otro" data-i18n="optOther">Otro</option>
-            </select>
+            <input type="text" id="consoleOwner" list="playersList" required />
           </label>
         </div>
         <div class="form-row">
@@ -883,9 +859,11 @@
     </div>
   </div>
 
+  <datalist id="playersList"></datalist>
+
   <div id="toast" class="toast hidden"></div>
 
-  <script src="qrcode.js?v=20261201n"></script>
-  <script src="app.js?v=20261201n"></script>
+  <script src="qrcode.js?v=20261201o"></script>
+  <script src="app.js?v=20261201o"></script>
 </body>
 </html>

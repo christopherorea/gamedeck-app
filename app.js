@@ -1,3 +1,9 @@
+// Configura aquí tu Google Forms / landing page o correo para pedidos de tarjetas físicas NFC
+const ORDER_CONFIG = {
+  formUrl: "", // Ej. "https://docs.google.com/forms/d/e/.../viewform"
+  email: "",   // Ej. "pedidos@tudominio.com"
+};
+
 const STORAGE_KEY_DATA = "gamedeck_local_data_v3";
 const STORAGE_KEY_CFG = "gamedeck_api_cfg_v1";
 const STORAGE_KEY_WELCOME = "gamedeck_hide_welcome_v1";
@@ -190,6 +196,24 @@ const I18N = {
     lblBrand: "Plataforma / Marca",
     lblBelongsTo: "Pertenece a",
     btnSave: "Guardar",
+    btnOrderDeck: "🖨️ Solicitar tarjetas",
+    btnOrderCard: "🖨️ Solicitar tarjeta",
+    orderTitle: "🖨️ Solicitar Tarjetas NFC Físicas",
+    orderSub: "Convierte tu Deck digital en tarjetas coleccionables NTAG215 listas para escanear.",
+    orderScopeLabel: "¿Qué tarjetas deseas solicitar?",
+    orderScopeAll: "Todo mi Deck",
+    orderScopeFiltered: "Solo el filtro actual de Biblioteca",
+    orderScopeSingle: "Solo la tarjeta seleccionada",
+    orderNotesLabel: "Tu contacto o notas (opcional)",
+    orderNotesPh: "Ej. WhatsApp, correo o acabado especial...",
+    orderSummaryLabel: "Resumen del pedido",
+    orderSubmitBtn: "✉️ Enviar solicitud",
+    orderSubmitFormBtn: "📝 Abrir formulario de pedido",
+    orderCopyBtn: "📋 Copiar pedido",
+    orderCopied: "Resumen del pedido copiado ✓",
+    orderFormToast: "Resumen copiado ✓ Pégalo en el formulario",
+    orderMailSubject: "Solicitud de Tarjetas NFC GameDeck",
+    orderNoGames: "No hay juegos en la selección actual.",
     guideTitle: "Guía rápida: conecta tu Google Sheet",
     safeTitle: "🛡️ ¿Es seguro? Sí, y puedes comprobarlo",
     safeBody: "El script es <strong>de código abierto</strong> y se instala en <strong>tu propia cuenta de Google</strong>: solo lee y escribe <strong>tu</strong> hoja y consulta HowLongToBeat/Wikipedia para horas y portadas. Nadie más (ni yo) recibe tus datos. Google mostrará un aviso de «app no verificada» porque el script es tuyo: es normal (Configuración avanzada → Ir a proyecto). Puedes verificar la huella del código aquí abajo.",
@@ -421,6 +445,24 @@ const I18N = {
     lblBrand: "Platform / Brand",
     lblBelongsTo: "Belongs to",
     btnSave: "Save",
+    btnOrderDeck: "🖨️ Order cards",
+    btnOrderCard: "🖨️ Order card",
+    orderTitle: "🖨️ Order Physical NFC Cards",
+    orderSub: "Turn your digital Deck into collectible NTAG215 cards ready to scan.",
+    orderScopeLabel: "Which cards would you like to order?",
+    orderScopeAll: "My entire Deck",
+    orderScopeFiltered: "Current Library filter only",
+    orderScopeSingle: "Selected card only",
+    orderNotesLabel: "Your contact or notes (optional)",
+    orderNotesPh: "E.g. WhatsApp, email, or special finish...",
+    orderSummaryLabel: "Order summary",
+    orderSubmitBtn: "✉️ Send request",
+    orderSubmitFormBtn: "📝 Open order form",
+    orderCopyBtn: "📋 Copy order",
+    orderCopied: "Order summary copied ✓",
+    orderFormToast: "Summary copied ✓ Paste it into the form",
+    orderMailSubject: "GameDeck NFC Cards Order Request",
+    orderNoGames: "No games in the current selection.",
     guideTitle: "Quick guide: connect your Google Sheet",
     safeTitle: "🛡️ Is it safe? Yes, and you can verify it",
     safeBody: "The script is <strong>open source</strong> and installs in <strong>your own Google account</strong>: it only reads and writes <strong>your</strong> sheet and queries HowLongToBeat/Wikipedia for hours and covers. Nobody else (not even me) receives your data. Google will show an “unverified app” notice because the script is yours: that is normal (Advanced → Go to project). You can verify the code fingerprint below.",
@@ -652,6 +694,24 @@ const I18N = {
     lblBrand: "Plataforma / Marca",
     lblBelongsTo: "Pertence a",
     btnSave: "Salvar",
+    btnOrderDeck: "🖨️ Solicitar cartões",
+    btnOrderCard: "🖨️ Solicitar cartão",
+    orderTitle: "🖨️ Solicitar Cartões NFC Físicos",
+    orderSub: "Transforme seu Deck digital em cartões colecionáveis NTAG215 prontos para escanear.",
+    orderScopeLabel: "Quais cartões você deseja solicitar?",
+    orderScopeAll: "Todo o meu Deck",
+    orderScopeFiltered: "Apenas o filtro atual da Biblioteca",
+    orderScopeSingle: "Apenas o cartão selecionado",
+    orderNotesLabel: "Seu contato ou observações (opcional)",
+    orderNotesPh: "Ex. WhatsApp, e-mail ou acabamento especial...",
+    orderSummaryLabel: "Resumo do pedido",
+    orderSubmitBtn: "✉️ Enviar solicitação",
+    orderSubmitFormBtn: "📝 Abrir formulário de pedido",
+    orderCopyBtn: "📋 Copiar pedido",
+    orderCopied: "Resumo do pedido copiado ✓",
+    orderFormToast: "Resumo copiado ✓ Cole no formulário",
+    orderMailSubject: "Solicitação de Cartões NFC GameDeck",
+    orderNoGames: "Nenhum jogo na seleção atual.",
     guideTitle: "Guia rápido: conecte sua planilha Google",
     safeTitle: "🛡️ É seguro? Sim, e você pode comprovar",
     safeBody: "O script é <strong>de código aberto</strong> e é instalado na <strong>sua própria conta Google</strong>: ele só lê e escreve <strong>sua</strong> planilha e consulta HowLongToBeat/Wikipedia para horas e capas. Ninguém mais (nem eu) recebe seus dados. O Google mostrará um aviso de «app não verificado» porque o script é seu: é normal (Avançado → Ir para o projeto). Você pode verificar a impressão digital do código abaixo.",
@@ -2691,6 +2751,102 @@ $("btnCopyCode")?.addEventListener("click", async () => {
   } catch {
     showToast(t("codeCopyFail"));
   }
+});
+
+// ---------- Solicitar tarjetas físicas NFC ----------
+let orderSingleGameId = "";
+
+function getFilteredLibraryGames() {
+  const q = ($("searchInput")?.value || "").trim().toLowerCase();
+  const player = $("filterPlayer")?.value || "ALL";
+  const cons = $("filterConsole")?.value || "ALL";
+  const status = $("filterStatus")?.value || "ALL";
+  const plan = $("filterPlan")?.value || "ALL";
+  return state.juegos.filter((g) => {
+    if (q && !g.nombre.toLowerCase().includes(q) && !g.id.toLowerCase().includes(q)) return false;
+    if (player !== "ALL" && g.propietario !== player) return false;
+    if (cons !== "ALL" && g.consola !== cons) return false;
+    if (status !== "ALL" && g.estatus !== status) return false;
+    if (plan !== "ALL" && (g.planes || "-") !== plan) return false;
+    return true;
+  });
+}
+
+function getOrderGamesList() {
+  const scope = $("orderScope")?.value || "ALL";
+  if (scope === "SINGLE" && orderSingleGameId) {
+    const g = state.juegos.find((x) => x.id === orderSingleGameId);
+    return g ? [g] : [];
+  }
+  if (scope === "FILTERED") return getFilteredLibraryGames();
+  return state.juegos;
+}
+
+function buildOrderSummaryText() {
+  const list = getOrderGamesList();
+  if (!list.length) return t("orderNoGames");
+  const baseUrl = `${window.location.origin}${window.location.pathname}`;
+  const notes = ($("orderNotes")?.value || "").trim();
+  const lines = [
+    `GameDeck Hub · ${list.length} ${t("gamesLabel")} (NTAG215)`,
+    notes ? `${t("orderNotesLabel")}: ${notes}` : "",
+    "",
+    ...list.slice(0, 250).map((g) => `- ${g.id} | ${g.nombre} (${g.consola}) -> ${baseUrl}?id=${g.id}`),
+  ].filter((x, idx) => idx !== 1 || x !== "");
+  return lines.join("\n");
+}
+
+function updateOrderPreview() {
+  const box = $("orderSummaryBox");
+  if (box) box.value = buildOrderSummaryText();
+  const submitBtn = $("btnSubmitOrder");
+  if (submitBtn) {
+    submitBtn.textContent = ORDER_CONFIG.formUrl ? t("orderSubmitFormBtn") : t("orderSubmitBtn");
+  }
+}
+
+function openOrderModal(singleId = "") {
+  orderSingleGameId = singleId || "";
+  const scopeEl = $("orderScope");
+  if (scopeEl) {
+    const singleOpt = scopeEl.querySelector('option[value="SINGLE"]');
+    if (singleOpt) singleOpt.disabled = !orderSingleGameId;
+    scopeEl.value = orderSingleGameId ? "SINGLE" : "ALL";
+  }
+  updateOrderPreview();
+  $("orderModal")?.classList.remove("hidden");
+}
+
+$("btnOrderDeck")?.addEventListener("click", () => openOrderModal(""));
+$("btnOrderSingleCard")?.addEventListener("click", () => {
+  const id = $("editId")?.value || "";
+  openOrderModal(id);
+});
+$("orderScope")?.addEventListener("change", updateOrderPreview);
+$("orderNotes")?.addEventListener("input", updateOrderPreview);
+
+$("btnCopyOrderSummary")?.addEventListener("click", async () => {
+  const txt = buildOrderSummaryText();
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast(t("orderCopied"));
+  } catch {
+    $("orderSummaryBox")?.select();
+    showToast(t("orderCopied"));
+  }
+});
+
+$("orderForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const txt = buildOrderSummaryText();
+  try { await navigator.clipboard.writeText(txt); } catch {}
+  if (ORDER_CONFIG.formUrl) {
+    showToast(t("orderFormToast"));
+    window.open(ORDER_CONFIG.formUrl, "_blank", "noopener");
+    return;
+  }
+  const mailto = `mailto:${encodeURIComponent(ORDER_CONFIG.email || "")}?subject=${encodeURIComponent(t("orderMailSubject"))}&body=${encodeURIComponent(txt)}`;
+  window.location.href = mailto;
 });
 
 $("langSelect")?.addEventListener("change", (e) => {

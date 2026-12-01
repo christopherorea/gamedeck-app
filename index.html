@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
-  <link rel="stylesheet" href="styles.css?v=20261201f" />
+  <link rel="stylesheet" href="styles.css?v=20261201g" />
 </head>
 <body>
   <div class="app-shell">
@@ -289,6 +289,7 @@
               </button>
               <button type="button" id="btnFlipAllCards" class="btn btn-ghost btn-sm hidden" data-i18n="flipAllBtn" title="Girar todas las cartas en 3D">🪙 Voltear</button>
               <button type="button" id="btnToggleNfcView" class="btn btn-accent btn-sm">🪪 Vista Tarjeta NFC</button>
+              <button type="button" id="btnOrderDeck" class="btn btn-ghost btn-sm" data-i18n="btnOrderDeck">🖨️ Solicitar tarjetas</button>
             </div>
           </div>
 
@@ -606,6 +607,7 @@
             <button type="submit" class="btn btn-primary" data-i18n="btnSaveChanges">Guardar cambios</button>
             <button type="button" id="btnOpenStore" class="btn btn-ghost" data-i18n="btnOpenStore">🛒 Ver en tienda</button>
             <button type="button" id="btnCopyNfcUrl" class="btn btn-ghost" data-i18n="btnCopyNfc">🪪 Copiar URL NFC</button>
+            <button type="button" id="btnOrderSingleCard" class="btn btn-ghost" data-i18n="btnOrderCard">🖨️ Solicitar tarjeta</button>
             <button type="button" class="btn btn-ghost" data-close="gameModal" data-i18n="btnCancel">Cancelar</button>
             <button type="button" id="btnDeleteGame" class="btn btn-danger-ghost btn-delete-push" data-i18n="deleteBtn">🗑️ Eliminar</button>
           </div>
@@ -834,9 +836,50 @@
     </div>
   </div>
 
+  <!-- MODAL: SOLICITAR IMPRESIÓN DE TARJETAS NFC -->
+  <div id="orderModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="orderModal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 style="margin:0;" data-i18n="orderTitle">🖨️ Solicitar Tarjetas NFC Físicas</h2>
+          <p class="muted" style="margin-top:4px;" data-i18n="orderSub">Convierte tu Deck digital en tarjetas coleccionables NTAG215 listas para escanear.</p>
+        </div>
+        <button type="button" class="icon-btn" data-close="orderModal" aria-label="Cerrar">✕</button>
+      </div>
+
+      <form id="orderForm" class="form-stack">
+        <label>
+          <span data-i18n="orderScopeLabel">¿Qué tarjetas deseas solicitar?</span>
+          <select id="orderScope">
+            <option value="ALL" data-i18n="orderScopeAll">Todo mi Deck</option>
+            <option value="FILTERED" data-i18n="orderScopeFiltered">Solo el filtro actual de Biblioteca</option>
+            <option value="SINGLE" data-i18n="orderScopeSingle">Solo la tarjeta seleccionada</option>
+          </select>
+        </label>
+
+        <label>
+          <span data-i18n="orderNotesLabel">Tu contacto o notas (opcional)</span>
+          <input type="text" id="orderNotes" data-i18n-placeholder="orderNotesPh" placeholder="Ej. WhatsApp, correo o acabado especial..." />
+        </label>
+
+        <label>
+          <span data-i18n="orderSummaryLabel">Resumen del pedido</span>
+          <textarea id="orderSummaryBox" class="order-summary-box" rows="6" readonly></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" id="btnSubmitOrder" class="btn btn-primary" data-i18n="orderSubmitBtn">✉️ Enviar solicitud</button>
+          <button type="button" id="btnCopyOrderSummary" class="btn btn-ghost" data-i18n="orderCopyBtn">📋 Copiar pedido</button>
+          <button type="button" class="btn btn-ghost" data-close="orderModal" data-i18n="btnCancel">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 
-  <script src="qrcode.js?v=20261201f"></script>
-  <script src="app.js?v=20261201f"></script>
+  <script src="qrcode.js?v=20261201g"></script>
+  <script src="app.js?v=20261201g"></script>
 </body>
 </html>

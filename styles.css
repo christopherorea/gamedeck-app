@@ -1962,3 +1962,5 @@ input:focus, select:focus {
 .guide-steps code { background:rgba(99,102,241,0.16); color:#c7d2fe; padding:1px 5px; border-radius:5px; font-size:0.85em; }
 .guide-steps a.btn { text-decoration:none; display:inline-flex; align-items:center; }
 .safe-box a { color:#6ee7b7; }
+
+textarea.order-summary-box { width:100%; background:var(--surface-2); color:var(--text); border:1px solid var(--border); border-radius:9px; padding:9px 11px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.78rem; line-height:1.4; resize:vertical; }

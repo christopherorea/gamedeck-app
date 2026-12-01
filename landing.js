@@ -11,7 +11,7 @@ const SHOWCASE_CARDS = [
     propietario: "Chris",
     duracionHrs: 59,
     completadoPct: 0.75,
-    imagenUrl: "", // Ej: "assets/showcase/zelda-custom.jpg"
+    imagenUrl: "https://howlongtobeat.com/games/72589_The_Legend_of_Zelda_Tears_of_the_Kingdom.png",
     customTag: "Edición Especial",
   },
   {
@@ -21,7 +21,7 @@ const SHOWCASE_CARDS = [
     propietario: "Chris",
     duracionHrs: 11,
     completadoPct: 1,
-    imagenUrl: "",
+    imagenUrl: "https://media.rawg.io/media/games/e1f/e1ffbeb1bac25b19749ad285ca29e158.jpg",
     customTag: "Acabado Metálico",
   },
   {
@@ -31,7 +31,7 @@ const SHOWCASE_CARDS = [
     propietario: "Edith",
     duracionHrs: 65,
     completadoPct: 0.4,
-    imagenUrl: "",
+    imagenUrl: "https://howlongtobeat.com/games/129956_Metaphor_ReFantazio.jpg",
     customTag: "Portada Fan-Art",
   },
   {
@@ -41,7 +41,7 @@ const SHOWCASE_CARDS = [
     propietario: "Chris",
     duracionHrs: 12,
     completadoPct: 0.5,
-    imagenUrl: "",
+    imagenUrl: "https://howlongtobeat.com/games/46440_Metroid_Samus_Returns.png",
     customTag: "Retro Collector",
   },
 ];

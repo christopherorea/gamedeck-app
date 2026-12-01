@@ -99,16 +99,15 @@ async function apiRequest(action, payload = null) {
 
 function inferCategory(nombre) {
   const n = (nombre || "").toLowerCase();
-  if (/zelda|xenoblade|rpg|fantasy|megami|persona|witcher|souls|elden|dragon|cyberpunk|fallout|monster|pokemon|shin/.test(n)) {
-    return "Progreso / RPG";
-  }
-  if (/mario|kirby|party|dance|animal|tomodachi|overcooked|lego|just dance|rabbids/.test(n)) {
-    return "Casual";
-  }
-  if (/halo|gears|coop|blood|takes two|it takes|army/.test(n)) {
-    return "Cooperativo / Pareja";
-  }
-  return "Desahogo / Acción Rápida";
+  if (/resident evil|alien|dead island|back 4 blood|metro 2033|prey|phantaruk|flame in the flood|vermintide/.test(n)) return "Terror / Survival";
+  if (/street fighter|marvel vs|killer instinct|kirby clash|shovel knight showdown|phantom dust/.test(n)) return "Lucha / Peleas";
+  if (/forza|motogp|mx unleashed|mx vs|hydro thunder|slipstream|space ribbon|moto delivery|swos|olimpicos|harms way/.test(n)) return "Carreras / Deportes";
+  if (/xenoblade|metaphor|shin megami|tokyo mirage|dragon quest|pokemon|pokémon|final fantasy|witcher|cyberpunk|fallout|starfield|monster hunter|like a dragon: infinite|omori|child of light|cat quest|sacred|too human|jade empire/.test(n)) return "RPG";
+  if (/hollow knight|silksong|metroid dread|castlevania: symphony|afterimage|donkey kong|kirby and the forgotten|sonic|rayman|klonoa|meat boy|yooka|rogue legacy|splosion|runner|woodle|insanely twisted/.test(n)) return "Plataformas / Metroidvania";
+  if (/halo|doom|titanfall|wolfenstein|deep rock|helldivers|battlefront|squadrons|splatoon|metroid prime|space marine|cuphead|risk of rain|gungeon|vampire survivors|ikaruga|radiant silvergun|ace combat|panzer dragoon|crimson dragon|space invaders|daemon x|orcs must die|star fox|starlink|chorus|robonauts|inferno/.test(n)) return "Shooter / Arcade";
+  if (/animal crossing|tomodachi|overcooked|party animals|just dance|viva piñata|puyo|pikmin|rabbids|graveyard|pokopia|ludo|talisman|game of life|rhythm heaven|suicide guy|gardens between|not not|scribblenauts|thrillville|outpost|band of bugs|ilomilo|the maw/.test(n)) return "Party / Casual / Sim";
+  if (/zelda|assassin|batman|hogwarts|crackdown|just cause|saints row|sea of thieves|hitman|okami|luigi|lego|tell me why|turnip|dave the diver|aer|recore|hydrophobia|port royale/.test(n)) return "Aventura / Mundo Abierto";
+  return "Acción / Hack & Slash";
 }
 
 function saveLocalCache() {
@@ -781,6 +780,7 @@ function openEditModal(id) {
   $("editCosto").value = g.costo || 0;
   $("editPct").value = Math.round((g.completadoPct || 0) * 100);
   $("editPlanes").value = g.planes || "-";
+  if ($("editCategoria")) $("editCategoria").value = g.categoriaHumor || inferCategory(g.nombre);
   $("editCalif").value = g.calificacion || 0;
   $("editImagen").value = g.imagenUrl || "";
   if ($("editHltbUrl")) $("editHltbUrl").value = "";
@@ -1403,6 +1403,7 @@ $("editGameForm").addEventListener("submit", async (e) => {
     costo: Number($("editCosto").value) || 0,
     completadoPct: (Number($("editPct").value) || 0) / 100,
     planes: $("editPlanes").value,
+    categoriaHumor: $("editCategoria") ? $("editCategoria").value : undefined,
     calificacion: Number($("editCalif").value) || 0,
     imagenUrl: $("editImagen").value.trim(),
   });

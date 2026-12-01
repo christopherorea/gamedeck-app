@@ -50,6 +50,8 @@ function handleRequest(e, method) {
         return jsonResponse({ ok: true, data: getAllData() });
       case "updateGame":
         return jsonResponse({ ok: true, game: updateGame(body.payload || body) });
+      case "batchUpdateCategories":
+        return jsonResponse({ ok: true, updated: batchUpdateCategories(body.payload || body) });
       case "addGame":
         return jsonResponse({ ok: true, game: addGame(body.payload || body) });
       case "deleteGame":
@@ -201,10 +203,11 @@ function updateGame(payload) {
   const row = payload.row || findRowById(sheet, payload.id);
   if (!row || row < 2) throw new Error("No se encontró el juego: " + payload.id);
 
-  // Solo escribimos columnas editables; jamás tocamos A, E, H, I
+  // Solo escribimos columnas editables; jamás tocamos A, H, I (fórmulas)
   if (payload.nombre !== undefined) sheet.getRange(row, 2).setValue(payload.nombre);
   if (payload.consola !== undefined) sheet.getRange(row, 3).setValue(payload.consola);
   if (payload.propietario !== undefined) sheet.getRange(row, 4).setValue(payload.propietario);
+  if (payload.categoriaHumor !== undefined) sheet.getRange(row, 5).setValue(payload.categoriaHumor);
   if (payload.duracionHrs !== undefined) sheet.getRange(row, 6).setValue(Number(payload.duracionHrs) || 0);
   if (payload.completadoPct !== undefined) {
     const pct = Math.max(0, Math.min(1, Number(payload.completadoPct) || 0));
@@ -244,6 +247,7 @@ function addGame(payload) {
   sheet.getRange(row, 2).setValue(payload.nombre);
   sheet.getRange(row, 3).setValue(payload.consola || "Xbox");
   sheet.getRange(row, 4).setValue(payload.propietario || "Chris");
+  if (payload.categoriaHumor) sheet.getRange(row, 5).setValue(payload.categoriaHumor);
   sheet.getRange(row, 6).setValue(Number(payload.duracionHrs) || 0);
   sheet.getRange(row, 7).setValue(Math.max(0, Math.min(1, Number(payload.completadoPct) || 0)));
 
@@ -274,6 +278,21 @@ function addGame(payload) {
     calificacion: Number(r[11]) || 0,
     imagenUrl: String(r[12] || "").trim(),
   };
+}
+
+function batchUpdateCategories(payload) {
+  const items = payload.items || [];
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName(CONFIG.SHEETS.JUEGOS);
+  // Limpia cualquier ARRAYFORMULA previo en E2 para permitir categorías individuales por fila
+  sheet.getRange("E2").clearContent();
+  items.forEach(function (it) {
+    if (it.row >= 2 && it.categoria) {
+      sheet.getRange(it.row, 5).setValue(it.categoria);
+    }
+  });
+  SpreadsheetApp.flush();
+  return items.length;
 }
 
 function addWishlist(payload) {

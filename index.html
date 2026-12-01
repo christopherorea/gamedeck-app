@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0e14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>GameDeck Hub · Mis Juegos</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">GD</div>
+        <div>
+          <h1>GameDeck Hub</h1>
+          <p class="subtitle">Backlog Phygital &amp; Sync con Google Sheets</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="syncBadge" class="badge badge-local" title="Estado de conexión">Modo Local</span>
+        <button id="btnSyncNow" class="btn btn-ghost" title="Sincronizar con Google Sheets">↻ Sincronizar</button>
+        <button id="btnOpenAddGame" class="btn btn-primary">+ Nuevo Juego</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Secciones">
+      <button class="tab active" data-tab="dashboard">
+        <span class="tab-icon" aria-hidden="true">📊</span>
+        <span class="tab-label-full">Dashboard</span>
+        <span class="tab-label-short">Inicio</span>
+      </button>
+      <button class="tab" data-tab="mood">
+        <span class="tab-icon" aria-hidden="true">🎲</span>
+        <span class="tab-label-full">¿Qué juego hoy?</span>
+        <span class="tab-label-short">¿Hoy?</span>
+      </button>
+      <button class="tab" data-tab="library">
+        <span class="tab-icon" aria-hidden="true">🪪</span>
+        <span class="tab-label-full">Biblioteca</span>
+        <span class="tab-label-short">Deck</span>
+        <span id="libraryCount" class="pill">0</span>
+      </button>
+      <button class="tab" data-tab="wishlist">
+        <span class="tab-icon" aria-hidden="true">⭐</span>
+        <span class="tab-label-full">WishList</span>
+        <span class="tab-label-short">Wish</span>
+        <span id="wishlistCount" class="pill">0</span>
+      </button>
+      <button class="tab" data-tab="consolas">
+        <span class="tab-icon" aria-hidden="true">🎮</span>
+        <span class="tab-label-full">Consolas y Cuentas</span>
+        <span class="tab-label-short">Consolas</span>
+        <span id="consolesCount" class="pill">0</span>
+      </button>
+      <button class="tab" data-tab="settings">
+        <span class="tab-icon" aria-hidden="true">⚙️</span>
+        <span class="tab-label-full">Conexión</span>
+        <span class="tab-label-short">Sync</span>
+      </button>
+    </nav>
+
+    <main class="main-content">
+      <!-- DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel active">
+        <div class="card toolbar-card">
+          <div class="toolbar-top">
+            <div class="segmented" id="dashPlayerPills" role="group" aria-label="Filtrar por jugador">
+              <button type="button" class="seg-btn active" data-player="ALL">Todos</button>
+              <button type="button" class="seg-btn" data-player="Chris">Chris</button>
+              <button type="button" class="seg-btn" data-player="Edith">Edith</button>
+              <button type="button" class="seg-btn" data-player="Otro">Otro</button>
+            </div>
+            <select id="dashPlayer" class="hidden" aria-hidden="true">
+              <option value="ALL">Todos</option>
+              <option value="Chris">Chris</option>
+              <option value="Edith">Edith</option>
+              <option value="Otro">Otro</option>
+            </select>
+
+            <div class="toolbar-actions">
+              <button type="button" id="btnToggleDashFilters" class="btn btn-ghost btn-sm mobile-filter-btn">
+                🎛️ Filtros <span id="dashFilterBadge" class="pill hidden">0</span>
+              </button>
+              <button type="button" id="btnDashReset" class="btn btn-ghost btn-sm" title="Restablecer filtros">↺ Limpiar</button>
+            </div>
+          </div>
+
+          <div id="dashFiltersDrawer" class="toolbar-drawer">
+            <div class="filter-group five-cols">
+              <label class="filter-field">
+                <span>Consola</span>
+                <select id="dashConsole">
+                  <option value="ALL">Todas</option>
+                </select>
+              </label>
+              <label class="filter-field">
+                <span>Categoría</span>
+                <select id="dashCategory">
+                  <option value="ALL">Todas</option>
+                  <option value="Desahogo / Acción Rápida">Acción / Desahogo</option>
+                  <option value="Progreso / RPG">Progreso / RPG</option>
+                  <option value="Cooperativo / Pareja">Co-op / Pareja</option>
+                  <option value="Casual">Casual</option>
+                </select>
+              </label>
+              <label class="filter-field">
+                <span>Sección / Plan</span>
+                <select id="dashPlan">
+                  <option value="ALL">Todos</option>
+                  <option value="ACTIVE">Activos (sin Ignorar)</option>
+                  <option value="Finalizar base">Finalizar base</option>
+                  <option value="-">Sin plan (-)</option>
+                  <option value="Ignorar">Ignorar</option>
+                </select>
+              </label>
+              <label class="filter-field">
+                <span>Estatus</span>
+                <select id="dashStatus">
+                  <option value="ALL">Todos</option>
+                  <option value="Pendiente">Pendiente</option>
+                  <option value="Terminado">Terminado</option>
+                </select>
+              </label>
+              <label class="filter-field">
+                <span>Hardware</span>
+                <select id="dashConsoleStatus">
+                  <option value="ACTIVE" selected>Solo Activas</option>
+                  <option value="ALL">Activas + Vendidas</option>
+                  <option value="SOLD">Solo Vendidas</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="dashboard-split">
+          <div class="card">
+            <h2>Por Consola (Pendientes e Inversión)</h2>
+            <div id="consoleBreakdown" class="breakdown-list"></div>
+          </div>
+          <div class="card">
+            <h2>Por Jugador (Horas Pendientes)</h2>
+            <div id="playerBreakdown" class="breakdown-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header priority-header">
+            <div>
+              <h2 id="focusTitle">Prioridad: "Finalizar base"</h2>
+              <span id="focusCount" class="muted"></span>
+            </div>
+            <div class="sort-pill-group">
+              <select id="dashSortBy" class="select-compact" aria-label="Ordenar prioridad por">
+                <option value="progress">% Completado</option>
+                <option value="remaining">Tiempo restante</option>
+                <option value="duration">Duración total</option>
+                <option value="cost">Costo ($)</option>
+                <option value="name">Nombre</option>
+                <option value="id">ID</option>
+              </select>
+              <button type="button" id="btnDashSortDir" class="btn btn-ghost btn-sm sort-dir-btn" title="Cambiar orden Mayor/Menor">↓ Mayor</button>
+              <select id="dashSortDir" class="hidden" aria-hidden="true">
+                <option value="desc" selected>desc</option>
+                <option value="asc">asc</option>
+              </select>
+            </div>
+          </div>
+          <div id="focusList" class="compact-grid"></div>
+        </div>
+      </section>
+
+      <!-- ¿QUÉ JUEGO HOY? -->
+      <section id="tab-mood" class="tab-panel">
+        <div class="card mood-box">
+          <h2>Selector "Cero Culpa" · ¿Qué se te antoja hoy?</h2>
+          <p class="muted">Elige tu humor, jugador y tiempo disponible. Si no te decides, gira la ruleta.</p>
+
+          <div class="filters-grid">
+            <label>
+              Jugador
+              <select id="moodPlayer">
+                <option value="ALL">Todos</option>
+                <option value="Chris" selected>Chris</option>
+                <option value="Edith">Edith</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </label>
+            <label>
+              Consola
+              <select id="moodConsole">
+                <option value="ALL">Todas</option>
+              </select>
+            </label>
+            <label>
+              Humor / Categoría
+              <select id="moodCategory">
+                <option value="ALL">Cualquiera</option>
+                <option value="Desahogo / Acción Rápida">Desahogo / Acción Rápida</option>
+                <option value="Progreso / RPG">Progreso / RPG</option>
+                <option value="Cooperativo / Pareja">Cooperativo / Pareja</option>
+                <option value="Casual">Casual</option>
+              </select>
+            </label>
+            <label>
+              Tiempo restante
+              <select id="moodTime">
+                <option value="ALL">Cualquier duración</option>
+                <option value="SHORT">Corto (≤ 8 hrs restantes)</option>
+                <option value="MEDIUM">Medio (8 a 25 hrs)</option>
+                <option value="LONG">Largo (+25 hrs)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="mood-actions">
+            <label class="checkbox-inline">
+              <input type="checkbox" id="moodOnlyBase" />
+              Solo marcados como "Finalizar base"
+            </label>
+            <button id="btnPickRandom" class="btn btn-accent">🎲 ¡Sorpréndeme!</button>
+          </div>
+        </div>
+
+        <div id="moodSpotlight" class="spotlight hidden"></div>
+        <div id="moodResults" class="nfc-grid"></div>
+      </section>
+
+      <!-- BIBLIOTECA -->
+      <section id="tab-library" class="tab-panel">
+        <div class="card toolbar-card">
+          <div class="toolbar-top library-top">
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input type="search" id="searchInput" placeholder="Buscar por nombre o ID (ej. J-066, Zelda...)" />
+            </div>
+
+            <div class="toolbar-actions library-controls">
+              <div class="sort-pill-group">
+                <select id="sortBy" class="select-compact" aria-label="Ordenar biblioteca por">
+                  <option value="id">ID / Recientes</option>
+                  <option value="progress">% Completado</option>
+                  <option value="remaining">Tiempo restante</option>
+                  <option value="duration">Duración total</option>
+                  <option value="cost">Costo ($)</option>
+                  <option value="rating">Calificación</option>
+                  <option value="name">Nombre</option>
+                </select>
+                <button type="button" id="btnLibSortDir" class="btn btn-ghost btn-sm sort-dir-btn" title="Cambiar orden Mayor/Menor">↓ Mayor</button>
+                <select id="sortDir" class="hidden" aria-hidden="true">
+                  <option value="desc" selected>desc</option>
+                  <option value="asc">asc</option>
+                </select>
+              </div>
+
+              <button type="button" id="btnToggleLibFilters" class="btn btn-ghost btn-sm mobile-filter-btn">
+                🎛️ Filtros <span id="libFilterBadge" class="pill hidden">0</span>
+              </button>
+              <button type="button" id="btnFlipAllCards" class="btn btn-ghost btn-sm" title="Girar todas las cartas en 3D">🪙 Voltear</button>
+              <button type="button" id="btnToggleNfcView" class="btn btn-accent btn-sm">📋 Vista Compacta</button>
+            </div>
+          </div>
+
+          <div id="libFiltersDrawer" class="toolbar-drawer">
+            <div class="filter-group four-cols">
+              <label class="filter-field">
+                <span>Jugador</span>
+                <select id="filterPlayer">
+                  <option value="ALL">Todos</option>
+                  <option value="Chris">Chris</option>
+                  <option value="Edith">Edith</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </label>
+              <label class="filter-field">
+                <span>Consola</span>
+                <select id="filterConsole">
+                  <option value="ALL">Todas</option>
+                </select>
+              </label>
+              <label class="filter-field">
+                <span>Estatus</span>
+                <select id="filterStatus">
+                  <option value="ALL">Todos</option>
+                  <option value="Pendiente">Pendiente</option>
+                  <option value="Terminado">Terminado</option>
+                </select>
+              </label>
+              <label class="filter-field">
+                <span>Plan</span>
+                <select id="filterPlan">
+                  <option value="ALL">Todos</option>
+                  <option value="Finalizar base">Finalizar base</option>
+                  <option value="-">Sin plan (-)</option>
+                  <option value="Ignorar">Ignorar</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div id="libraryGrid" class="nfc-grid"></div>
+        <div id="libraryPagination" class="pagination"></div>
+      </section>
+
+      <!-- WISHLIST -->
+      <section id="tab-wishlist" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>WishList</h2>
+              <p class="muted" id="wishlistSummary">Total estimado: $0</p>
+            </div>
+            <button id="btnOpenAddWish" class="btn btn-primary">+ Agregar a WishList</button>
+          </div>
+          <div id="wishlistGrid" class="wishlist-list"></div>
+        </div>
+      </section>
+
+      <!-- CONSOLAS Y CUENTAS -->
+      <section id="tab-consolas" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Consolas, PC y Cuentas</h2>
+              <p class="muted" id="consolesSummary">Administra tus consolas físicas y cuentas digitales (PC, Steam, Game Pass, etc.).</p>
+            </div>
+            <button id="btnOpenAddConsole" class="btn btn-primary">+ Agregar Consola / Cuenta</button>
+          </div>
+          <div id="consolesGrid" class="wishlist-list"></div>
+        </div>
+      </section>
+
+      <!-- CONEXIÓN / SETTINGS -->
+      <section id="tab-settings" class="tab-panel">
+        <div class="card settings-card">
+          <h2>Conexión en Vivo con Google Sheets ("Mis Juegos")</h2>
+          <p class="muted">
+            Sin URL configurada, la app funciona en <strong>Modo Local</strong> usando una copia de tus 203 juegos guardada en tu navegador.
+            Para leer y guardar cambios directamente en tu Google Sheet, pega aquí la URL de tu Web App de Google Apps Script.
+          </p>
+
+          <form id="settingsForm" class="form-stack">
+            <label>
+              URL del Web App (Google Apps Script)
+              <input type="url" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+            </label>
+            <label>
+              API Token (opcional, solo si definiste API_TOKEN en Code.gs)
+              <input type="password" id="apiTokenInput" placeholder="Dejar vacío si no usas token" />
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Guardar y Sincronizar</button>
+              <button type="button" id="btnTestConn" class="btn btn-ghost">Probar conexión</button>
+              <button type="button" id="btnDisconnect" class="btn btn-danger-ghost">Volver a Modo Local</button>
+            </div>
+          </form>
+
+          <hr class="divider" />
+
+          <h3>Portadas Automáticas (HowLongToBeat / Wikipedia)</h3>
+          <p class="muted" style="margin-bottom:10px">
+            Completa automáticamente portadas faltantes usando <strong>HowLongToBeat</strong> (cuando tienes conectado tu Apps Script o servidor local) y Wikipedia / CheapShark.
+          </p>
+          <div class="form-actions">
+            <button type="button" id="btnFetchMissingCovers" class="btn btn-primary">✨ Buscar portadas faltantes</button>
+            <span id="coverProgress" class="muted" style="align-self:center"></span>
+          </div>
+
+          <hr class="divider" />
+
+          <h3>Respaldo y Exportación</h3>
+          <div class="form-actions">
+            <button id="btnExportCsv" class="btn btn-ghost">⬇ Descargar CSV (Juegos)</button>
+            <button id="btnResetLocal" class="btn btn-danger-ghost">Restaurar copia local original</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: EDITAR JUEGO + LIVE 3D CARD PREVIEW -->
+  <div id="gameModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="gameModal"></div>
+    <div id="gameModalCard" class="modal-card modal-card-split" data-mobile-view="form">
+      <!-- PANEL IZQUIERDO (WEB) / VISTA PREVIEW (MÓVIL): TARJETA NFC 3D EN VIVO -->
+      <aside class="modal-preview-pane">
+        <div class="preview-mobile-topbar">
+          <span class="badge badge-id">Vista Previa 3D</span>
+          <button type="button" class="icon-btn" data-close="gameModal" aria-label="Cerrar">✕</button>
+        </div>
+
+        <div id="liveCardMount" class="live-card-stage"></div>
+
+        <div class="preview-controls">
+          <button type="button" id="btnFlipPreviewCard" class="btn btn-ghost btn-sm">🪙 Girar Frente / Reverso</button>
+          <button type="button" id="btnBackToFormMobile" class="btn btn-primary btn-sm mobile-only-btn">✏️ Volver al Formulario</button>
+        </div>
+        <p class="preview-hint">Se actualiza en tiempo real · Toca o mueve la carta en 3D</p>
+      </aside>
+
+      <!-- PANEL DERECHO (WEB) / PRIMERA VISTA (MÓVIL): FORMULARIO DE EDICIÓN -->
+      <div class="modal-form-pane">
+        <div class="modal-header">
+          <div style="min-width:0;flex:1;">
+            <span id="modalGameId" class="badge badge-id">J-000</span>
+            <h2 id="modalGameTitle" style="margin:6px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Nombre del juego</h2>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+            <button type="button" id="btnShowPreviewMobile" class="btn btn-accent btn-sm mobile-only-btn">🪪 Ver Preview</button>
+            <button class="icon-btn" data-close="gameModal" aria-label="Cerrar">✕</button>
+          </div>
+        </div>
+
+        <form id="editGameForm" class="form-stack">
+          <input type="hidden" id="editId" />
+          <label>
+            Nombre del juego
+            <input type="text" id="editNombre" required />
+          </label>
+          <div class="form-row">
+            <label>
+              Consola
+              <input type="text" id="editConsola" required />
+            </label>
+            <label>
+              Propietario
+              <select id="editPropietario">
+                <option value="Chris">Chris</option>
+                <option value="Edith">Edith</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>
+              Duración total (hrs)
+              <div style="display:flex;gap:6px;">
+                <input type="number" step="1" min="0" id="editDuracion" style="flex:1" />
+                <button type="button" id="btnImportHltb" class="btn btn-accent btn-sm" title="Obtener horas y portada directo desde HowLongToBeat">⚡ HLTB</button>
+              </div>
+            </label>
+            <label>
+              Costo ($ MXN)
+              <input type="number" step="1" min="0" id="editCosto" />
+            </label>
+          </div>
+
+          <label>
+            Avance: <strong id="editPctLabel">0%</strong> (<span id="editRestanteLabel">0 hrs</span> restantes)
+            <input type="range" id="editPct" min="0" max="100" step="1" />
+            <div class="quick-pct">
+              <button type="button" class="chip" data-pct="0">0%</button>
+              <button type="button" class="chip" data-pct="25">25%</button>
+              <button type="button" class="chip" data-pct="50">50%</button>
+              <button type="button" class="chip" data-pct="75">75%</button>
+              <button type="button" class="chip chip-win" data-pct="100">100% Terminado</button>
+            </div>
+          </label>
+
+          <div class="form-row">
+            <label>
+              Planes
+              <select id="editPlanes">
+                <option value="-">Sin plan (-)</option>
+                <option value="Finalizar base">Finalizar base</option>
+                <option value="Ignorar">Ignorar</option>
+              </select>
+            </label>
+            <label>
+              Calificación (0 a 5)
+              <input type="number" min="0" max="5" step="0.5" id="editCalif" />
+            </label>
+          </div>
+
+          <label>
+            URL de HowLongToBeat (opcional, para importar directo)
+            <div class="input-action-row">
+              <input type="url" id="editHltbUrl" placeholder="https://howlongtobeat.com/game/129956" />
+              <button type="button" id="btnImportHltbUrl" class="btn btn-ghost btn-sm">⚡ Importar</button>
+            </div>
+          </label>
+
+          <label>
+            URL de Imagen / Portada
+            <div class="input-action-row">
+              <input type="url" id="editImagen" placeholder="https://..." />
+              <div class="input-action-btns">
+                <button type="button" id="btnPasteCover" class="btn btn-ghost btn-sm" title="Pegar URL del portapapeles">📋 Pegar</button>
+                <button type="button" id="btnFindCover" class="btn btn-ghost btn-sm" title="Buscar portada automática">🔍 Buscar</button>
+              </div>
+            </div>
+          </label>
+
+          <button type="button" id="btnShowPreviewMobileBottom" class="btn btn-ghost mobile-only-btn">🪪 Ver Preview de la Card en 3D</button>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            <button type="button" id="btnCopyNfcUrl" class="btn btn-ghost">🪪 Copiar URL NFC</button>
+            <button type="button" class="btn btn-ghost" data-close="gameModal">Cancelar</button>
+            <button type="button" id="btnDeleteGame" class="btn btn-danger-ghost" style="margin-left:auto" title="Eliminar este juego de la biblioteca">🗑️ Eliminar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: NUEVO JUEGO -->
+  <div id="addGameModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="addGameModal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Agregar Nuevo Juego</h2>
+        <button class="icon-btn" data-close="addGameModal" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="addGameForm" class="form-stack">
+        <label>
+          Nombre del juego *
+          <input type="text" id="newNombre" required placeholder="Ej. Elden Ring" />
+        </label>
+        <div class="form-row">
+          <label>
+            Consola
+            <select id="newConsola">
+              <option value="Xbox">Xbox</option>
+              <option value="Switch">Switch</option>
+              <option value="2DS">2DS</option>
+              <option value="PC">PC</option>
+            </select>
+          </label>
+          <label>
+            Propietario
+            <select id="newPropietario">
+              <option value="Chris">Chris</option>
+              <option value="Edith">Edith</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            Duración estimada (hrs)
+            <div style="display:flex;gap:6px;">
+              <input type="number" step="1" min="0" id="newDuracion" value="15" style="flex:1" />
+              <button type="button" id="btnNewHltb" class="btn btn-accent btn-sm" title="Obtener horas desde HowLongToBeat">⚡ HLTB</button>
+            </div>
+          </label>
+          <label>
+            Costo ($ MXN)
+            <input type="number" step="1" min="0" id="newCosto" value="0" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            Planes
+            <select id="newPlanes">
+              <option value="Finalizar base">Finalizar base</option>
+              <option value="-">Sin plan (-)</option>
+              <option value="Ignorar">Ignorar</option>
+            </select>
+          </label>
+          <label>
+            % Completado inicial
+            <input type="number" min="0" max="100" id="newPct" value="0" />
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Guardar Juego</button>
+          <button type="button" class="btn btn-ghost" data-close="addGameModal">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: NUEVO WISHLIST -->
+  <div id="addWishModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="addWishModal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Agregar a WishList</h2>
+        <button class="icon-btn" data-close="addWishModal" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="addWishForm" class="form-stack">
+        <label>
+          Nombre del juego *
+          <input type="text" id="wishNombre" required placeholder="Ej. Hollow Knight: Silksong" />
+        </label>
+        <div class="form-row">
+          <label>
+            Consola
+            <select id="wishConsola">
+              <option value="Xbox">Xbox</option>
+              <option value="Switch">Switch</option>
+              <option value="2DS">2DS</option>
+            </select>
+          </label>
+          <label>
+            Prioridad
+            <select id="wishPrioridad">
+              <option value="Alta">Alta</option>
+              <option value="Media" selected>Media</option>
+              <option value="Baja">Baja</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          Precio estimado ($ MXN)
+          <input type="number" step="1" min="0" id="wishPrecio" value="500" />
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Agregar</button>
+          <button type="button" class="btn btn-ghost" data-close="addWishModal">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CONSOLA / CUENTA -->
+  <div id="consoleModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="consoleModal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="consoleModalTitle">Agregar Consola / Cuenta</h2>
+        <button class="icon-btn" data-close="consoleModal" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="consoleForm" class="form-stack">
+        <input type="hidden" id="consoleEditId" />
+        <label>
+          Nombre de la consola o cuenta *
+          <input type="text" id="consoleNombre" required placeholder="Ej. PC Gamer / Steam, Xbox Series X, Switch 2..." />
+        </label>
+        <div class="form-row">
+          <label>
+            Plataforma / Marca
+            <input type="text" id="consoleMarca" required placeholder="Ej. Xbox, Switch, PC, Steam, 2DS" />
+          </label>
+          <label>
+            Pertenece a
+            <select id="consoleOwner">
+              <option value="Chris">Chris</option>
+              <option value="Edith">Edith</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            Estatus
+            <select id="consoleStatus">
+              <option value="En Uso">En Uso</option>
+              <option value="Vendida">Vendida</option>
+              <option value="En Pausa">En Pausa</option>
+            </select>
+          </label>
+          <label>
+            Costo ($ MXN)
+            <input type="number" step="1" min="0" id="consoleCosto" value="0" />
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Guardar</button>
+          <button type="button" class="btn btn-ghost" data-close="consoleModal">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

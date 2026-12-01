@@ -75,6 +75,14 @@ body {
   flex-wrap: wrap;
 }
 
+.lang-select {
+  width: auto;
+  padding: 6px 9px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 9px;
+}
+
 .tabs {
   display: flex;
   gap: 8px;

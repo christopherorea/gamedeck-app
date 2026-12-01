@@ -1,6 +1,262 @@
 const STORAGE_KEY_DATA = "gamedeck_local_data_v3";
 const STORAGE_KEY_CFG = "gamedeck_api_cfg_v1";
 const STORAGE_KEY_WELCOME = "gamedeck_hide_welcome_v1";
+const STORAGE_KEY_LANG = "gamedeck_lang_v1";
+
+const I18N = {
+  es: {
+    subtitle: "Backlog Phygital & Sync con Google Sheets",
+    modeLocal: "Modo Local",
+    modeLive: "En Vivo · Google Sheets",
+    modeCfg: "Sheets configurado",
+    helpBtn: "❓ Ayuda",
+    syncBtn: "↻ Sincronizar",
+    newGameBtn: "+ Nuevo Juego",
+    tabDash: "Dashboard",
+    tabDashShort: "Inicio",
+    tabMood: "¿Qué juego hoy?",
+    tabMoodShort: "¿Hoy?",
+    tabLib: "Biblioteca",
+    tabLibShort: "Deck",
+    tabWish: "WishList",
+    tabWishShort: "Wish",
+    tabConsoles: "Consolas y Cuentas",
+    tabConsolesShort: "Consolas",
+    tabSync: "Conexión",
+    tabSyncShort: "Sync",
+    resetBtn: "↺ Limpiar",
+    filtersBtn: "🎛️ Filtros",
+    sortOrderDirDesc: "↓ Mayor",
+    sortOrderDirAsc: "↑ Menor",
+    kpiTotalGames: "Total Juegos",
+    kpiActivePending: "pendientes activos",
+    kpiBacklogReal: "Backlog Real (sin Ignorar)",
+    kpiInvTotal: "Inversión Total",
+    kpiInvFilter: "Inversión en Juegos (filtro)",
+    byConsoleTitle: "Por Consola (Pendientes e Inversión)",
+    byPlayerTitle: "Por Jugador (Horas Pendientes)",
+    focusTitleDefault: 'Prioridad: "Finalizar base"',
+    moodTitle: 'Selector "Cero Culpa" · ¿Qué se te antoja hoy?',
+    moodDesc: "Elige tu género, jugador y tiempo disponible. Si no te decides, gira la ruleta.",
+    moodSurprise: "🎲 ¡Sorpréndeme!",
+    searchPlaceholder: "Buscar por nombre o ID (ej. J-066, Zelda...)",
+    nfcViewBtn: "🪪 Vista Tarjeta NFC",
+    compactViewBtn: "📋 Vista Compacta",
+    flipAllBtn: "🪙 Voltear",
+    addWishBtn: "+ Agregar a WishList",
+    consolesTitle: "Consolas, PC y Cuentas",
+    addConsoleBtn: "+ Agregar Consola / Cuenta",
+    settingsTitle: 'Conexión en Vivo con Google Sheets ("Mis Juegos")',
+    welcomeTitle: "Bienvenido a GameDeck Hub",
+    welcomeSub: "Tu backlog phygital 100% stateless conectado a Google Sheets",
+    welcomeStep1Title: "Conecta tu Google Sheet",
+    welcomeStep1Body: "Abre tu hoja con pestañas Juegos, Consolas y WishList, pega apps-script/Code.gs en Extensiones → Apps Script y despliégalo como Aplicación web.",
+    welcomeStep2Title: "Protege y vincula en 1 clic",
+    welcomeStep2Body: "Opcional: pon una clave en API_TOKEN dentro de Code.gs. Pega tu URL y token en Conexión (o abre ?api=TU_URL&token=TU_CLAVE).",
+    welcomeStep3Title: "Úsalo en móvil y tarjetas NFC",
+    welcomeStep3Body: "Instálalo desde Safari/Chrome (Agregar a pantalla de inicio) y graba ?id=J-001 en tus chips NTAG215 para abrir cualquier juego al instante.",
+    welcomeHideLabel: "No volver a mostrar automáticamente al inicio",
+    welcomeGoSettings: "⚙️ Configurar Google Sheets",
+    welcomeExplore: "🚀 Empezar a usar",
+    prevPage: "← Anterior",
+    nextPage: "Siguiente →",
+    pageLabel: "Página",
+    ofLabel: "de",
+    gamesLabel: "juegos",
+    editBtn: "Editar",
+    finishBtn: "✓ Terminar",
+    buyWishBtn: "Comprado → Biblioteca",
+    deleteBtn: "🗑️ Eliminar",
+  },
+  en: {
+    subtitle: "Phygital Backlog & Google Sheets Sync",
+    modeLocal: "Local Mode",
+    modeLive: "Live · Google Sheets",
+    modeCfg: "Sheets configured",
+    helpBtn: "❓ Help",
+    syncBtn: "↻ Sync",
+    newGameBtn: "+ New Game",
+    tabDash: "Dashboard",
+    tabDashShort: "Home",
+    tabMood: "What to play?",
+    tabMoodShort: "Play?",
+    tabLib: "Library",
+    tabLibShort: "Deck",
+    tabWish: "WishList",
+    tabWishShort: "Wish",
+    tabConsoles: "Consoles & Accounts",
+    tabConsolesShort: "Consoles",
+    tabSync: "Connection",
+    tabSyncShort: "Sync",
+    resetBtn: "↺ Reset",
+    filtersBtn: "🎛️ Filters",
+    sortOrderDirDesc: "↓ High-Low",
+    sortOrderDirAsc: "↑ Low-High",
+    kpiTotalGames: "Total Games",
+    kpiActivePending: "active pending",
+    kpiBacklogReal: "Active Backlog",
+    kpiInvTotal: "Total Investment",
+    kpiInvFilter: "Games Spend (filtered)",
+    byConsoleTitle: "By Console (Pending & Spend)",
+    byPlayerTitle: "By Player (Pending Hours)",
+    focusTitleDefault: 'Priority: "Finish Base"',
+    moodTitle: '"Zero Guilt" Picker · What are you in the mood for?',
+    moodDesc: "Pick your genre, player, and available time. Can't decide? Spin the wheel.",
+    moodSurprise: "🎲 Surprise me!",
+    searchPlaceholder: "Search by name or ID (e.g. J-066, Zelda...)",
+    nfcViewBtn: "🪪 NFC Card View",
+    compactViewBtn: "📋 Compact View",
+    flipAllBtn: "🪙 Flip All",
+    addWishBtn: "+ Add to WishList",
+    consolesTitle: "Consoles, PC & Accounts",
+    addConsoleBtn: "+ Add Console / Account",
+    settingsTitle: 'Live Google Sheets Connection ("Mis Juegos")',
+    welcomeTitle: "Welcome to GameDeck Hub",
+    welcomeSub: "Your 100% stateless phygital backlog powered by Google Sheets",
+    welcomeStep1Title: "Connect your Google Sheet",
+    welcomeStep1Body: "Open your Sheet with Juegos, Consolas, and WishList tabs, paste apps-script/Code.gs in Extensions → Apps Script, and deploy as Web App.",
+    welcomeStep2Title: "Secure & link in 1 click",
+    welcomeStep2Body: "Optional: set API_TOKEN in Code.gs. Paste your URL & token in Connection (or open ?api=YOUR_URL&token=YOUR_TOKEN).",
+    welcomeStep3Title: "Use on mobile & NFC cards",
+    welcomeStep3Body: "Install via Safari/Chrome (Add to Home Screen) and write ?id=J-001 to your NTAG215 tags to launch any game instantly.",
+    welcomeHideLabel: "Don't show automatically on startup",
+    welcomeGoSettings: "⚙️ Setup Google Sheets",
+    welcomeExplore: "🚀 Start using",
+    prevPage: "← Prev",
+    nextPage: "Next →",
+    pageLabel: "Page",
+    ofLabel: "of",
+    gamesLabel: "games",
+    editBtn: "Edit",
+    finishBtn: "✓ Finish",
+    buyWishBtn: "Bought → Library",
+    deleteBtn: "🗑️ Delete",
+  },
+  pt: {
+    subtitle: "Backlog Phygital & Sync com Google Sheets",
+    modeLocal: "Modo Local",
+    modeLive: "Ao Vivo · Google Sheets",
+    modeCfg: "Sheets configurado",
+    helpBtn: "❓ Ajuda",
+    syncBtn: "↻ Sincronizar",
+    newGameBtn: "+ Novo Jogo",
+    tabDash: "Dashboard",
+    tabDashShort: "Início",
+    tabMood: "O que jogar hoje?",
+    tabMoodShort: "Hoje?",
+    tabLib: "Biblioteca",
+    tabLibShort: "Deck",
+    tabWish: "WishList",
+    tabWishShort: "Wish",
+    tabConsoles: "Consoles e Contas",
+    tabConsolesShort: "Consoles",
+    tabSync: "Conexão",
+    tabSyncShort: "Sync",
+    resetBtn: "↺ Limpar",
+    filtersBtn: "🎛️ Filtros",
+    sortOrderDirDesc: "↓ Maior",
+    sortOrderDirAsc: "↑ Menor",
+    kpiTotalGames: "Total de Jogos",
+    kpiActivePending: "pendentes ativos",
+    kpiBacklogReal: "Backlog Ativo",
+    kpiInvTotal: "Investimento Total",
+    kpiInvFilter: "Gasto em Jogos (filtro)",
+    byConsoleTitle: "Por Console (Pendentes e Gasto)",
+    byPlayerTitle: "Por Jogador (Horas Pendentes)",
+    focusTitleDefault: 'Prioridade: "Finalizar base"',
+    moodTitle: 'Seletor "Zero Culpa" · O que jogar hoje?',
+    moodDesc: "Escolha o gênero, jogador e tempo disponível. Se estiver em dúvida, gire a roleta.",
+    moodSurprise: "🎲 Surpreenda-me!",
+    searchPlaceholder: "Buscar por nome ou ID (ex. J-066, Zelda...)",
+    nfcViewBtn: "🪪 Visão Cartão NFC",
+    compactViewBtn: "📋 Visão Compacta",
+    flipAllBtn: "🪙 Virar",
+    addWishBtn: "+ Adicionar à WishList",
+    consolesTitle: "Consoles, PC e Contas",
+    addConsoleBtn: "+ Adicionar Console / Conta",
+    settingsTitle: 'Conexão ao Vivo com Google Sheets ("Mis Juegos")',
+    welcomeTitle: "Bem-vindo ao GameDeck Hub",
+    welcomeSub: "Seu backlog phygital 100% stateless conectado ao Google Sheets",
+    welcomeStep1Title: "Conecte seu Google Sheet",
+    welcomeStep1Body: "Abra sua planilha com as abas Juegos, Consolas e WishList, cole apps-script/Code.gs em Extensões → Apps Script e implante como App da Web.",
+    welcomeStep2Title: "Proteja e conecte em 1 clique",
+    welcomeStep2Body: "Opcional: defina API_TOKEN no Code.gs. Cole sua URL e token em Conexão (ou abra ?api=SUA_URL&token=SEU_TOKEN).",
+    welcomeStep3Title: "Use no celular e cartões NFC",
+    welcomeStep3Body: "Instale pelo Safari/Chrome (Adicionar à tela inicial) e grave ?id=J-001 nas suas tags NTAG215 para abrir qualquer jogo na hora.",
+    welcomeHideLabel: "Não mostrar automaticamente ao iniciar",
+    welcomeGoSettings: "⚙️ Configurar Google Sheets",
+    welcomeExplore: "🚀 Começar a usar",
+    prevPage: "← Anterior",
+    nextPage: "Próxima →",
+    pageLabel: "Página",
+    ofLabel: "de",
+    gamesLabel: "jogos",
+    editBtn: "Editar",
+    finishBtn: "✓ Concluir",
+    buyWishBtn: "Comprado → Biblioteca",
+    deleteBtn: "🗑️ Excluir",
+  },
+};
+
+function getLang() {
+  const saved = localStorage.getItem(STORAGE_KEY_LANG);
+  if (saved && I18N[saved]) return saved;
+  const nav = (navigator.language || "es").slice(0, 2).toLowerCase();
+  return I18N[nav] ? nav : "es";
+}
+
+function t(key) {
+  const lang = state.lang || "es";
+  return (I18N[lang] && I18N[lang][key]) || I18N.es[key] || key;
+}
+
+function applyTranslations() {
+  document.documentElement.lang = state.lang || "es";
+  if ($("langSelect")) $("langSelect").value = state.lang || "es";
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (key) el.textContent = t(key);
+  });
+  if ($("searchInput")) $("searchInput").placeholder = t("searchPlaceholder");
+  const sub = document.querySelector(".subtitle");
+  if (sub) sub.textContent = t("subtitle");
+  if ($("btnToggleNfcView")) {
+    $("btnToggleNfcView").textContent = state.nfcView ? t("compactViewBtn") : t("nfcViewBtn");
+  }
+  if ($("btnDashReset")) $("btnDashReset").textContent = t("resetBtn");
+  if ($("btnPickRandom")) $("btnPickRandom").textContent = t("moodSurprise");
+  if ($("btnOpenAddWish")) $("btnOpenAddWish").textContent = t("addWishBtn");
+  if ($("btnOpenAddConsole")) $("btnOpenAddConsole").textContent = t("addConsoleBtn");
+  if ($("btnFlipAllCards")) $("btnFlipAllCards").textContent = t("flipAllBtn");
+  if ($("btnDashSortDir")) $("btnDashSortDir").textContent = $("dashSortDir")?.value === "asc" ? t("sortOrderDirAsc") : t("sortOrderDirDesc");
+  if ($("btnLibSortDir")) $("btnLibSortDir").textContent = $("sortDir")?.value === "asc" ? t("sortOrderDirAsc") : t("sortOrderDirDesc");
+  const moodH2 = document.querySelector("#tab-mood .mood-box h2");
+  if (moodH2) moodH2.textContent = t("moodTitle");
+  const moodP = document.querySelector("#tab-mood .mood-box p");
+  if (moodP) moodP.textContent = t("moodDesc");
+  const consH2 = document.querySelector("#tab-consolas h2");
+  if (consH2) consH2.textContent = t("consolesTitle");
+  const setH2 = document.querySelector("#tab-settings h2");
+  if (setH2) setH2.textContent = t("settingsTitle");
+  const wH2 = document.querySelector("#welcomeModal h2");
+  if (wH2) wH2.textContent = t("welcomeTitle");
+  const wSub = document.querySelector("#welcomeModal .modal-header p");
+  if (wSub) wSub.textContent = t("welcomeSub");
+  const steps = document.querySelectorAll("#welcomeModal .welcome-step");
+  if (steps.length === 3) {
+    steps[0].querySelector("strong").textContent = t("welcomeStep1Title");
+    steps[0].querySelector("p").textContent = t("welcomeStep1Body");
+    steps[1].querySelector("strong").textContent = t("welcomeStep2Title");
+    steps[1].querySelector("p").textContent = t("welcomeStep2Body");
+    steps[2].querySelector("strong").textContent = t("welcomeStep3Title");
+    steps[2].querySelector("p").textContent = t("welcomeStep3Body");
+  }
+  const wChk = $("chkHideWelcome")?.parentElement;
+  if (wChk && wChk.lastChild) wChk.lastChild.textContent = " " + t("welcomeHideLabel");
+  if ($("btnWelcomeGoSettings")) $("btnWelcomeGoSettings").textContent = t("welcomeGoSettings");
+  if ($("btnWelcomeExplore")) $("btnWelcomeExplore").textContent = t("welcomeExplore");
+  updateSyncBadge();
+}
 
 const state = {
   juegos: [],
@@ -12,6 +268,7 @@ const state = {
   },
   isLive: false,
   nfcView: false,
+  lang: getLang(),
   page: 1,
   pageSize: 24,
 };
@@ -60,10 +317,10 @@ function saveConfig() {
 function updateSyncBadge() {
   const badge = $("syncBadge");
   if (state.config.apiUrl) {
-    badge.textContent = state.isLive ? "En Vivo · Google Sheets" : "Sheets configurado";
+    badge.textContent = state.isLive ? t("modeLive") : t("modeCfg");
     badge.className = "badge badge-live";
   } else {
-    badge.textContent = "Modo Local";
+    badge.textContent = t("modeLocal");
     badge.className = "badge badge-local";
   }
 }
@@ -497,9 +754,9 @@ function renderPagination(totalItems, totalPages) {
     return;
   }
   el.innerHTML = `
-    <button class="btn btn-ghost btn-sm" data-page="${state.page - 1}" ${state.page <= 1 ? "disabled" : ""}>← Anterior</button>
-    <span class="pagination-info">Página <strong>${state.page}</strong> de <strong>${totalPages}</strong> (${totalItems} juegos)</span>
-    <button class="btn btn-ghost btn-sm" data-page="${state.page + 1}" ${state.page >= totalPages ? "disabled" : ""}>Siguiente →</button>
+    <button class="btn btn-ghost btn-sm" data-page="${state.page - 1}" ${state.page <= 1 ? "disabled" : ""}>${t("prevPage")}</button>
+    <span class="pagination-info">${t("pageLabel")} <strong>${state.page}</strong> ${t("ofLabel")} <strong>${totalPages}</strong> (${totalItems} ${t("gamesLabel")})</span>
+    <button class="btn btn-ghost btn-sm" data-page="${state.page + 1}" ${state.page >= totalPages ? "disabled" : ""}>${t("nextPage")}</button>
   `;
 }
 
@@ -635,9 +892,9 @@ function renderGameCard(g) {
         </div>
 
         <div class="game-actions">
-          <button class="btn btn-ghost btn-sm" data-open-id="${g.id}">Editar</button>
+          <button class="btn btn-ghost btn-sm" data-open-id="${g.id}">${t("editBtn")}</button>
           ${!done ? `<button class="btn btn-ghost btn-sm" data-bump-id="${g.id}">+10%</button>` : ""}
-          ${!done ? `<button class="btn btn-primary btn-sm" data-finish-id="${g.id}">✓ Terminar</button>` : ""}
+          ${!done ? `<button class="btn btn-primary btn-sm" data-finish-id="${g.id}">${t("finishBtn")}</button>` : ""}
         </div>
       </div>
     </article>
@@ -1571,7 +1828,15 @@ $("settingsForm").addEventListener("submit", async (e) => {
   state.config.apiUrl = $("apiUrlInput").value.trim();
   state.config.apiToken = $("apiTokenInput").value.trim();
   saveConfig();
-  await loadInitialData();
+  await $("langSelect")?.addEventListener("change", (e) => {
+  state.lang = e.target.value;
+  localStorage.setItem(STORAGE_KEY_LANG, state.lang);
+  applyTranslations();
+  renderAll();
+});
+
+applyTranslations();
+loadInitialData();
   if (state.isLive) showToast("Conectado y sincronizado con Google Sheets");
 });
 
@@ -1591,7 +1856,15 @@ $("btnSyncNow").addEventListener("click", async () => {
     showToast("Configura primero la URL en la pestaña Conexión");
     return;
   }
-  await loadInitialData();
+  await $("langSelect")?.addEventListener("change", (e) => {
+  state.lang = e.target.value;
+  localStorage.setItem(STORAGE_KEY_LANG, state.lang);
+  applyTranslations();
+  renderAll();
+});
+
+applyTranslations();
+loadInitialData();
   if (state.isLive) showToast("Sincronizado con Google Sheets");
 });
 
@@ -1607,7 +1880,15 @@ $("btnDisconnect").addEventListener("click", () => {
 
 $("btnResetLocal").addEventListener("click", async () => {
   localStorage.removeItem(STORAGE_KEY_DATA);
-  await loadInitialData();
+  await $("langSelect")?.addEventListener("change", (e) => {
+  state.lang = e.target.value;
+  localStorage.setItem(STORAGE_KEY_LANG, state.lang);
+  applyTranslations();
+  renderAll();
+});
+
+applyTranslations();
+loadInitialData();
   showToast("Copia local restaurada desde seed.json");
 });
 
@@ -1651,4 +1932,12 @@ document.addEventListener("pointerup", (e) => {
   }
 });
 
+$("langSelect")?.addEventListener("change", (e) => {
+  state.lang = e.target.value;
+  localStorage.setItem(STORAGE_KEY_LANG, state.lang);
+  applyTranslations();
+  renderAll();
+});
+
+applyTranslations();
 loadInitialData();

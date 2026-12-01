@@ -25,45 +25,50 @@
 
       <div class="topbar-actions">
         <span id="syncBadge" class="badge badge-local" title="Estado de conexión">Modo Local</span>
-        <button id="btnOpenHelp" class="btn btn-ghost" title="Guía de uso y configuración">❓ Ayuda</button>
-        <button id="btnSyncNow" class="btn btn-ghost" title="Sincronizar con Google Sheets">↻ Sincronizar</button>
-        <button id="btnOpenAddGame" class="btn btn-primary">+ Nuevo Juego</button>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="es">🌐 ES</option>
+          <option value="en">🌐 EN</option>
+          <option value="pt">🌐 PT</option>
+        </select>
+        <button id="btnOpenHelp" class="btn btn-ghost" data-i18n="helpBtn" title="Guía de uso y configuración">❓ Ayuda</button>
+        <button id="btnSyncNow" class="btn btn-ghost" data-i18n="syncBtn" title="Sincronizar con Google Sheets">↻ Sincronizar</button>
+        <button id="btnOpenAddGame" class="btn btn-primary" data-i18n="newGameBtn">+ Nuevo Juego</button>
       </div>
     </header>
 
     <nav class="tabs" aria-label="Secciones">
       <button class="tab active" data-tab="dashboard">
         <span class="tab-icon" aria-hidden="true">📊</span>
-        <span class="tab-label-full">Dashboard</span>
-        <span class="tab-label-short">Inicio</span>
+        <span class="tab-label-full" data-i18n="tabDash">Dashboard</span>
+        <span class="tab-label-short" data-i18n="tabDashShort">Inicio</span>
       </button>
       <button class="tab" data-tab="mood">
         <span class="tab-icon" aria-hidden="true">🎲</span>
-        <span class="tab-label-full">¿Qué juego hoy?</span>
-        <span class="tab-label-short">¿Hoy?</span>
+        <span class="tab-label-full" data-i18n="tabMood">¿Qué juego hoy?</span>
+        <span class="tab-label-short" data-i18n="tabMoodShort">¿Hoy?</span>
       </button>
       <button class="tab" data-tab="library">
         <span class="tab-icon" aria-hidden="true">🪪</span>
-        <span class="tab-label-full">Biblioteca</span>
-        <span class="tab-label-short">Deck</span>
+        <span class="tab-label-full" data-i18n="tabLib">Biblioteca</span>
+        <span class="tab-label-short" data-i18n="tabLibShort">Deck</span>
         <span id="libraryCount" class="pill">0</span>
       </button>
       <button class="tab" data-tab="wishlist">
         <span class="tab-icon" aria-hidden="true">⭐</span>
-        <span class="tab-label-full">WishList</span>
-        <span class="tab-label-short">Wish</span>
+        <span class="tab-label-full" data-i18n="tabWish">WishList</span>
+        <span class="tab-label-short" data-i18n="tabWishShort">Wish</span>
         <span id="wishlistCount" class="pill">0</span>
       </button>
       <button class="tab" data-tab="consolas">
         <span class="tab-icon" aria-hidden="true">🎮</span>
-        <span class="tab-label-full">Consolas y Cuentas</span>
-        <span class="tab-label-short">Consolas</span>
+        <span class="tab-label-full" data-i18n="tabConsoles">Consolas y Cuentas</span>
+        <span class="tab-label-short" data-i18n="tabConsolesShort">Consolas</span>
         <span id="consolesCount" class="pill">0</span>
       </button>
       <button class="tab" data-tab="settings">
         <span class="tab-icon" aria-hidden="true">⚙️</span>
-        <span class="tab-label-full">Conexión</span>
-        <span class="tab-label-short">Sync</span>
+        <span class="tab-label-full" data-i18n="tabSync">Conexión</span>
+        <span class="tab-label-short" data-i18n="tabSyncShort">Sync</span>
       </button>
     </nav>
 

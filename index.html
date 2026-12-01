@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0e14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>GameDeck Hub Â· Mis Juegos</title>
+  <title>GameDeck Hub · Mis Juegos</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
@@ -24,17 +24,17 @@
       </div>
 
       <div class="topbar-actions">
-        <span id="syncBadge" class="badge badge-local" data-i18n-title="connStatusTitle" title="Estado de conexiÃ³n">Modo Local</span>
+        <span id="syncBadge" class="badge badge-local" data-i18n-title="connStatusTitle" title="Estado de conexión">Modo Local</span>
         <select id="langSelect" class="lang-select" aria-label="Idioma / Language">
-          <option value="es">ðŸŒ ES</option>
-          <option value="en">ðŸŒ EN</option>
-          <option value="pt">ðŸŒ PT</option>
+          <option value="es">🌐 ES</option>
+          <option value="en">🌐 EN</option>
+          <option value="pt">🌐 PT</option>
         </select>
-        <button type="button" id="btnOpenHelp" class="btn btn-ghost btn-topbar-icon" data-i18n-title="helpTitle" title="GuÃ­a de uso y configuraciÃ³n">
-          <span aria-hidden="true">â“</span><span class="hide-mobile" data-i18n="helpLabel">Ayuda</span>
+        <button type="button" id="btnOpenHelp" class="btn btn-ghost btn-topbar-icon" data-i18n-title="helpTitle" title="Guía de uso y configuración">
+          <span aria-hidden="true">❓</span><span class="hide-mobile" data-i18n="helpLabel">Ayuda</span>
         </button>
         <button type="button" id="btnSyncNow" class="btn btn-ghost btn-topbar-icon" data-i18n-title="syncTitle" title="Sincronizar con Google Sheets">
-          <span aria-hidden="true">â†»</span><span class="hide-mobile" data-i18n="syncLabel">Sincronizar</span>
+          <span aria-hidden="true">↻</span><span class="hide-mobile" data-i18n="syncLabel">Sincronizar</span>
         </button>
         <button type="button" id="btnOpenAddGame" class="btn btn-primary btn-topbar-cta">
           <span>+</span> <span class="hide-mobile" data-i18n="newGameLabel">Nuevo Juego</span><span class="only-mobile-inline" data-i18n="newGameShort">Juego</span>
@@ -44,36 +44,36 @@
 
     <nav class="tabs" aria-label="Secciones">
       <button type="button" class="tab active" data-tab="dashboard">
-        <span class="tab-icon" aria-hidden="true">ðŸ“Š</span>
+        <span class="tab-icon" aria-hidden="true">📊</span>
         <span class="tab-label-full" data-i18n="tabDash">Dashboard</span>
         <span class="tab-label-short" data-i18n="tabDashShort">Inicio</span>
       </button>
       <button type="button" class="tab" data-tab="mood">
-        <span class="tab-icon" aria-hidden="true">ðŸŽ²</span>
-        <span class="tab-label-full" data-i18n="tabMood">Â¿QuÃ© juego hoy?</span>
-        <span class="tab-label-short" data-i18n="tabMoodShort">Â¿Hoy?</span>
+        <span class="tab-icon" aria-hidden="true">🎲</span>
+        <span class="tab-label-full" data-i18n="tabMood">¿Qué juego hoy?</span>
+        <span class="tab-label-short" data-i18n="tabMoodShort">¿Hoy?</span>
       </button>
       <button type="button" class="tab" data-tab="library">
-        <span class="tab-icon" aria-hidden="true">ðŸªª</span>
+        <span class="tab-icon" aria-hidden="true">🪪</span>
         <span class="tab-label-full" data-i18n="tabLib">Biblioteca</span>
         <span class="tab-label-short" data-i18n="tabLibShort">Deck</span>
         <span id="libraryCount" class="pill">0</span>
       </button>
       <button type="button" class="tab" data-tab="wishlist">
-        <span class="tab-icon" aria-hidden="true">â­</span>
+        <span class="tab-icon" aria-hidden="true">⭐</span>
         <span class="tab-label-full" data-i18n="tabWish">WishList</span>
         <span class="tab-label-short" data-i18n="tabWishShort">Wish</span>
         <span id="wishlistCount" class="pill">0</span>
       </button>
       <button type="button" class="tab" data-tab="consolas">
-        <span class="tab-icon" aria-hidden="true">ðŸŽ®</span>
+        <span class="tab-icon" aria-hidden="true">🎮</span>
         <span class="tab-label-full" data-i18n="tabConsoles">Consolas y Cuentas</span>
         <span class="tab-label-short" data-i18n="tabConsolesShort">Consolas</span>
         <span id="consolesCount" class="pill">0</span>
       </button>
       <button type="button" class="tab" data-tab="settings">
-        <span class="tab-icon" aria-hidden="true">âš™ï¸</span>
-        <span class="tab-label-full" data-i18n="tabSync">ConexiÃ³n</span>
+        <span class="tab-icon" aria-hidden="true">⚙️</span>
+        <span class="tab-label-full" data-i18n="tabSync">Conexión</span>
         <span class="tab-label-short" data-i18n="tabSyncShort">Sync</span>
       </button>
     </nav>
@@ -98,9 +98,9 @@
 
             <div class="toolbar-actions">
               <button type="button" id="btnToggleDashFilters" class="btn btn-ghost btn-sm mobile-filter-btn">
-                <span data-i18n="filtersBtn">ðŸŽ›ï¸ Filtros</span> <span id="dashFilterBadge" class="pill hidden">0</span>
+                <span data-i18n="filtersBtn">🎛️ Filtros</span> <span id="dashFilterBadge" class="pill hidden">0</span>
               </button>
-              <button type="button" id="btnDashReset" class="btn btn-ghost btn-sm" data-i18n="resetBtn" data-i18n-title="resetTitle" title="Restablecer filtros">â†º Limpiar</button>
+              <button type="button" id="btnDashReset" class="btn btn-ghost btn-sm" data-i18n="resetBtn" data-i18n-title="resetTitle" title="Restablecer filtros">↺ Limpiar</button>
             </div>
           </div>
 
@@ -113,10 +113,10 @@
                 </select>
               </label>
               <label class="filter-field">
-                <span data-i18n="lblGenre">GÃ©nero</span>
+                <span data-i18n="lblGenre">Género</span>
                 <select id="dashCategory">
                   <option value="ALL" data-i18n="optAllMale">Todos</option>
-                  <option value="AcciÃ³n / Hack & Slash" data-i18n="catAction">AcciÃ³n / Hack &amp; Slash</option>
+                  <option value="Acción / Hack & Slash" data-i18n="catAction">Acción / Hack &amp; Slash</option>
                   <option value="Aventura / Mundo Abierto" data-i18n="catAdventure">Aventura / Mundo Abierto</option>
                   <option value="RPG" data-i18n="catRpg">RPG</option>
                   <option value="Plataformas / Metroidvania" data-i18n="catPlatform">Plataformas / Metroidvania</option>
@@ -128,7 +128,7 @@
                 </select>
               </label>
               <label class="filter-field">
-                <span data-i18n="lblSectionPlan">SecciÃ³n / Plan</span>
+                <span data-i18n="lblSectionPlan">Sección / Plan</span>
                 <select id="dashPlan">
                   <option value="ALL" data-i18n="optAllMale">Todos</option>
                   <option value="ACTIVE" data-i18n="optPlanActive">Activos (sin Ignorar)</option>
@@ -161,7 +161,7 @@
 
         <div class="dashboard-split">
           <div class="card">
-            <h2 data-i18n="byConsoleTitle">Por Consola (Pendientes e InversiÃ³n)</h2>
+            <h2 data-i18n="byConsoleTitle">Por Consola (Pendientes e Inversión)</h2>
             <div id="consoleBreakdown" class="breakdown-list"></div>
           </div>
           <div class="card">
@@ -180,12 +180,12 @@
               <select id="dashSortBy" class="select-compact" aria-label="Ordenar prioridad por">
                 <option value="progress" data-i18n="sortProgress">% Completado</option>
                 <option value="remaining" data-i18n="sortRemaining">Tiempo restante</option>
-                <option value="duration" data-i18n="sortDuration">DuraciÃ³n total</option>
+                <option value="duration" data-i18n="sortDuration">Duración total</option>
                 <option value="cost" data-i18n="sortCost">Costo ($)</option>
                 <option value="name" data-i18n="sortName">Nombre</option>
                 <option value="id">ID</option>
               </select>
-              <button type="button" id="btnDashSortDir" class="btn btn-ghost btn-sm sort-dir-btn" title="Cambiar orden">â†“ Mayor</button>
+              <button type="button" id="btnDashSortDir" class="btn btn-ghost btn-sm sort-dir-btn" title="Cambiar orden">↓ Mayor</button>
               <select id="dashSortDir" class="hidden" aria-hidden="true">
                 <option value="desc" selected>desc</option>
                 <option value="asc">asc</option>
@@ -196,11 +196,11 @@
         </div>
       </section>
 
-      <!-- Â¿QUÃ‰ JUEGO HOY? -->
+      <!-- ¿QUÉ JUEGO HOY? -->
       <section id="tab-mood" class="tab-panel">
         <div class="card mood-box">
-          <h2 data-i18n="moodTitle">Selector "Cero Culpa" Â· Â¿QuÃ© se te antoja hoy?</h2>
-          <p class="muted" data-i18n="moodDesc">Elige tu gÃ©nero, jugador y tiempo disponible. Si no te decides, gira la ruleta.</p>
+          <h2 data-i18n="moodTitle">Selector "Cero Culpa" · ¿Qué se te antoja hoy?</h2>
+          <p class="muted" data-i18n="moodDesc">Elige tu género, jugador y tiempo disponible. Si no te decides, gira la ruleta.</p>
 
           <div class="filters-grid">
             <label>
@@ -219,10 +219,10 @@
               </select>
             </label>
             <label>
-              <span data-i18n="lblGenre">GÃ©nero</span>
+              <span data-i18n="lblGenre">Género</span>
               <select id="moodCategory">
                 <option value="ALL" data-i18n="optAny">Cualquiera</option>
-                <option value="AcciÃ³n / Hack & Slash" data-i18n="catAction">AcciÃ³n / Hack &amp; Slash</option>
+                <option value="Acción / Hack & Slash" data-i18n="catAction">Acción / Hack &amp; Slash</option>
                 <option value="Aventura / Mundo Abierto" data-i18n="catAdventure">Aventura / Mundo Abierto</option>
                 <option value="RPG" data-i18n="catRpg">RPG</option>
                 <option value="Plataformas / Metroidvania" data-i18n="catPlatform">Plataformas / Metroidvania</option>
@@ -236,8 +236,8 @@
             <label>
               <span data-i18n="lblRemainingTime">Tiempo restante</span>
               <select id="moodTime">
-                <option value="ALL" data-i18n="optTimeAny">Cualquier duraciÃ³n</option>
-                <option value="SHORT" data-i18n="optTimeShort">Corto (â‰¤ 8 hrs restantes)</option>
+                <option value="ALL" data-i18n="optTimeAny">Cualquier duración</option>
+                <option value="SHORT" data-i18n="optTimeShort">Corto (≤ 8 hrs restantes)</option>
                 <option value="MEDIUM" data-i18n="optTimeMed">Medio (8 a 25 hrs)</option>
                 <option value="LONG" data-i18n="optTimeLong">Largo (+25 hrs)</option>
               </select>
@@ -249,7 +249,7 @@
               <input type="checkbox" id="moodOnlyBase" />
               <span data-i18n="moodOnlyBase">Solo marcados como "Finalizar base"</span>
             </label>
-            <button type="button" id="btnPickRandom" class="btn btn-accent" data-i18n="moodSurprise">ðŸŽ² Â¡SorprÃ©ndeme!</button>
+            <button type="button" id="btnPickRandom" class="btn btn-accent" data-i18n="moodSurprise">🎲 ¡Sorpréndeme!</button>
           </div>
         </div>
 
@@ -262,7 +262,7 @@
         <div class="card toolbar-card">
           <div class="toolbar-top library-top">
             <div class="search-box">
-              <span class="search-icon" aria-hidden="true">ðŸ”</span>
+              <span class="search-icon" aria-hidden="true">🔍</span>
               <input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Buscar por nombre o ID (ej. J-066, Zelda...)" />
             </div>
 
@@ -272,12 +272,12 @@
                   <option value="id" data-i18n="sortRecent">ID / Recientes</option>
                   <option value="progress" data-i18n="sortProgress">% Completado</option>
                   <option value="remaining" data-i18n="sortRemaining">Tiempo restante</option>
-                  <option value="duration" data-i18n="sortDuration">DuraciÃ³n total</option>
+                  <option value="duration" data-i18n="sortDuration">Duración total</option>
                   <option value="cost" data-i18n="sortCost">Costo ($)</option>
-                  <option value="rating" data-i18n="sortRating">CalificaciÃ³n</option>
+                  <option value="rating" data-i18n="sortRating">Calificación</option>
                   <option value="name" data-i18n="sortName">Nombre</option>
                 </select>
-                <button type="button" id="btnLibSortDir" class="btn btn-ghost btn-sm sort-dir-btn" title="Cambiar orden">â†“ Mayor</button>
+                <button type="button" id="btnLibSortDir" class="btn btn-ghost btn-sm sort-dir-btn" title="Cambiar orden">↓ Mayor</button>
                 <select id="sortDir" class="hidden" aria-hidden="true">
                   <option value="desc" selected>desc</option>
                   <option value="asc">asc</option>
@@ -285,11 +285,11 @@
               </div>
 
               <button type="button" id="btnToggleLibFilters" class="btn btn-ghost btn-sm mobile-filter-btn">
-                <span data-i18n="filtersBtn">ðŸŽ›ï¸ Filtros</span> <span id="libFilterBadge" class="pill hidden">0</span>
+                <span data-i18n="filtersBtn">🎛️ Filtros</span> <span id="libFilterBadge" class="pill hidden">0</span>
               </button>
-              <button type="button" id="btnFlipAllCards" class="btn btn-ghost btn-sm hidden" data-i18n="flipAllBtn" title="Girar todas las cartas en 3D">ðŸª™ Voltear</button>
-              <button type="button" id="btnToggleNfcView" class="btn btn-accent btn-sm">ðŸªª Vista Tarjeta NFC</button>
-              <button type="button" id="btnOrderDeck" class="btn btn-ghost btn-sm" data-i18n="btnOrderDeck">ðŸ–¨ï¸ Solicitar tarjetas</button>
+              <button type="button" id="btnFlipAllCards" class="btn btn-ghost btn-sm hidden" data-i18n="flipAllBtn" title="Girar todas las cartas en 3D">🪙 Voltear</button>
+              <button type="button" id="btnToggleNfcView" class="btn btn-accent btn-sm">🪪 Vista Tarjeta NFC</button>
+              <button type="button" id="btnOrderDeck" class="btn btn-ghost btn-sm" data-i18n="btnOrderDeck">🖨️ Solicitar tarjetas</button>
             </div>
           </div>
 
@@ -355,7 +355,7 @@
           <div class="card-header">
             <div>
               <h2 data-i18n="consolesTitle">Consolas, PC y Cuentas</h2>
-              <p class="muted" id="consolesSummary">Administra tus consolas fÃ­sicas y cuentas digitales (PC, Steam, Game Pass, etc.).</p>
+              <p class="muted" id="consolesSummary">Administra tus consolas físicas y cuentas digitales (PC, Steam, Game Pass, etc.).</p>
             </div>
             <button type="button" id="btnOpenAddConsole" class="btn btn-primary" data-i18n="addConsoleBtn">+ Agregar Consola / Cuenta</button>
           </div>
@@ -364,17 +364,17 @@
         </div>
       </section>
 
-      <!-- CONEXIÃ“N / SETTINGS -->
+      <!-- CONEXIÓN / SETTINGS -->
       <section id="tab-settings" class="tab-panel">
         <div class="card guide-card">
-          <h2 data-i18n="guideTitle">GuÃ­a rÃ¡pida: conecta tu Google Sheet</h2>
+          <h2 data-i18n="guideTitle">Guía rápida: conecta tu Google Sheet</h2>
 
           <div class="safe-box">
-            <strong data-i18n="safeTitle">ðŸ›¡ï¸ Â¿Es seguro? SÃ­, y puedes comprobarlo</strong>
+            <strong data-i18n="safeTitle">🛡️ ¿Es seguro? Sí, y puedes comprobarlo</strong>
             <p class="muted" data-i18n-html="safeBody"></p>
             <p class="muted">
-              <a href="https://github.com/christopherorea/gamedeck-app" target="_blank" rel="noopener noreferrer" data-i18n="linkRepo">Ver el proyecto en GitHub</a> Â·
-              <a href="https://github.com/christopherorea/gamedeck-app/blob/main/apps-script/Code.gs" target="_blank" rel="noopener noreferrer" data-i18n="linkCode">Ver el cÃ³digo en GitHub</a> Â·
+              <a href="https://github.com/christopherorea/gamedeck-app" target="_blank" rel="noopener noreferrer" data-i18n="linkRepo">Ver el proyecto en GitHub</a> ·
+              <a href="https://github.com/christopherorea/gamedeck-app/blob/main/apps-script/Code.gs" target="_blank" rel="noopener noreferrer" data-i18n="linkCode">Ver el código en GitHub</a> ·
               <a href="https://support.google.com/cloud/answer/7454865" target="_blank" rel="noopener noreferrer" data-i18n="linkWarn">Sobre el aviso de Google</a>
             </p>
           </div>
@@ -384,7 +384,7 @@
             <li>
               <span data-i18n-html="g2"></span>
               <div class="form-actions" style="margin-top:8px">
-                <button type="button" id="btnCopyCode" class="btn btn-accent" data-i18n="btnCopyCode">ðŸ“‹ Copiar cÃ³digo</button>
+                <button type="button" id="btnCopyCode" class="btn btn-accent" data-i18n="btnCopyCode">📋 Copiar código</button>
                 <a id="linkRawCode" class="btn btn-ghost" href="https://raw.githubusercontent.com/christopherorea/gamedeck-app/main/apps-script/Code.gs" target="_blank" rel="noopener noreferrer" data-i18n="btnRawCode">Abrir texto crudo</a>
               </div>
               <p class="muted" id="codeInfo" style="margin-top:6px"></p>
@@ -396,9 +396,9 @@
         </div>
 
         <div class="card settings-card">
-          <h2 data-i18n="settingsTitle">ConexiÃ³n en Vivo con Google Sheets ("Mis Juegos")</h2>
+          <h2 data-i18n="settingsTitle">Conexión en Vivo con Google Sheets ("Mis Juegos")</h2>
           <p class="muted" data-i18n="settingsDesc">
-            Sin URL configurada, la app funciona en Modo Local guardando tus datos Ãºnicamente en este navegador (100% stateless). Para leer y guardar cambios directamente en tu Google Sheet, pega aquÃ­ la URL de tu Web App de Google Apps Script.
+            Sin URL configurada, la app funciona en Modo Local guardando tus datos únicamente en este navegador (100% stateless). Para leer y guardar cambios directamente en tu Google Sheet, pega aquí la URL de tu Web App de Google Apps Script.
           </p>
 
           <p class="muted" style="margin-top:10px">
@@ -412,19 +412,19 @@
             </label>
             <label>
               <span data-i18n="lblApiToken">API Token (opcional, solo si definiste API_TOKEN en Code.gs)</span>
-              <input type="password" id="apiTokenInput" data-i18n-placeholder="phApiToken" placeholder="Dejar vacÃ­o si no usas token" />
+              <input type="password" id="apiTokenInput" data-i18n-placeholder="phApiToken" placeholder="Dejar vacío si no usas token" />
             </label>
             <div class="form-actions">
               <button type="submit" class="btn btn-primary" data-i18n="btnSaveSync">Guardar y Sincronizar</button>
-              <button type="button" id="btnTestConn" class="btn btn-ghost" data-i18n="btnTestConn">Probar conexiÃ³n</button>
+              <button type="button" id="btnTestConn" class="btn btn-ghost" data-i18n="btnTestConn">Probar conexión</button>
               <button type="button" id="btnDisconnect" class="btn btn-danger-ghost" data-i18n="btnLocalMode">Volver a Modo Local</button>
             </div>
           </form>
 
           <hr class="divider" />
 
-          <h3 data-i18n="qrTitle">Llevar esta configuraciÃ³n a otro dispositivo</h3>
-          <p class="muted" style="margin-bottom:10px" data-i18n="qrDesc">Escanea el QR con tu telÃ©fono (o copia el enlace en tu PC) para abrir la app ya conectada a tu Google Sheet.</p>
+          <h3 data-i18n="qrTitle">Llevar esta configuración a otro dispositivo</h3>
+          <p class="muted" style="margin-bottom:10px" data-i18n="qrDesc">Escanea el QR con tu teléfono (o copia el enlace en tu PC) para abrir la app ya conectada a tu Google Sheet.</p>
           <label class="checkbox-inline" style="margin-bottom:10px">
             <input type="checkbox" id="qrIncludeToken" checked />
             <span data-i18n="qrIncludeToken">Incluir el token en el enlace</span>
@@ -434,30 +434,30 @@
             <div class="qr-side">
               <p class="muted" id="qrHint"></p>
               <div class="form-actions">
-                <button type="button" id="btnCopyLink" class="btn btn-primary" data-i18n="btnCopyLink">ðŸ”— Copiar enlace</button>
-                <button type="button" id="btnShareLink" class="btn btn-ghost" data-i18n="btnShareLink">ðŸ“¤ Compartir</button>
+                <button type="button" id="btnCopyLink" class="btn btn-primary" data-i18n="btnCopyLink">🔗 Copiar enlace</button>
+                <button type="button" id="btnShareLink" class="btn btn-ghost" data-i18n="btnShareLink">📤 Compartir</button>
               </div>
-              <p class="muted qr-warn" data-i18n="qrWarn">âš ï¸ Quien tenga este enlace/QR puede editar tu hoja. No lo compartas pÃºblicamente.</p>
+              <p class="muted qr-warn" data-i18n="qrWarn">⚠️ Quien tenga este enlace/QR puede editar tu hoja. No lo compartas públicamente.</p>
             </div>
           </div>
 
           <hr class="divider" />
 
-          <h3 data-i18n="coversTitle">Portadas AutomÃ¡ticas (HowLongToBeat / Wikipedia)</h3>
+          <h3 data-i18n="coversTitle">Portadas Automáticas (HowLongToBeat / Wikipedia)</h3>
           <p class="muted" style="margin-bottom:10px" data-i18n="coversDesc">
-            Completa automÃ¡ticamente portadas faltantes usando HowLongToBeat (cuando tienes conectado tu Apps Script) y Wikipedia / CheapShark.
+            Completa automáticamente portadas faltantes usando HowLongToBeat (cuando tienes conectado tu Apps Script) y Wikipedia / CheapShark.
           </p>
           <div class="form-actions">
-            <button type="button" id="btnFetchMissingCovers" class="btn btn-primary" data-i18n="btnFetchCovers">âœ¨ Buscar portadas faltantes</button>
+            <button type="button" id="btnFetchMissingCovers" class="btn btn-primary" data-i18n="btnFetchCovers">✨ Buscar portadas faltantes</button>
             <span id="coverProgress" class="muted" style="align-self:center"></span>
           </div>
 
           <hr class="divider" />
 
-          <h3 data-i18n="backupTitle">Respaldo y ExportaciÃ³n</h3>
+          <h3 data-i18n="backupTitle">Respaldo y Exportación</h3>
           <div class="form-actions">
-            <button type="button" id="btnExportCsv" class="btn btn-ghost" data-i18n="btnExportCsv">â¬‡ Descargar CSV (Juegos)</button>
-            <button type="button" id="btnResetLocal" class="btn btn-danger-ghost" data-i18n="btnResetLocal">Limpiar cachÃ© local</button>
+            <button type="button" id="btnExportCsv" class="btn btn-ghost" data-i18n="btnExportCsv">⬇ Descargar CSV (Juegos)</button>
+            <button type="button" id="btnResetLocal" class="btn btn-danger-ghost" data-i18n="btnResetLocal">Limpiar caché local</button>
           </div>
         </div>
       </section>
@@ -468,23 +468,23 @@
   <div id="gameModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-backdrop" data-close="gameModal"></div>
     <div id="gameModalCard" class="modal-card modal-card-split" data-mobile-view="form">
-      <!-- PANEL IZQUIERDO (WEB) / VISTA PREVIEW (MÃ“VIL): TARJETA NFC 3D EN VIVO -->
+      <!-- PANEL IZQUIERDO (WEB) / VISTA PREVIEW (MÓVIL): TARJETA NFC 3D EN VIVO -->
       <aside class="modal-preview-pane">
         <div class="preview-mobile-topbar">
           <span class="badge badge-id" data-i18n="previewBadge">Vista Previa 3D</span>
-          <button type="button" class="icon-btn" data-close="gameModal" aria-label="Cerrar">âœ•</button>
+          <button type="button" class="icon-btn" data-close="gameModal" aria-label="Cerrar">✕</button>
         </div>
 
         <div id="liveCardMount" class="live-card-stage"></div>
 
         <div class="preview-controls">
-          <button type="button" id="btnFlipPreviewCard" class="btn btn-ghost btn-sm" data-i18n="btnFlipCard">ðŸª™ Girar Frente / Reverso</button>
-          <button type="button" id="btnBackToFormMobile" class="btn btn-primary btn-sm mobile-only-btn" data-i18n="btnBackForm">âœï¸ Volver al Formulario</button>
+          <button type="button" id="btnFlipPreviewCard" class="btn btn-ghost btn-sm" data-i18n="btnFlipCard">🪙 Girar Frente / Reverso</button>
+          <button type="button" id="btnBackToFormMobile" class="btn btn-primary btn-sm mobile-only-btn" data-i18n="btnBackForm">✏️ Volver al Formulario</button>
         </div>
-        <p class="preview-hint" data-i18n="previewHint">Se actualiza en tiempo real Â· Toca o mueve la carta en 3D</p>
+        <p class="preview-hint" data-i18n="previewHint">Se actualiza en tiempo real · Toca o mueve la carta en 3D</p>
       </aside>
 
-      <!-- PANEL DERECHO (WEB) / PRIMERA VISTA (MÃ“VIL): FORMULARIO DE EDICIÃ“N -->
+      <!-- PANEL DERECHO (WEB) / PRIMERA VISTA (MÓVIL): FORMULARIO DE EDICIÓN -->
       <div class="modal-form-pane">
         <div class="modal-header">
           <div style="min-width:0;flex:1;">
@@ -492,8 +492,8 @@
             <h2 id="modalGameTitle" style="margin:6px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Nombre del juego</h2>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-            <button type="button" id="btnShowPreviewMobile" class="btn btn-accent btn-sm mobile-only-btn" data-i18n="btnSeePreview">ðŸªª Ver Preview</button>
-            <button type="button" class="icon-btn" data-close="gameModal" aria-label="Cerrar">âœ•</button>
+            <button type="button" id="btnShowPreviewMobile" class="btn btn-accent btn-sm mobile-only-btn" data-i18n="btnSeePreview">🪪 Ver Preview</button>
+            <button type="button" class="icon-btn" data-close="gameModal" aria-label="Cerrar">✕</button>
           </div>
         </div>
 
@@ -520,10 +520,10 @@
 
           <div class="form-row">
             <label>
-              <span data-i18n="lblTotalDuration">DuraciÃ³n total (hrs)</span>
+              <span data-i18n="lblTotalDuration">Duración total (hrs)</span>
               <div style="display:flex;gap:6px;">
                 <input type="number" step="1" min="0" id="editDuracion" style="flex:1" />
-                <button type="button" id="btnImportHltb" class="btn btn-accent btn-sm" title="HowLongToBeat">âš¡ HLTB</button>
+                <button type="button" id="btnImportHltb" class="btn btn-accent btn-sm" title="HowLongToBeat">⚡ HLTB</button>
               </div>
             </label>
             <label>
@@ -554,9 +554,9 @@
               </select>
             </label>
             <label>
-              <span data-i18n="lblGenre">GÃ©nero</span>
+              <span data-i18n="lblGenre">Género</span>
               <select id="editCategoria">
-                <option value="AcciÃ³n / Hack & Slash" data-i18n="catAction">AcciÃ³n / Hack &amp; Slash</option>
+                <option value="Acción / Hack & Slash" data-i18n="catAction">Acción / Hack &amp; Slash</option>
                 <option value="Aventura / Mundo Abierto" data-i18n="catAdventure">Aventura / Mundo Abierto</option>
                 <option value="RPG" data-i18n="catRpg">RPG</option>
                 <option value="Plataformas / Metroidvania" data-i18n="catPlatform">Plataformas / Metroidvania</option>
@@ -570,14 +570,14 @@
           </div>
 
           <label>
-            <span data-i18n="lblRating">CalificaciÃ³n</span>
+            <span data-i18n="lblRating">Calificación</span>
             <input type="hidden" id="editCalif" value="0" />
-            <div class="star-picker" id="starPicker" role="radiogroup" aria-label="CalificaciÃ³n">
-              <button type="button" class="star-btn" data-star="1" aria-label="1 â˜…">â˜…</button>
-              <button type="button" class="star-btn" data-star="2" aria-label="2 â˜…">â˜…</button>
-              <button type="button" class="star-btn" data-star="3" aria-label="3 â˜…">â˜…</button>
-              <button type="button" class="star-btn" data-star="4" aria-label="4 â˜…">â˜…</button>
-              <button type="button" class="star-btn" data-star="5" aria-label="5 â˜…">â˜…</button>
+            <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Calificación">
+              <button type="button" class="star-btn" data-star="1" aria-label="1 ★">★</button>
+              <button type="button" class="star-btn" data-star="2" aria-label="2 ★">★</button>
+              <button type="button" class="star-btn" data-star="3" aria-label="3 ★">★</button>
+              <button type="button" class="star-btn" data-star="4" aria-label="4 ★">★</button>
+              <button type="button" class="star-btn" data-star="5" aria-label="5 ★">★</button>
               <span id="starLabel" class="muted" style="margin-left:8px;font-size:0.82rem;">Sin calificar</span>
             </div>
           </label>
@@ -586,7 +586,7 @@
             <span data-i18n="lblHltbUrl">URL de HowLongToBeat (opcional, para importar directo)</span>
             <div class="input-action-row">
               <input type="url" id="editHltbUrl" placeholder="https://howlongtobeat.com/game/129956" />
-              <button type="button" id="btnImportHltbUrl" class="btn btn-ghost btn-sm" data-i18n="btnImportUrl">âš¡ Importar</button>
+              <button type="button" id="btnImportHltbUrl" class="btn btn-ghost btn-sm" data-i18n="btnImportUrl">⚡ Importar</button>
             </div>
           </label>
 
@@ -595,21 +595,21 @@
             <div class="input-action-row">
               <input type="url" id="editImagen" placeholder="https://..." />
               <div class="input-action-btns">
-                <button type="button" id="btnPasteCover" class="btn btn-ghost btn-sm" data-i18n="btnPaste">ðŸ“‹ Pegar</button>
-                <button type="button" id="btnFindCover" class="btn btn-ghost btn-sm" data-i18n="btnSearch">ðŸ” Buscar</button>
+                <button type="button" id="btnPasteCover" class="btn btn-ghost btn-sm" data-i18n="btnPaste">📋 Pegar</button>
+                <button type="button" id="btnFindCover" class="btn btn-ghost btn-sm" data-i18n="btnSearch">🔍 Buscar</button>
               </div>
             </div>
           </label>
 
-          <button type="button" id="btnShowPreviewMobileBottom" class="btn btn-ghost mobile-only-btn" data-i18n="btnSeePreview3d">ðŸªª Ver Preview de la Card en 3D</button>
+          <button type="button" id="btnShowPreviewMobileBottom" class="btn btn-ghost mobile-only-btn" data-i18n="btnSeePreview3d">🪪 Ver Preview de la Card en 3D</button>
 
           <div class="form-actions edit-modal-actions">
             <button type="submit" class="btn btn-primary" data-i18n="btnSaveChanges">Guardar cambios</button>
-            <button type="button" id="btnOpenStore" class="btn btn-ghost" data-i18n="btnOpenStore">ðŸ›’ Ver en tienda</button>
-            <button type="button" id="btnCopyNfcUrl" class="btn btn-ghost" data-i18n="btnCopyNfc">ðŸªª Copiar URL NFC</button>
-            <button type="button" id="btnOrderSingleCard" class="btn btn-ghost" data-i18n="btnOrderCard">ðŸ–¨ï¸ Solicitar tarjeta</button>
+            <button type="button" id="btnOpenStore" class="btn btn-ghost" data-i18n="btnOpenStore">🛒 Ver en tienda</button>
+            <button type="button" id="btnCopyNfcUrl" class="btn btn-ghost" data-i18n="btnCopyNfc">🪪 Copiar URL NFC</button>
+            <button type="button" id="btnOrderSingleCard" class="btn btn-ghost" data-i18n="btnOrderCard">🖨️ Solicitar tarjeta</button>
             <button type="button" class="btn btn-ghost" data-close="gameModal" data-i18n="btnCancel">Cancelar</button>
-            <button type="button" id="btnDeleteGame" class="btn btn-danger-ghost btn-delete-push" data-i18n="deleteBtn">ðŸ—‘ï¸ Eliminar</button>
+            <button type="button" id="btnDeleteGame" class="btn btn-danger-ghost btn-delete-push" data-i18n="deleteBtn">🗑️ Eliminar</button>
           </div>
         </form>
       </div>
@@ -622,7 +622,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <h2 data-i18n="modalAddGameTitle">Agregar Nuevo Juego</h2>
-        <button type="button" class="icon-btn" data-close="addGameModal" aria-label="Cerrar">âœ•</button>
+        <button type="button" class="icon-btn" data-close="addGameModal" aria-label="Cerrar">✕</button>
       </div>
       <form id="addGameForm" class="form-stack">
         <label>
@@ -650,10 +650,10 @@
         </div>
         <div class="form-row">
           <label>
-            <span data-i18n="lblEstDuration">DuraciÃ³n estimada (hrs)</span>
+            <span data-i18n="lblEstDuration">Duración estimada (hrs)</span>
             <div style="display:flex;gap:6px;">
               <input type="number" step="1" min="0" id="newDuracion" value="15" style="flex:1" />
-              <button type="button" id="btnNewHltb" class="btn btn-accent btn-sm" title="HowLongToBeat">âš¡ HLTB</button>
+              <button type="button" id="btnNewHltb" class="btn btn-accent btn-sm" title="HowLongToBeat">⚡ HLTB</button>
             </div>
           </label>
           <label>
@@ -689,7 +689,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <h2 data-i18n="modalAddWishTitle">Agregar a WishList</h2>
-        <button type="button" class="icon-btn" data-close="addWishModal" aria-label="Cerrar">âœ•</button>
+        <button type="button" class="icon-btn" data-close="addWishModal" aria-label="Cerrar">✕</button>
       </div>
       <form id="addWishForm" class="form-stack">
         <label>
@@ -733,7 +733,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <h2 id="consoleModalTitle">Agregar Consola / Cuenta</h2>
-        <button type="button" class="icon-btn" data-close="consoleModal" aria-label="Cerrar">âœ•</button>
+        <button type="button" class="icon-btn" data-close="consoleModal" aria-label="Cerrar">✕</button>
       </div>
       <form id="consoleForm" class="form-stack">
         <input type="hidden" id="consoleEditId" />
@@ -777,7 +777,7 @@
     </div>
   </div>
 
-  <!-- MODAL: BIENVENIDA Y CONFIGURACIÃ“N -->
+  <!-- MODAL: BIENVENIDA Y CONFIGURACIÓN -->
   <div id="welcomeModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-backdrop" data-close="welcomeModal"></div>
     <div class="modal-card modal-welcome">
@@ -789,7 +789,7 @@
             <p class="muted" style="margin-top:2px;" data-i18n="welcomeSub">Tu backlog phygital 100% stateless conectado a Google Sheets</p>
           </div>
         </div>
-        <button type="button" class="icon-btn" data-close="welcomeModal" aria-label="Cerrar">âœ•</button>
+        <button type="button" class="icon-btn" data-close="welcomeModal" aria-label="Cerrar">✕</button>
       </div>
 
       <div class="welcome-grid">
@@ -797,60 +797,60 @@
           <span class="step-num">1</span>
           <div>
             <strong data-i18n="welcomeStep1Title">Conecta tu Google Sheet</strong>
-            <p class="muted" id="welcomeStep1Body">Abre tu hoja con pestaÃ±as <code>Juegos</code>, <code>Consolas</code> y <code>WishList</code>, pega <code>apps-script/Code.gs</code> en <em>Extensiones â†’ Apps Script</em> y despliÃ©galo como <strong>AplicaciÃ³n web</strong> (acceso: Cualquier usuario).</p>
+            <p class="muted" id="welcomeStep1Body">Abre tu hoja con pestañas <code>Juegos</code>, <code>Consolas</code> y <code>WishList</code>, pega <code>apps-script/Code.gs</code> en <em>Extensiones → Apps Script</em> y despliégalo como <strong>Aplicación web</strong> (acceso: Cualquier usuario).</p>
           </div>
         </div>
         <div class="welcome-step">
           <span class="step-num">2</span>
           <div>
             <strong data-i18n="welcomeStep2Title">Protege y vincula en 1 clic</strong>
-            <p class="muted" id="welcomeStep2Body">Opcional: pon una clave en <code>API_TOKEN</code> dentro de <code>Code.gs</code>. Luego pega tu URL y token en la pestaÃ±a <strong>ConexiÃ³n</strong> (o abre <code>?api=TU_URL&amp;token=TU_CLAVE</code>).</p>
+            <p class="muted" id="welcomeStep2Body">Opcional: pon una clave en <code>API_TOKEN</code> dentro de <code>Code.gs</code>. Luego pega tu URL y token en la pestaña <strong>Conexión</strong> (o abre <code>?api=TU_URL&amp;token=TU_CLAVE</code>).</p>
           </div>
         </div>
         <div class="welcome-step">
           <span class="step-num">3</span>
           <div>
-            <strong data-i18n="welcomeStep3Title">Ãšsalo en mÃ³vil y tarjetas NFC</strong>
-            <p class="muted" id="welcomeStep3Body">InstÃ¡lalo desde Safari/Chrome (<em>Agregar a pantalla de inicio</em>) y graba <code>?id=J-001</code> en tus chips <code>NTAG215</code> para abrir cualquier juego al instante.</p>
+            <strong data-i18n="welcomeStep3Title">Úsalo en móvil y tarjetas NFC</strong>
+            <p class="muted" id="welcomeStep3Body">Instálalo desde Safari/Chrome (<em>Agregar a pantalla de inicio</em>) y graba <code>?id=J-001</code> en tus chips <code>NTAG215</code> para abrir cualquier juego al instante.</p>
           </div>
         </div>
       </div>
 
       <div class="welcome-features">
-        <span class="badge" data-i18n="featDash">ðŸ“Š Dashboard con filtros</span>
-        <span class="badge" data-i18n="featMood">ðŸŽ² Ruleta "Â¿QuÃ© juego hoy?"</span>
-        <span class="badge" data-i18n="featNfc">ðŸªª Tarjeta NFC 3D al abrir</span>
-        <span class="badge" data-i18n="featHltb">âš¡ Horas desde HLTB</span>
-        <span class="badge" data-i18n="featWish">â­ WishList y Consolas/PC</span>
+        <span class="badge" data-i18n="featDash">📊 Dashboard con filtros</span>
+        <span class="badge" data-i18n="featMood">🎲 Ruleta "¿Qué juego hoy?"</span>
+        <span class="badge" data-i18n="featNfc">🪪 Tarjeta NFC 3D al abrir</span>
+        <span class="badge" data-i18n="featHltb">⚡ Horas desde HLTB</span>
+        <span class="badge" data-i18n="featWish">⭐ WishList y Consolas/PC</span>
       </div>
 
       <label class="checkbox-inline" style="margin:12px 0;">
         <input type="checkbox" id="chkHideWelcome" />
-        <span data-i18n="welcomeHideLabel">No volver a mostrar automÃ¡ticamente al inicio</span>
+        <span data-i18n="welcomeHideLabel">No volver a mostrar automáticamente al inicio</span>
       </label>
 
       <div class="form-actions welcome-actions">
-        <button type="button" id="btnWelcomeGoSettings" class="btn btn-primary" data-i18n="welcomeGoSettings">âš™ï¸ Configurar Google Sheets</button>
-        <button type="button" id="btnWelcomeExplore" class="btn btn-ghost" data-close="welcomeModal" data-i18n="welcomeExplore">ðŸš€ Empezar a usar</button>
+        <button type="button" id="btnWelcomeGoSettings" class="btn btn-primary" data-i18n="welcomeGoSettings">⚙️ Configurar Google Sheets</button>
+        <button type="button" id="btnWelcomeExplore" class="btn btn-ghost" data-close="welcomeModal" data-i18n="welcomeExplore">🚀 Empezar a usar</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: SOLICITAR IMPRESIÃ“N DE TARJETAS NFC -->
+  <!-- MODAL: SOLICITAR IMPRESIÓN DE TARJETAS NFC -->
   <div id="orderModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-backdrop" data-close="orderModal"></div>
     <div class="modal-card">
       <div class="modal-header">
         <div>
-          <h2 style="margin:0;" data-i18n="orderTitle">ðŸ–¨ï¸ Solicitar Tarjetas NFC FÃ­sicas</h2>
+          <h2 style="margin:0;" data-i18n="orderTitle">🖨️ Solicitar Tarjetas NFC Físicas</h2>
           <p class="muted" style="margin-top:4px;" data-i18n="orderSub">Convierte tu Deck digital en tarjetas coleccionables NTAG215 listas para escanear.</p>
         </div>
-        <button type="button" class="icon-btn" data-close="orderModal" aria-label="Cerrar">âœ•</button>
+        <button type="button" class="icon-btn" data-close="orderModal" aria-label="Cerrar">✕</button>
       </div>
 
       <form id="orderForm" class="form-stack">
         <label>
-          <span data-i18n="orderScopeLabel">Â¿QuÃ© tarjetas deseas solicitar?</span>
+          <span data-i18n="orderScopeLabel">¿Qué tarjetas deseas solicitar?</span>
           <select id="orderScope">
             <option value="ALL" data-i18n="orderScopeAll">Todo mi Deck</option>
             <option value="FILTERED" data-i18n="orderScopeFiltered">Solo el filtro actual de Biblioteca</option>
@@ -869,8 +869,8 @@
         </label>
 
         <div class="form-actions">
-          <button type="submit" id="btnSubmitOrder" class="btn btn-primary" data-i18n="orderSubmitBtn">âœ‰ï¸ Enviar solicitud</button>
-          <button type="button" id="btnCopyOrderSummary" class="btn btn-ghost" data-i18n="orderCopyBtn">ðŸ“‹ Copiar pedido</button>
+          <button type="submit" id="btnSubmitOrder" class="btn btn-primary" data-i18n="orderSubmitBtn">✉️ Enviar solicitud</button>
+          <button type="button" id="btnCopyOrderSummary" class="btn btn-ghost" data-i18n="orderCopyBtn">📋 Copiar pedido</button>
           <button type="button" class="btn btn-ghost" data-close="orderModal" data-i18n="btnCancel">Cancelar</button>
         </div>
       </form>
